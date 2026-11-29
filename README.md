@@ -1,3 +1,10 @@
+> **macro-pad-spotlight** is a modified fork of [Vicinae](https://github.com/vicinaehq/vicinae),
+> with changes by [kgheacock](https://github.com/kgheacock) starting 2026-11-28.
+> It is not affiliated with or endorsed by the Vicinae project.
+> It is distributed under the [GNU General Public License v3.0](LICENSE), without any warranty.
+> Third-party components keep their own licenses and notices.
+> The Git history records each change. The rest of this README comes from upstream.
+
 <div>
   <p align="center">
     <img
