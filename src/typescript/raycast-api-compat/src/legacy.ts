@@ -10,7 +10,7 @@ import {
 	List,
 	LocalStorage,
 	Toast,
-} from "@vicinae/api";
+} from "@macrolight/api";
 import { Clipboard } from "./clipboard.js";
 import { ActionPanel } from "./components/action-panel.js";
 import { unsupported } from "./unsupported.js";

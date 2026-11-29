@@ -1,5 +1,5 @@
 {
-  "$id": "https://raw.githubusercontent.com/vicinaehq/vicinae/refs/heads/main/extra/schemas/extension.json",
+  "$id": "https://raw.githubusercontent.com/kgheacock/macro-pad-spotlight/main/extra/schemas/extension.json",
   "type": "object",
   "$defs": {
     "keywords": {
@@ -625,9 +625,9 @@
     "dependencies": {
       "type": "object",
       "title": "The extension's source dependencies",
-      "required": ["@vicinae/api"],
+      "required": ["@macrolight/api"],
       "properties": {
-        "@vicinae/api": {
+        "@macrolight/api": {
           "type": "string",
           "title": "Vicinae API dependency",
           "description": "The Vicinae API version used by this extension."

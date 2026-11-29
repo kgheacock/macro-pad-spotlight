@@ -1,4 +1,4 @@
-// CLI / browser extension <-> server IPC protocol
+// CLI <-> server IPC protocol
 // Served over a Unix domain socket at $XDG_RUNTIME_DIR/vicinae/vicinae.sock
 
 struct PingResponse {
@@ -79,47 +79,6 @@ struct DMenuResponse {
   query: string;
 };
 
-struct BrowserInitRequest {
-  id: string;
-  name: string;
-  engine: string;
-  version?: string;
-  // granted optional permissions, absent on extensions predating optional permissions
-  permissions?: string[];
-  // permissions the extension can request, absent on extensions predating history support
-  optionalPermissions?: string[];
-  // absent on extensions predating the browser* client methods, which are no longer supported
-  protocolVersion?: int;
-};
-
-struct BrowserTabInfo {
-  id: int;
-  windowId: int;
-  title: string;
-  url: string;
-  active: bool;
-  muted: bool;
-  audible: bool;
-  lastAccessed: double;
-  pinned: bool;
-};
-
-struct BrowserBookmarkInfo {
-  id: string;
-  title: string;
-  url: string;
-  folder: string[];
-  dateAdded: double;
-};
-
-struct BrowserHistoryItemInfo {
-  id: string;
-  title: string;
-  url: string;
-  lastVisitTime: double;
-  visitCount: int;
-};
-
 struct FileResult {
   path: string;
   score: uint;
@@ -165,9 +124,6 @@ service Ipc {
   fn listCommands() => ListCommandsResponse;
   fn launchCommand(req: LaunchCommandRequest) => LaunchCommandResponse;
   fn dmenu(req: DMenuRequest) => DMenuResponse;
-  fn browserInit(req: BrowserInitRequest) => void;
-  fn browserTabsChanged(tabs: BrowserTabInfo[]) => void;
-  fn browserPermissionsChanged(permissions: string[]) => void;
 
   // filesystem
   fn fsQuery(q: string, params: FsQueryParams) => FileResult[];
@@ -180,14 +136,4 @@ service Ipc {
 
   fn mcpSend(message: string) => void;
   event mcpMessage(message: string);
-
-  // implemented by the browser extension
-  client fn browserFocusTab(tabId: int) => void;
-  client fn browserCloseTab(tabId: int) => void;
-  client fn browserGetBookmarks() => BrowserBookmarkInfo[];
-  client fn browserRemoveBookmark(bookmarkId: string) => void;
-  client fn browserSearchHistory(query: string, maxResults: int) => BrowserHistoryItemInfo[];
-  client fn browserRemoveHistoryUrl(url: string) => void;
-  client fn browserClearHistory() => void;
-  client fn browserRequestPermission(permission: string) => void;
 }

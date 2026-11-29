@@ -40,7 +40,7 @@ Item {
             }
 
             Text {
-                text: "Vicinae"
+                text: "MacroLight"
                 color: Theme.foreground
                 font.pointSize: Theme.regularFontSize + 4
                 font.bold: true
@@ -52,6 +52,15 @@ Item {
                 text: Settings.headline
                 color: Theme.foreground
                 font.pointSize: Theme.regularFontSize
+                horizontalAlignment: Text.AlignHCenter
+                wrapMode: Text.Wrap
+                Layout.fillWidth: true
+            }
+
+            Text {
+                text: qsTr("Based on Vicinae. Licensed under GPL-3.0.")
+                color: Theme.textMuted
+                font.pointSize: Theme.smallerFontSize
                 horizontalAlignment: Text.AlignHCenter
                 wrapMode: Text.Wrap
                 Layout.fillWidth: true
@@ -76,17 +85,7 @@ Item {
                 variant: "secondary"
                 radius: 8
                 implicitWidth: 200
-                onClicked: Settings.openUrl("https://github.com/vicinaehq/vicinae")
-                Layout.alignment: Qt.AlignHCenter
-            }
-
-            ViciButton {
-                iconSource: Img.icon(BuiltinIcon.Book)
-                text: qsTr("Documentation")
-                variant: "secondary"
-                radius: 8
-                implicitWidth: 200
-                onClicked: Settings.openUrl("https://docs.vicinae.com")
+                onClicked: Settings.openUrl("https://github.com/kgheacock/macro-pad-spotlight")
                 Layout.alignment: Qt.AlignHCenter
             }
 

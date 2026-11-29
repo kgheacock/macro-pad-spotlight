@@ -5,7 +5,6 @@
 #include "common/context.hpp"
 #include "extension/views/extension-error-view-host.hpp"
 #include "extension/api/application-service.hpp"
-#include "extension/api/ext-browser-extension-service.hpp"
 #include "extension/api/clipboard-service.hpp"
 #include "extension/api/command-service.hpp"
 #include "extension/api/event-core-service.hpp"
@@ -71,11 +70,10 @@ void ExtensionCommandRuntime::initialize() {
                                         *ctx.navigation);
   auto *oauth = new ExtOAuthService(*m_transport, m_command->extensionId(), ctx);
   auto wallpaper = new ExtWallpaperService(*m_transport, *services->wallpaperManager());
-  auto browserExtension = new ExtBrowserExtensionService(*m_transport, *services->browserExtension());
   auto *ai = new ExtensionAIRouter(*m_transport, *services->ai(), *services->config());
 
   m_server = new tsapi::Server(*m_transport, app, m_ui, wm, clipboard, storage, fileSearch, command, oauth,
-                               wallpaper, browserExtension, eventCore, ai);
+                               wallpaper, eventCore, ai);
   m_server->setLogger(m_logger.get());
   m_server->setParent(this);
 }
@@ -161,7 +159,6 @@ void ExtensionCommandRuntime::load(const LaunchProps &props) {
                      std::ranges::to<std::unordered_map<std::string, std::string>>();
   }
 
-  opts.capabilities.browserExtension = !context()->services->browserExtension()->browsers().empty();
   opts.capabilities.windowManagement = context()->services->windowManager()->isCapable();
   opts.capabilities.wallpaper = context()->services->wallpaperManager()->canSetWallpaper();
   opts.capabilities.fileSearch = context()->services->fileService()->isAvailable();

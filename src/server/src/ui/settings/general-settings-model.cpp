@@ -7,9 +7,6 @@
 #include "theme/theme-file.hpp"
 #include "favicon/favicon-service.hpp"
 #include "services/font-service/font-service.hpp"
-#ifdef Q_OS_LINUX
-#include "internal/icon-theme-db/icon-theme-db.hpp"
-#endif
 #include <array>
 #include <QDirIterator>
 #include <QGuiApplication>
@@ -80,11 +77,6 @@ void GeneralSettingsModel::setWrapNavigation(bool v) { cfgManager().mergeWithUse
 bool GeneralSettingsModel::encryptSensitiveData() const { return cfg().encryptSensitiveData; }
 void GeneralSettingsModel::setEncryptSensitiveData(bool v) {
   cfgManager().mergeWithUser({.encryptSensitiveData = v});
-}
-
-bool GeneralSettingsModel::telemetrySystemInfo() const { return cfg().telemetry.systemInfo; }
-void GeneralSettingsModel::setTelemetrySystemInfo(bool v) {
-  cfgManager().mergeWithUser({.telemetry = config::Partial<config::TelemetryConfig>{.systemInfo = v}});
 }
 
 bool GeneralSettingsModel::layerShellEnabled() const { return cfg().launcherWindow.layerShell.enabled; }
@@ -201,9 +193,7 @@ static QVariantList wrapSection(const QString &title, const QVariantList &items)
 
 QVariantList GeneralSettingsModel::windowMaterialItems() const {
   QVariantList items;
-#ifdef Q_OS_MACOS
   items.append(makeDropdownItem(QStringLiteral("auto"), tr("Automatic")));
-#endif
   items.append(makeDropdownItem(QStringLiteral("none"), tr("None")));
   items.append(makeDropdownItem(QStringLiteral("blur"), tr("Blurred")));
   if (platform::supports(platform::Capability::LiquidGlass))
@@ -212,10 +202,8 @@ QVariantList GeneralSettingsModel::windowMaterialItems() const {
 }
 
 QVariant GeneralSettingsModel::currentWindowMaterial() const {
-#ifdef Q_OS_MACOS
   if (cfg().launcherWindow.material == "auto")
     return makeDropdownItem(QStringLiteral("auto"), tr("Automatic"));
-#endif
   auto id = QString::fromStdString(
       cfg().launcherWindow.resolvedMaterial(platform::supports(platform::Capability::LiquidGlass),
                                             platform::supports(platform::Capability::WindowMaterial)));
@@ -263,12 +251,6 @@ QVariant GeneralSettingsModel::currentFont() const {
 
 QVariantList GeneralSettingsModel::iconThemeItems() const {
   QVariantList items;
-#ifdef Q_OS_LINUX
-  IconThemeDatabase const db;
-  for (const auto &theme : db.themes()) {
-    items.append(makeDropdownItem(theme.name, theme.name));
-  }
-#endif
   return wrapSection(tr("Icon Themes"), items);
 }
 

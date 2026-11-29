@@ -5,13 +5,7 @@
 namespace platform {
 
 constexpr QStringView extensionPlatform() {
-#if defined(Q_OS_MACOS)
   return u"macos";
-#elif defined(Q_OS_WIN)
-  return u"windows";
-#else
-  return u"linux";
-#endif
 }
 
 /**

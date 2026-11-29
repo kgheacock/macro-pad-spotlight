@@ -21,11 +21,7 @@
 #include "ui/views/view-utils.hpp"
 #include "ui/settings/settings-controller.hpp"
 #include "ui/windows/launcher-window-platform.hpp"
-#ifdef Q_OS_MACOS
 #include "ui/quick/macos-chrome-attached.hpp"
-#elif defined(Q_OS_LINUX)
-#include "internal/wayland/xdg-activation.hpp"
-#endif
 
 namespace {
 constexpr int MIN_FONT_SIZE = 8;
@@ -90,21 +86,12 @@ void NotesWindowController::ensureWindow() {
   QmlEngineScope::set(m_engine.get(), this);
   QmlEngineScope::set(m_engine.get(), new ConfigBridge(ConfigBridge::OpaqueSurfaces, this));
   const auto component =
-#ifdef Q_OS_MACOS
       u"NotesWindowMacOS";
-#elif defined(Q_OS_WIN)
-      u"NotesWindowWindows";
-#else
-      u"NotesWindow";
-#endif
   m_engine->load(qml::componentUrl(component));
   for (auto *root : m_engine->rootObjects())
     m_window = qobject_cast<QQuickWindow *>(root);
   if (m_window) {
     m_window->setProperty(PasteService::PASTE_TARGET_PROPERTY, true);
-#ifdef Q_OS_LINUX
-    m_window->setProperty("_q_xcb_wm_window_role", QByteArrayLiteral("vicinae-notes"));
-#endif
   }
 }
 
@@ -118,11 +105,7 @@ void NotesWindowController::present() {
     m_window->show();
   m_window->raise();
   m_window->requestActivate();
-#ifdef Q_OS_MACOS
   macosActivateApp();
-#elif defined(Q_OS_LINUX)
-  Wayland::XdgActivation::activateWindow(m_window);
-#endif
   emit focusRequested();
 }
 

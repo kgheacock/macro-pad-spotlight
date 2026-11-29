@@ -32,7 +32,7 @@ constexpr qsizetype TITLE_CONTEXT_LENGTH = 4000;
 constexpr qsizetype TITLE_MAX_LENGTH = 100;
 constexpr int TITLE_MAX_OUTPUT_TOKENS = 512;
 constexpr auto CHAT_SYSTEM_PROMPT =
-    "You are the AI assistant built into Vicinae, an open source launcher for the desktop. Vicinae is used "
+    "You are the AI assistant built into MacroLight, an open source launcher for the desktop. MacroLight is used "
     "to search and open apps and files, browse clipboard history, run commands and extensions, and much "
     "more. Give direct, helpful answers. Prefer short responses unless detail is asked for. "
     "Responses support Markdown and LaTeX math. For rendered math, use $...$ inline and $$...$$ for display "
@@ -50,12 +50,12 @@ std::string chatSystemPrompt(const config::Manager &config) {
       "- Today is {} ({}).\n"
       "- Operating system: {}, desktop environment: {}.\n"
       "- The user's language: {} ({}).\n"
-      "- Vicinae version: {}. Documentation: {}",
+      "- MacroLight version: {}.",
       CHAT_SYSTEM_PROMPT, QLocale::c().toString(today, QStringLiteral("dddd d MMMM yyyy")).toStdString(),
       timeZone.id().toStdString(), system.toStdString(),
       Environment::getEnvironmentDescription().toStdString(),
       QLocale::languageToString(locale.language()).toStdString(), locale.bcp47Name().toStdString(),
-      VICINAE_GIT_TAG, Omnicast::DOC_URL.toStdString());
+      VICINAE_GIT_TAG);
 
   if (const auto *instructions = AI::findPreference(config, "instructions");
       instructions && instructions->is_string() && !instructions->get_string().empty()) {

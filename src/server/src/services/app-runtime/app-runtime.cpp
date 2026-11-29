@@ -3,13 +3,7 @@
 #include "services/window-manager/abstract-window-manager.hpp"
 #include "services/window-manager/window-manager.hpp"
 
-#ifdef Q_OS_MACOS
 #include "services/app-runtime/macos/mac-app-runtime.hpp"
-#elif defined(Q_OS_WIN)
-#include "services/app-runtime/windows/win-app-runtime.hpp"
-#else
-#include "services/app-runtime/linux/linux-app-runtime.hpp"
-#endif
 
 AppRuntime::AppRuntime(WindowManager &wm, AppService &appService)
     : m_wm(wm), m_provider(createProvider(wm, appService)) {
@@ -43,12 +37,6 @@ bool AppRuntime::quit(const AbstractApplication &app) const { return m_provider-
 bool AppRuntime::forceQuit(const AbstractApplication &app) const { return m_provider->forceQuit(app); }
 
 std::unique_ptr<AbstractAppRuntime> AppRuntime::createProvider(WindowManager &wm, AppService &appService) {
-#ifdef Q_OS_MACOS
   (void)wm;
   return std::make_unique<MacAppRuntime>(appService);
-#elif defined(Q_OS_WIN)
-  return std::make_unique<WindowsAppRuntime>(wm, appService);
-#else
-  return std::make_unique<LinuxAppRuntime>(wm, appService);
-#endif
 }

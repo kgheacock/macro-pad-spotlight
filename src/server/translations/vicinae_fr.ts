@@ -1308,39 +1308,6 @@
 <context>
     <name>CreateExtensionSuccessViewHost</name>
     <message>
-        <location filename="../src/qml/create-extension-success-view-host.cpp" line="+7"/>
-        <source>
-# Extension successfully created
-
-Your new extension %1 has been succesfully created at `%2`.
-
-For commands from this extension to be picked up by Vicinae, you need to run your extension in development mode at least once:
-
-```bash
-cd %2
-npm install
-npm run dev
-```
-
-You can learn more about extension development in the [Vicinae documentation](https://docs.vicinae.com/).
-</source>
-        <translation>
-# Extension créée avec succès
-
-Votre nouvelle extension %1 a été créée avec succès dans `%2`.
-
-Pour que les commandes de cette extension soient détectées par Vicinae, vous devez exécuter votre extension en mode développement au moins une fois :
-
-```bash
-cd %2
-npm install
-npm run dev
-```
-
-Vous pouvez en apprendre davantage sur le développement d’extensions dans la [documentation Vicinae](https://docs.vicinae.com/).
-</translation>
-    </message>
-    <message>
         <location line="+37"/>
         <source>Open in %1</source>
         <translation>Ouvrir dans %1</translation>
@@ -4982,11 +4949,6 @@ Vicinae dispose également de sa propre [boutique d’extensions](vicinae://laun
         <translation>Contenu</translation>
     </message>
     <message>
-        <location line="+2"/>
-        <source>You can use {dynamic placeholders} to make the content dynamic: &lt;a href=&quot;https://docs.vicinae.com/snippets&quot;&gt;learn more&lt;/a&gt;.</source>
-        <translation>Vous pouvez utiliser des {espaces réservés dynamiques} pour rendre le contenu dynamique : &lt;a href=&quot;https://docs.vicinae.com/snippets&quot;&gt;en savoir plus&lt;/a&gt;.</translation>
-    </message>
-    <message>
         <location line="+16"/>
         <source>Keyword</source>
         <translation>Mot-clé</translation>
@@ -4995,11 +4957,6 @@ Vicinae dispose également de sa propre [boutique d’extensions](vicinae://laun
         <location line="+2"/>
         <source>Typing this keyword anywhere will result in it being replaced by the content of the snippet.</source>
         <translation>Taper ce mot-clé n’importe où le remplacera par le contenu du snippet.</translation>
-    </message>
-    <message>
-        <location line="+0"/>
-        <source>The snippet server is not running. Keyword expansion is unavailable. &lt;a href=&quot;https://docs.vicinae.com/snippets&quot;&gt;Learn more&lt;/a&gt;.</source>
-        <translation>Le serveur de snippets n’est pas en cours d’exécution. L’expansion par mot-clé est indisponible. &lt;a href=&quot;https://docs.vicinae.com/snippets&quot;&gt;En savoir plus&lt;/a&gt;.</translation>
     </message>
     <message>
         <location line="+12"/>
@@ -5591,27 +5548,6 @@ Vicinae dispose également de sa propre [boutique d’extensions](vicinae://laun
         <location line="+9"/>
         <source>Always show intro</source>
         <translation>Toujours afficher l’introduction</translation>
-    </message>
-    <message>
-        <location line="+10"/>
-        <source>
-# Welcome to the vicinae extension store
-
-The vicinae extension store features community-built extensions that have been approved by our core contributors.
-
-Every extension listed here has its source code available in the [vicinaehq/extensions](https://github.com/vicinaehq/extensions) repository.
-
-If you&apos;re looking to build your own extension, take a look at the [documentation](https://docs.vicinae.com/extensions/introduction). If you think your extension would be a good fit for the store, feel free to submit it!
-</source>
-        <translation>
-# Bienvenue dans la boutique d’extensions vicinae
-
-La boutique d’extensions vicinae propose des extensions créées par la communauté et approuvées par nos contributeurs principaux.
-
-Le code source de chaque extension listée ici est disponible dans le dépôt [vicinaehq/extensions](https://github.com/vicinaehq/extensions).
-
-Si vous souhaitez créer votre propre extension, consultez la [documentation](https://docs.vicinae.com/extensions/introduction). Si vous pensez que votre extension aurait sa place dans la boutique, n’hésitez pas à la soumettre !
-</translation>
     </message>
     <message>
         <location line="+13"/>

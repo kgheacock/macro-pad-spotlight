@@ -22,7 +22,7 @@ export const build = async () => {
 		minify: true,
 		platform: "node",
 		alias: {
-			"@vicinae/api": "../api/src/", // we bundle the local api directly
+			"@macrolight/api": "../api/src/", // we bundle the local api directly
 			"@vicinae/raycast-api-compat": "../raycast-api-compat/src", // raycast-compatible index
 			react: "../api/node_modules/react", // we want the react version specified in the api package
 		},

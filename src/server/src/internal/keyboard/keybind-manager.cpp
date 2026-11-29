@@ -9,11 +9,7 @@ static const std::unordered_map<Keybind, KeybindInfo> &keybindInfos() {
 		.name = QCoreApplication::translate("keybind-manager", "Toggle action panel"),
 		.description = QCoreApplication::translate("keybind-manager", "Toggle the action panel to access and filter through the list of available actions for the currently selected item"),
 		.icon = BuiltinIcon::Switch,
-#ifdef Q_OS_MACOS
 		.dflt = Keyboard::Shortcut(Qt::Key_K, Qt::ControlModifier)
-#else
-		.dflt = Keyboard::Shortcut(Qt::Key_B, Qt::ControlModifier)
-#endif
 	}},
 	{Keybind::OpenSearchAccessorySelector, KeybindInfo{
 		.id = "open-search-filter",
@@ -134,15 +130,6 @@ static const std::unordered_map<Keybind, KeybindInfo> &keybindInfos() {
 		.icon = BuiltinIcon::Pencil,
 		.dflt = Keyboard::Shortcut(Qt::Key_E, Qt::ControlModifier | Qt::ShiftModifier)
 	}},
-#ifdef Q_OS_WIN
-	{Keybind::RunAsAdministrator, KeybindInfo{
-		.id = "action.run-as-administrator",
-		.name = QCoreApplication::translate("keybind-manager", "Run as Administrator"),
-		.description = QCoreApplication::translate("keybind-manager", "Runs the application with elevated privileges"),
-		.icon = BuiltinIcon::Shield01,
-		.dflt = Keyboard::Shortcut(Qt::Key_Return, Qt::ControlModifier | Qt::ShiftModifier)
-	}}
-#endif
 	};
 	return infos;
 }

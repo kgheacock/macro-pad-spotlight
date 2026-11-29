@@ -1,6 +1,5 @@
 #include "builtins/notes/notes-extension.hpp"
 #include "command/command-database.hpp"
-#include "builtins/browser/browser-extension.hpp"
 #include "builtins/clipboard/clipboard-extension.hpp"
 #include "builtins/calculator/calculator-extension.hpp"
 #include "builtins/file/file-extension.hpp"
@@ -39,7 +38,6 @@ CommandDatabase::CommandDatabase(const ServiceRegistry &services) {
   registerRepository<ClipboardExtension>();
   registerRepository<FileExtension>();
   registerRepository<PowerManagementExtension>();
-  registerRepository<BrowserExtension>();
 
 #ifdef HAS_TYPESCRIPT_EXTENSIONS
   registerRepository<RaycastCompatExtension>();
@@ -67,7 +65,5 @@ CommandDatabase::CommandDatabase(const ServiceRegistry &services) {
 
   registerRepository<MediaExtension>();
 
-#ifdef Q_OS_UNIX
   registerRepository<SystemExtension>();
-#endif
 }

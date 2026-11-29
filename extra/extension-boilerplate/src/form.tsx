@@ -1,4 +1,4 @@
-import { Action, ActionPanel, Form, showToast, Toast } from "@vicinae/api";
+import { Action, ActionPanel, Form, showToast, Toast } from "@macrolight/api";
 import { useState } from "react";
 
 // Examples taken from:

@@ -38,7 +38,7 @@ const transformWindow = (proto: api.Window): WindowManagement.Window => {
  *
  * @example
  * ```typescript
- * import { WindowManagement } from '@vicinae/api';
+ * import { WindowManagement } from '@macrolight/api';
  *
  * const wins = await WindowManagement.getWindows();
  * const browserWindow = wins.find(w => w.application?.name?.includes('firefox'));

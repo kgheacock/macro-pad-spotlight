@@ -8,15 +8,11 @@
 #include "services/ai/local/local-provider.hpp"
 #endif
 #include "extension/extension.hpp"
-#include "root-search/browser-tabs/browser-tabs-provider.hpp"
 #include "root-search/scripts/script-root-provider.hpp"
 #include "extension/manager/extension-manager.hpp"
 #include "favicon/favicon-service.hpp"
 #include "services/font-service/font-service.hpp"
 #include "services/screenshots/screenshot-service.hpp"
-#ifdef Q_OS_LINUX
-#include "icon-theme-db/icon-theme-db.hpp"
-#endif
 #include "extension/extension-interval-scheduler.hpp"
 #include "extension/headless-command-runner.hpp"
 #include "ipc/ipc-command-server.hpp"
@@ -33,17 +29,8 @@
 #include "builtins/ai/ai-command-run.hpp"
 #include "root-search/ai-commands/ai-command-root-provider.hpp"
 #include "services/ai-commands/ai-command-store.hpp"
-#ifdef Q_OS_MACOS
 #include "root-search/apple-shortcuts/apple-shortcut-root-provider.hpp"
 #include "root-search/macos-settings/macos-settings-root-provider.hpp"
-#endif
-#ifdef Q_OS_LINUX
-#include "root-search/kde-settings/kde-settings-root-provider.hpp"
-#endif
-#ifdef Q_OS_WIN
-#include "root-search/control-panel/control-panel-root-provider.hpp"
-#include "root-search/windows-settings/windows-settings-root-provider.hpp"
-#endif
 #include "service-registry.hpp"
 #include "services/window-material/window-material-manager.hpp"
 #include "ui/quick/window-material-attached.hpp"
@@ -51,10 +38,6 @@
 #include "services/shortcut-inhibit/shortcut-inhibit-manager.hpp"
 #include "ui/quick/shortcut-inhibitor-attached.hpp"
 #include "services/file-chooser/file-chooser-service.hpp"
-#include "services/browser-extension-service.hpp"
-#ifdef AUTO_INSTALL_BROWSER_MANIFESTS
-#include "services/browser-extension/native-host-installer.hpp"
-#endif
 #include "services/calculator-service/calculator-service.hpp"
 #include "services/clipboard/clipboard-service.hpp"
 #include "db/database-key.hpp"
@@ -67,19 +50,11 @@
 #include "services/power-manager/power-manager.hpp"
 #include "services/tray-host/tray-host.hpp"
 #include "services/raycast/raycast-store.hpp"
-#include "services/extension-store/vicinae-store.hpp"
 #include "services/script-command/script-command-service.hpp"
 #include "services/shortcut/shortcut-service.hpp"
 #include "services/news/news-service.hpp"
-#include "services/telemetry/telemetry-service.hpp"
 #include "services/update/update-service.hpp"
-#if defined(Q_OS_MACOS)
 #include "services/update/macos-update-installer.hpp"
-#elif defined(Q_OS_WIN)
-#include "services/update/windows-update-installer.hpp"
-#else
-#include "services/update/null-update-installer.hpp"
-#endif
 #include "services/toast/toast-service.hpp"
 #include "services/window-manager/window-manager.hpp"
 #include "services/wallpaper/wallpaper-manager.hpp"
@@ -88,33 +63,14 @@
 #include "services/global-shortcuts/config-global-shortcuts.hpp"
 #include "services/global-shortcuts/global-shortcut-service.hpp"
 #include "services/global-shortcuts/global-shortcut-backend-factory.hpp"
-#ifdef Q_OS_LINUX
-#include "services/input-server/linux-input-server.hpp"
-#include "services/snippet/linux-snippet-server.hpp"
-#elif defined(Q_OS_MACOS)
 #include "services/snippet/macos-snippet-server.hpp"
-#elif defined(Q_OS_WIN)
-#include "services/snippet/windows-snippet-server.hpp"
-#else
-#include "services/snippet/null-snippet-server.hpp"
-#endif
 #include "services/audio-control/audio-control-service.hpp"
 #include "services/media-control/media-control-service.hpp"
 #include "services/paste/paste-service.hpp"
 #include "services/paste/dummy-paste-service.hpp"
 #include "services/selection/dummy-selection-service.hpp"
-#ifdef Q_OS_LINUX
-#include "services/paste/linux-paste-service.hpp"
-#include "services/selection/linux-selection-service.hpp"
-#endif
-#ifdef Q_OS_MACOS
 #include "services/paste/macos-paste-service.hpp"
 #include "services/selection/macos-selection-service.hpp"
-#endif
-#ifdef Q_OS_WIN
-#include "services/paste/windows-paste-service.hpp"
-#include "services/selection/windows-selection-service.hpp"
-#endif
 #include "services/ai/ai-service.hpp"
 #include "services/ai/background-queue.hpp"
 #include "services/ai/tool-registry.hpp"
@@ -139,21 +95,13 @@
 #include "server.hpp"
 #include "app-platform.hpp"
 
-#ifdef Q_OS_MACOS
 #include "ipc/ipc-command-handler.hpp"
 #include <QFileOpenEvent>
-#endif
-
-#ifdef Q_OS_WIN
-#include "services/desktop-notification/windows/windows-notification-client.hpp"
-#include "services/url-scheme/win-url-scheme-registrar.hpp"
-#endif
 
 #ifdef AUTO_ENABLE_AUTOSTART
 #include "services/autostart/macos-login-item.hpp"
 #endif
 
-#ifdef Q_OS_MACOS
 class UrlSchemeOpenFilter : public QObject {
 public:
   UrlSchemeOpenFilter(ApplicationContext &ctx) : m_ctx(ctx) {}
@@ -176,7 +124,6 @@ protected:
 private:
   ApplicationContext &m_ctx;
 };
-#endif
 
 static void installTranslators(const std::optional<std::string> &language) {
   const bool useSystem = !language || *language == "system";
@@ -218,11 +165,6 @@ int startServer(const ServerLaunchOptions &launchOpts) {
   vicinae::log::installMessageHandler();
   vicinae::log::openFile(vicinae::logFilePath());
 
-#ifdef AUTO_INSTALL_BROWSER_MANIFESTS
-  // always refresh manifests
-  vicinae::browser::installNativeHostManifests();
-#endif
-
   // Cheap single-instance probe before building any Qt state. macOS spawns
   // a fresh process on every `open` of the .app; without this guard, each
   // launch would proceed and steal focus.
@@ -231,29 +173,18 @@ int startServer(const ServerLaunchOptions &launchOpts) {
     probe.connectToServer(QString::fromStdString(Omnicast::commandSocketName()));
     if (probe.waitForConnected(100)) {
       probe.disconnectFromServer();
-      qWarning() << "another vicinae instance is already running";
+      qWarning() << "another MacroLight instance is already running";
       return 0;
     }
   }
 
-#ifdef Q_OS_WIN
-  vicinae::win::registerUrlSchemes();
-#endif
-
-#ifdef Q_OS_MACOS
   if (!qEnvironmentVariableIsSet("QT_MAC_SET_RAISE_PROCESS")) qputenv("QT_MAC_SET_RAISE_PROCESS", "0");
-#endif
-#ifdef Q_OS_LINUX
-  // Qt's native PipeWire backend (6.10+) deadlocks on first device enumeration; PipeWire serves
-  // PulseAudio clients natively so nothing is lost.
-  if (!qEnvironmentVariableIsSet("QT_AUDIO_BACKEND")) qputenv("QT_AUDIO_BACKEND", "pulseaudio");
-#endif
 
   int argc = 1;
   static char *argv[] = {strdup("command"), nullptr};
   AppPlatform::beforeGuiApplication();
   QGuiApplication const qapp(argc, argv);
-  QGuiApplication::setApplicationName("vicinae");
+  QGuiApplication::setApplicationName("macrolight");
   QQuickWindow::setTextRenderType(QQuickWindow::NativeTextRendering);
 
   // macOS defaults to cycling Tab focus between text controls only, skipping form fields whose root
@@ -273,10 +204,6 @@ int startServer(const ServerLaunchOptions &launchOpts) {
 
   Omnicast::ensureDirectories();
 
-#ifdef Q_OS_WIN
-  WindowsNotificationClient::registerAppIdentity();
-#endif
-
 #ifdef AUTO_ENABLE_AUTOSTART
   vicinae::macos::registerLoginItemOnce();
 #endif
@@ -291,7 +218,6 @@ int startServer(const ServerLaunchOptions &launchOpts) {
 
     installTranslators(currentConfig.language);
 
-#ifdef Q_OS_UNIX
     // API keys, chats and dictations live in there, and aren't encrypted unless the user asked for it.
     std::error_code permissionsError;
     std::filesystem::create_directories(Omnicast::dataDir(), permissionsError);
@@ -299,9 +225,8 @@ int startServer(const ServerLaunchOptions &launchOpts) {
                                  std::filesystem::perm_options::replace, permissionsError);
     if (permissionsError)
       qWarning() << "Failed to restrict the data directory:" << permissionsError.message();
-#endif
 
-    const auto vicinaeDbPath = Omnicast::dataDir() / "vicinae.db";
+    const auto vicinaeDbPath = Omnicast::dataDir() / "macrolight.db";
     const auto clipboardDbPath = Omnicast::dataDir() / "clipboard.db";
     const auto notesDirectory = Omnicast::dataDir() / "notes";
     auto keys = db::prepareEncryption(currentConfig.encryptSensitiveData, {vicinaeDbPath, clipboardDbPath});
@@ -317,29 +242,10 @@ int startServer(const ServerLaunchOptions &launchOpts) {
     auto clipboardManager = std::make_unique<ClipboardService>(clipboardDbPath, *appService, *appRuntime,
                                                                *aiBackgroundQueue, keys.database);
     clipboardManager->setEncryptionKey(keys.clipboard);
-#ifdef Q_OS_LINUX
-    auto inputServer = std::make_unique<LinuxInputServer>();
-    auto snippetServer = std::make_unique<LinuxSnippetServer>(*inputServer);
-    auto platformPaste =
-        std::unique_ptr<AbstractPasteService>(std::make_unique<LinuxPasteService>(*inputServer));
-    auto selectionService =
-        std::unique_ptr<AbstractSelectionService>(std::make_unique<LinuxSelectionService>(*clipboardManager));
-#elif defined(Q_OS_MACOS)
     auto snippetServer = std::make_unique<MacosSnippetServer>();
     auto platformPaste = std::unique_ptr<AbstractPasteService>(std::make_unique<MacosPasteService>());
     auto selectionService =
         std::unique_ptr<AbstractSelectionService>(std::make_unique<MacosSelectionService>());
-#elif defined(Q_OS_WIN)
-    auto snippetServer = std::make_unique<WindowsSnippetServer>();
-    auto platformPaste = std::unique_ptr<AbstractPasteService>(std::make_unique<WindowsPasteService>());
-    auto selectionService = std::unique_ptr<AbstractSelectionService>(
-        std::make_unique<WindowsSelectionService>(*clipboardManager, *windowManager));
-#else
-    auto snippetServer = std::make_unique<NullSnippetServer>();
-    auto platformPaste = std::unique_ptr<AbstractPasteService>(std::make_unique<DummyPasteService>());
-    auto selectionService =
-        std::unique_ptr<AbstractSelectionService>(std::make_unique<DummySelectionService>());
-#endif
     auto snippetService =
         std::make_unique<SnippetService>(Omnicast::dataDir() / "snippets" / "snippets.json", *snippetServer,
                                          *windowManager, *appRuntime, *appService, *clipboardManager);
@@ -359,7 +265,6 @@ int startServer(const ServerLaunchOptions &launchOpts) {
     auto oauthService = std::make_unique<OAuthService>(*omniDb);
     auto extensionRegistry = std::make_unique<ExtensionRegistry>(*localStorage);
     auto raycastStore = std::make_unique<RaycastStoreService>();
-    auto vicinaeStore = std::make_unique<VicinaeStoreService>();
 
 #ifdef HAS_TYPESCRIPT_EXTENSIONS
     if (!launchOpts.noExtensionRuntime) {
@@ -387,9 +292,6 @@ int startServer(const ServerLaunchOptions &launchOpts) {
     registry->setClipman(std::move(clipboardManager));
     registry->setPasteService(std::move(pasteService));
     registry->setSelectionService(std::move(selectionService));
-#ifdef Q_OS_LINUX
-    registry->setInputServer(std::move(inputServer));
-#endif
     registry->setSnippetServerBackend(std::move(snippetServer));
     registry->setSnippetService(std::move(snippetService));
     registry->setWindowManager(std::move(windowManager));
@@ -398,7 +300,6 @@ int startServer(const ServerLaunchOptions &launchOpts) {
     registry->setScreenshots(std::make_unique<ScreenshotService>());
     registry->setGlyphService(std::move(glyphService));
     registry->setRaycastStore(std::move(raycastStore));
-    registry->setVicinaeStore(std::move(vicinaeStore));
     registry->setExtensionRegistry(std::move(extensionRegistry));
     registry->setOAuthService(std::move(oauthService));
     registry->setPowerManager(std::make_unique<PowerManager>());
@@ -407,22 +308,13 @@ int startServer(const ServerLaunchOptions &launchOpts) {
     registry->setAudioControl(std::make_unique<AudioControlService>());
     registry->setMediaControl(std::make_unique<MediaControlService>(*registry->audioControl()));
     registry->setScriptDb(std::make_unique<ScriptCommandService>());
-    registry->setBrowserExtension(std::make_unique<BrowserExtensionService>());
     registry->setWindowMaterialManager(std::make_unique<WindowMaterialManager>());
     WindowMaterial::setManager(registry->windowMaterialManager());
     registry->setShortcutInhibitManager(std::make_unique<ShortcutInhibitManager>());
     ShortcutInhibitor::setManager(registry->shortcutInhibitManager());
     registry->setFileChooserService(std::make_unique<FileChooserService>(nullptr));
     registry->setNewsService(std::make_unique<NewsService>(*registry->config()));
-    registry->setTelemetry(std::make_unique<TelemetryService>(*registry->config()));
-#if defined(Q_OS_MACOS)
     auto updateInstaller = std::unique_ptr<AbstractUpdateInstaller>(std::make_unique<MacosUpdateInstaller>());
-#elif defined(Q_OS_WIN)
-    auto updateInstaller =
-        std::unique_ptr<AbstractUpdateInstaller>(std::make_unique<WindowsUpdateInstaller>());
-#else
-    auto updateInstaller = std::unique_ptr<AbstractUpdateInstaller>(std::make_unique<NullUpdateInstaller>());
-#endif
     registry->setUpdateService(
         std::make_unique<UpdateService>(*registry->toastService(), std::move(updateInstaller)));
     registry->setWallpaperManager(std::make_unique<WallpaperManager>());
@@ -499,20 +391,8 @@ int startServer(const ServerLaunchOptions &launchOpts) {
     root->loadProvider(std::make_unique<ShortcutRootProvider>(*registry->shortcuts()));
     root->loadProvider(std::make_unique<AiCommandRootProvider>(*registry->aiCommands()));
     root->loadProvider(std::make_unique<ScriptRootProvider>(*registry->scriptDb()));
-    root->loadProvider(std::make_unique<BrowserTabProvider>(*registry->browserExtension()));
-#ifdef Q_OS_MACOS
     root->loadProvider(std::make_unique<AppleShortcutRootProvider>(*registry->toastService()));
     root->loadProvider(std::make_unique<MacSettingsRootProvider>());
-#endif
-#ifdef Q_OS_LINUX
-    if (Environment::isPlasmaDesktop()) {
-      root->loadProvider(std::make_unique<KdeSettingsRootProvider>(*registry->appDb()));
-    }
-#endif
-#ifdef Q_OS_WIN
-    root->loadProvider(std::make_unique<WinSettingsRootProvider>());
-    root->loadProvider(std::make_unique<WinControlPanelRootProvider>());
-#endif
 
     // Force reload providers to make sure items that depend on them are shown
     root->updateIndex();
@@ -534,10 +414,8 @@ int startServer(const ServerLaunchOptions &launchOpts) {
 
   commandServer.start(Omnicast::commandSocketName());
 
-#ifdef Q_OS_MACOS
   UrlSchemeOpenFilter urlSchemeOpenFilter(ctx);
   qApp->installEventFilter(&urlSchemeOpenFilter);
-#endif
 
   Keyboard::setLayoutResolver(Keyboard::createLayoutResolver());
 
@@ -598,20 +476,6 @@ int startServer(const ServerLaunchOptions &launchOpts) {
     QObject::connect(updates, &UpdateService::updateChanged, tray.get(), syncTrayUpdate);
     syncTrayUpdate();
     tray->setCheckForUpdatesVisible(updates->checksSupported());
-    QObject::connect(tray.get(), &TrayService::openLinkRequested, [&ctx](TrayService::Link link) {
-      const QString &url = [link]() -> const QString & {
-        switch (link) {
-        case TrayService::Link::Discord:
-          return Omnicast::DISCORD_INVITE_LINK;
-        case TrayService::Link::Follow:
-          return Omnicast::X_PROFILE_LINK;
-        case TrayService::Link::Sponsor:
-          break;
-        }
-        return Omnicast::GH_SPONSOR_LINK;
-      }();
-      ctx.services->appDb()->openTarget(url);
-    });
     QObject::connect(tray.get(), &TrayService::quitRequested, []() { QCoreApplication::quit(); });
   }
 
@@ -640,9 +504,6 @@ int startServer(const ServerLaunchOptions &launchOpts) {
     ctx.navigation->setPopToRootTimeout(
         next.popToRootTimeout.transform([](int secs) { return std::chrono::seconds{secs}; }));
     ctx.navigation->setCloseOnFocusLoss(next.closeOnFocusLoss);
-#ifdef Q_OS_LINUX
-    ctx.services->inputServer()->setEnabled(next.inputServer.enabled);
-#endif
 
     KeybindManager::instance()->mergeBinds({next.keybinds.begin(), next.keybinds.end()});
     FaviconService::instance()->setService(next.faviconService.c_str());
@@ -650,14 +511,6 @@ int startServer(const ServerLaunchOptions &launchOpts) {
     if (nextTheme.iconTheme != "auto") {
       QIcon::setThemeName(nextTheme.iconTheme.c_str());
     }
-#ifdef Q_OS_LINUX
-    else if (QIcon::themeName() == "hicolor") {
-      IconThemeDatabase const iconThemeDb;
-      QIcon::setThemeName(iconThemeDb.guessBestTheme());
-    }
-#endif
-
-    ServiceRegistry::instance()->telemetry()->setEnabled(next.telemetry.systemInfo);
 
     if (tray) {
       if (next.tray.enabled) {
@@ -681,12 +534,6 @@ int startServer(const ServerLaunchOptions &launchOpts) {
     if (theme.iconTheme != "auto") {
       QIcon::setThemeName(theme.iconTheme.c_str());
     }
-#ifdef Q_OS_LINUX
-    else if (QIcon::themeName() == "hicolor") {
-      IconThemeDatabase const iconThemeDb;
-      QIcon::setThemeName(iconThemeDb.guessBestTheme());
-    }
-#endif
 
     ThemeService::instance().setTheme(theme.name.c_str());
   });
@@ -724,7 +571,7 @@ int startServer(const ServerLaunchOptions &launchOpts) {
   if (launchOpts.open) {
     ctx.navigation->showWindow();
   } else {
-    qInfo() << "Vicinae server successfully started. Call \"vicinae toggle\" to toggle the window";
+    qInfo() << "MacroLight server successfully started. Call \"macrolight toggle\" to toggle the window";
   }
 
   auto ret = qApp->exec();

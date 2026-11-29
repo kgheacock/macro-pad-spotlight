@@ -5,7 +5,7 @@ import {
 	ActionPanel,
 	Detail,
 	Icon,
-} from "@vicinae/api";
+} from "@macrolight/api";
 import { useEffect, useState } from "react";
 
 const REFRESH_INTERVAL_MS = 1000;

@@ -12,11 +12,8 @@
 #include <qnamespace.h>
 #include <qobjectdefs.h>
 
-#if !defined(Q_OS_WIN) && !defined(Q_OS_MACOS)
-#include "qalculate/qalculate-backend.hpp"
-#endif
 
-#if (defined(Q_OS_UNIX) && !defined(Q_OS_MACOS)) || defined(BUNDLE_SOULVER_CORE)
+#ifdef BUNDLE_SOULVER_CORE
 #include "soulver-core/soulver-core.hpp"
 #endif
 
@@ -354,13 +351,7 @@ CalculatorService::CalculatorService(OmniDatabase &db) : m_db(db) {
     std::vector<std::unique_ptr<AbstractCalculatorBackend>> candidates;
 
     candidates.emplace_back(std::make_unique<NumenCalculatorBackend>());
-#if defined(Q_OS_MACOS) && defined(BUNDLE_SOULVER_CORE)
-    candidates.emplace_back(std::make_unique<SoulverCoreCalculator>());
-#endif
-#if !defined(Q_OS_WIN) && !defined(Q_OS_MACOS)
-    candidates.emplace_back(std::make_unique<QalculateBackend>());
-#endif
-#if defined(Q_OS_UNIX) && !defined(Q_OS_MACOS)
+#ifdef BUNDLE_SOULVER_CORE
     candidates.emplace_back(std::make_unique<SoulverCoreCalculator>());
 #endif
 

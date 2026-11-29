@@ -9,7 +9,7 @@
 #include <vector>
 
 namespace vicinae {
-inline constexpr std::array<std::string_view, 3> APP_SCHEMES{"vicinae", "raycast", "com.raycast"};
+inline constexpr std::array<std::string_view, 4> APP_SCHEMES{"macrolight", "vicinae", "raycast", "com.raycast"};
 
 // true for app deeplinks such as vicinae://toggle or com.raycast:/extensions/...
 bool isAppDeeplink(std::string_view url);

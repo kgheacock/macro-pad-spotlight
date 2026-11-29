@@ -1303,39 +1303,6 @@
 <context>
     <name>CreateExtensionSuccessViewHost</name>
     <message>
-        <location filename="../src/qml/create-extension-success-view-host.cpp" line="+7"/>
-        <source>
-# Extension successfully created
-
-Your new extension %1 has been succesfully created at `%2`.
-
-For commands from this extension to be picked up by Vicinae, you need to run your extension in development mode at least once:
-
-```bash
-cd %2
-npm install
-npm run dev
-```
-
-You can learn more about extension development in the [Vicinae documentation](https://docs.vicinae.com/).
-</source>
-        <translation>
-# Estensione creata con successo
-
-La nuova estensione %1 è stata creata con successo in `%2`.
-
-Per fare sì che i comandi di quest’estensione siano trovati da Vicinae, devi averla eseguita almeno una volta in modalità di sviluppo:
-
-```bash
-cd %2
-npm install
-npm run dev
-```
-
-Puoi trovare di più sullo sviluppo di estensioni nella [documentazione Vicinae](https://docs.vicinae.com/).
-</translation>
-    </message>
-    <message>
         <location line="+37"/>
         <source>Open in %1</source>
         <translation>Apri in %1</translation>
@@ -4977,11 +4944,6 @@ Vicinae ha anche il proprio [negozio d’estensioni](vicinae://launch/core/store
         <translation>Contenuto</translation>
     </message>
     <message>
-        <location line="+2"/>
-        <source>You can use {dynamic placeholders} to make the content dynamic: &lt;a href=&quot;https://docs.vicinae.com/snippets&quot;&gt;learn more&lt;/a&gt;.</source>
-        <translation>Puoi utilizzare {placeholder dinamici} per rendere dinamico il contenuto: &lt;a href=&quot;https://docs.vicinae.com/snippets&quot;&gt;scopri di più&lt;/a&gt;.</translation>
-    </message>
-    <message>
         <location line="+16"/>
         <source>Keyword</source>
         <translation>Parola Chiave</translation>
@@ -4990,11 +4952,6 @@ Vicinae ha anche il proprio [negozio d’estensioni](vicinae://launch/core/store
         <location line="+2"/>
         <source>Typing this keyword anywhere will result in it being replaced by the content of the snippet.</source>
         <translation>Scrivendo ovunque questa parola sarà rimpiazzata dal contenuto del tuo snippet.</translation>
-    </message>
-    <message>
-        <location line="+0"/>
-        <source>The snippet server is not running. Keyword expansion is unavailable. &lt;a href=&quot;https://docs.vicinae.com/snippets&quot;&gt;Learn more&lt;/a&gt;.</source>
-        <translation>Il server snippet non è in esecuzione. L’espandione tramite parola chiave non è disponibile. &lt;a href=&quot;https://docs.vicinae.com/snippets&quot;&gt;Scopri di più&lt;/a&gt;.</translation>
     </message>
     <message>
         <location line="+12"/>
@@ -5586,27 +5543,6 @@ Vicinae ha anche il proprio [negozio d’estensioni](vicinae://launch/core/store
         <location line="+9"/>
         <source>Always show intro</source>
         <translation>Mostra sempre introduzione</translation>
-    </message>
-    <message>
-        <location line="+10"/>
-        <source>
-# Welcome to the vicinae extension store
-
-The vicinae extension store features community-built extensions that have been approved by our core contributors.
-
-Every extension listed here has its source code available in the [vicinaehq/extensions](https://github.com/vicinaehq/extensions) repository.
-
-If you&apos;re looking to build your own extension, take a look at the [documentation](https://docs.vicinae.com/extensions/introduction). If you think your extension would be a good fit for the store, feel free to submit it!
-</source>
-        <translation>
-# Benvenuto nel negozio di estensioni di Vicinae
-
-Il negozio di estensioni Vicinae contiene estensioni create dalla community approvate dai nostri sviluppatori principali.
-
-Puoi trovare il codice sorgente di ogni estensione elencata qui su [vicinaehq/extensions](https://github.com/vicinaehq/extensions).
-
-Se stai cercando di creare la tua estensione, dai un’occhiata alla [documentazione](https://docs.vicinae.com/extensions/introduction). Se pensi che la tua estensione sia adatta allo store, sentiti libero/a di propocela!
-</translation>
     </message>
     <message>
         <location line="+13"/>

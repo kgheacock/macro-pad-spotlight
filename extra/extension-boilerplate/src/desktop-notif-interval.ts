@@ -5,7 +5,7 @@ import {
 	LaunchType,
 	sendDesktopNotification,
 	showToast,
-} from "@vicinae/api";
+} from "@macrolight/api";
 
 export default async function DesktopNotificationInterval() {
 	if (environment.launchType === LaunchType.Background) {

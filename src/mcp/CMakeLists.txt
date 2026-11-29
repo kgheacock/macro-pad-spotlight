@@ -21,9 +21,4 @@ target_include_directories(${TARGET} PRIVATE ${GENOUT})
 target_compile_features(${TARGET} PUBLIC cxx_std_23)
 target_link_libraries(${TARGET} PUBLIC glaze::glaze vicinae::common Qt6::Core Qt6::Network)
 
-if(WIN32)
-	# next to vicinae.exe so the deployed Qt DLLs resolve
-	install(TARGETS ${TARGET} RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR})
-else()
-	install(TARGETS ${TARGET} RUNTIME DESTINATION ${VICINAE_LIBEXEC_DIR})
-endif()
+install(TARGETS ${TARGET} RUNTIME DESTINATION ${VICINAE_LIBEXEC_DIR})

@@ -5,7 +5,7 @@ import {
 	List,
 	showToast,
 	Toast,
-} from "@vicinae/api";
+} from "@macrolight/api";
 
 export default function SimpleList() {
 	return (

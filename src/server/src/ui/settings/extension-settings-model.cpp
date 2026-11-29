@@ -387,7 +387,6 @@ QString ExtensionSettingsModel::provenanceForProvider(RootProvider *provider) {
   if (!extension) return QStringLiteral("Built-in");
 
   if (extension->manifest().isFromRaycastStore()) return QStringLiteral("Raycast");
-  if (extension->manifest().isFromVicinaeStore()) return QStringLiteral("Vicinae");
   return QStringLiteral("Local");
 }
 

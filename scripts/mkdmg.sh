@@ -1,6 +1,5 @@
 #!/usr/bin/env bash
-# Pack build/bin/Vicinae.app into Vicinae.dmg. The output name must not change:
-# the auto updater looks for a release asset named exactly Vicinae.dmg.
+# Pack build/bin/MacroLight.app into MacroLight.dmg.
 #
 # Usage: mkdmg.sh [build-dir]
 #   build-dir defaults to ./build
@@ -17,9 +16,9 @@ if [[ ! -d "$BUILD_DIR" ]]; then
   exit 1
 fi
 BUILD_DIR="$(cd "$BUILD_DIR" && pwd)"
-BUNDLE="$BUILD_DIR/bin/Vicinae.app"
+BUNDLE="$BUILD_DIR/bin/MacroLight.app"
 STAGING="$BUILD_DIR/dmg-staging"
-DMG="$BUILD_DIR/Vicinae.dmg"
+DMG="$BUILD_DIR/MacroLight.dmg"
 
 if [[ ! -d "$BUNDLE" ]]; then
   echo "mkdmg.sh: $BUNDLE not found (run 'make mac-bundle' first)" >&2
@@ -29,21 +28,21 @@ fi
 echo "==> staging"
 rm -rf "$STAGING" "$DMG"
 mkdir -p "$STAGING"
-ditto "$BUNDLE" "$STAGING/Vicinae.app"
+ditto "$BUNDLE" "$STAGING/MacroLight.app"
 ln -s /Applications "$STAGING/Applications"
 
 echo "==> creating $DMG"
-hdiutil create -volname Vicinae -srcfolder "$STAGING" -ov -format ULMO "$DMG"
+hdiutil create -volname MacroLight -srcfolder "$STAGING" -ov -format ULMO "$DMG"
 rm -rf "$STAGING"
 
-if [[ -n "${VICINAE_CODESIGN_IDENTITY:-}" && "${VICINAE_CODESIGN_IDENTITY}" != "-" ]]; then
+if [[ -n "${MACROLIGHT_CODESIGN_IDENTITY:-}" && "${MACROLIGHT_CODESIGN_IDENTITY}" != "-" ]]; then
   echo "==> signing dmg"
-  codesign --force --timestamp --sign "$VICINAE_CODESIGN_IDENTITY" "$DMG"
+  codesign --force --timestamp --sign "$MACROLIGHT_CODESIGN_IDENTITY" "$DMG"
 fi
 
-if [[ -n "${VICINAE_NOTARY_PROFILE:-}" ]]; then
+if [[ -n "${MACROLIGHT_NOTARY_PROFILE:-}" ]]; then
   echo "==> notarizing"
-  xcrun notarytool submit "$DMG" --keychain-profile "$VICINAE_NOTARY_PROFILE" --wait
+  xcrun notarytool submit "$DMG" --keychain-profile "$MACROLIGHT_NOTARY_PROFILE" --wait
   xcrun stapler staple "$DMG"
 fi
 

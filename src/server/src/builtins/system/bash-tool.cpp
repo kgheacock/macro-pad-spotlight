@@ -50,9 +50,7 @@ public:
     m_promise.start();
     m_output.reserve(MAX_OUTPUT_BYTES);
     m_process.setProcessChannelMode(QProcess::MergedChannels);
-#ifdef Q_OS_UNIX
     m_process.setUnixProcessParameters(QProcess::UnixProcessFlag::CreateNewSession);
-#endif
     m_timeout.setSingleShot(true);
     connect(&m_timeout, &QTimer::timeout, this, [this] {
       m_timedOut = true;
@@ -99,13 +97,11 @@ private:
   }
 
   void killProcess() {
-#ifdef Q_OS_UNIX
     // Bash and its children share a session, including commands in pipelines.
     if (m_processGroup > 0) {
       ::kill(-static_cast<pid_t>(m_processGroup), SIGKILL);
       m_processGroup = 0;
     }
-#endif
     if (m_process.state() != QProcess::NotRunning) m_process.kill();
   }
 
@@ -163,10 +159,8 @@ private:
 } // namespace
 
 std::optional<QString> BashTool::executablePath() {
-#ifdef Q_OS_UNIX
   const auto path = QStandardPaths::findExecutable(QStringLiteral("bash"));
   if (!path.isEmpty()) return path;
-#endif
   return std::nullopt;
 }
 

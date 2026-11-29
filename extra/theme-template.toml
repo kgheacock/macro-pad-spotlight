@@ -1,12 +1,11 @@
-# This file demonstrates all available theme configuration options for Vicinae.
+# This file demonstrates all available theme configuration options for MacroLight.
 # You don't need to define all of these: only override what you want to customize.
 # Undefined colors will be automatically derived from core colors or inherited from base themes.
 #
-# Check out the full documentation at https://docs.vicinae.com/theming/getting-started
 
 [meta]
-name = "Vicinae Dark"
-description = "Default Vicinae dark palette"
+name = "MacroLight Dark"
+description = "Default MacroLight dark palette"
 variant = "dark"                              # "dark" | "light": impacts what icon to show in some circumstances
 inherits = "vicinae-dark"
 icon = "icons/theme-name.png"                 # Optional: path to theme icon (relative to the theme directory it is placed in if not an absolute path)

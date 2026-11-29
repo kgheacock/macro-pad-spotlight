@@ -95,12 +95,6 @@ std::string Formatter::make_help(const CLI::App *app, std::string name, CLI::App
     }
   }
 
-  if (mode == CLI::AppFormatMode::Normal && app->get_parent() == nullptr) {
-    out << "\n";
-    out << "Learn more about Vicinae:        " << BLUE << "https://vicinae.com/docs" << RESET << "\n";
-    out << "Join our Discord community:      " << CYAN << "https://vicinae.com/discord" << RESET << "\n";
-  }
-
   return out.str();
 }
 

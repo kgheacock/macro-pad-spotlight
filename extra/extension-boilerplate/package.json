@@ -1,5 +1,5 @@
 {
-	"$schema": "https://raw.githubusercontent.com/vicinaehq/vicinae/refs/heads/main/extra/schemas/extension.json",
+	"$schema": "https://raw.githubusercontent.com/kgheacock/macro-pad-spotlight/main/extra/schemas/extension.json",
 	"name": "template",
 	"title": "Template",
 	"description": "A collection of command templates to build extensions from",
@@ -116,12 +116,6 @@
 			"mode": "view"
 		},
 		{
-			"name": "browser",
-			"title": "Browser Extension Showcase",
-			"description": "Browser extension",
-			"mode": "view"
-		},
-		{
 			"name": "capabilities",
 			"title": "Capabilities",
 			"description": "Check capabilities of install",
@@ -162,7 +156,7 @@
 		"lint": "vici lint"
 	},
 	"dependencies": {
-		"@vicinae/api": "file:../../src/typescript/api"
+		"@macrolight/api": "file:../../src/typescript/api"
 	},
 	"devDependencies": {
 		"@biomejs/biome": "2.3.2",

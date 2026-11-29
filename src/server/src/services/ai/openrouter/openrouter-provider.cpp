@@ -39,8 +39,7 @@ std::optional<Model> toModel(openrouter::ListModelsResponse::Model &&info) {
 
 OpenRouterProvider::OpenRouterProvider(std::string id)
     : OpenAICompatibleProvider(std::move(id), "openrouter", "https://openrouter.ai/api/v1") {
-  client().setHeader("HTTP-Referer", "https://vicinae.com");
-  client().setHeader("X-Title", "Vicinae");
+  client().setHeader("X-Title", "MacroLight");
 }
 
 QFuture<Result<ModelList>> OpenRouterProvider::fetchModels() {

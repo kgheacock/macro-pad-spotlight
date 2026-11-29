@@ -7,14 +7,10 @@ class TrayService : public QObject {
   Q_OBJECT
 
 public:
-  enum class Link { Sponsor, Discord, Follow };
-  Q_ENUM(Link)
-
 signals:
   void toggleRequested();
   void openSettingsRequested(const QString &tab);
   void checkForUpdatesRequested();
-  void openLinkRequested(Link link);
   void quitRequested();
 
 public:
@@ -27,9 +23,6 @@ public:
   static QString updateAvailableLabel(const QString &tag);
   static QString settingsLabel();
   static QString preferencesLabel();
-  static QString sponsorLabel();
-  static QString discordLabel();
-  static QString followLabel();
   static QString quitLabel();
 
   virtual void setVersion(const QString &version) = 0;

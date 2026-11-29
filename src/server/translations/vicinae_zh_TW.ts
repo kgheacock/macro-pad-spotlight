@@ -1307,39 +1307,6 @@
 <context>
     <name>CreateExtensionSuccessViewHost</name>
     <message>
-        <location filename="../src/qml/create-extension-success-view-host.cpp" line="+7"/>
-        <source>
-# Extension successfully created
-
-Your new extension %1 has been succesfully created at `%2`.
-
-For commands from this extension to be picked up by Vicinae, you need to run your extension in development mode at least once:
-
-```bash
-cd %2
-npm install
-npm run dev
-```
-
-You can learn more about extension development in the [Vicinae documentation](https://docs.vicinae.com/).
-</source>
-        <translation>
-# 擴充套件建立成功
-
-新擴充套件 %1 已成功創建於 `%2`。
-
-要讓 Vicinae 識別此擴充套件中的命令，需要至少以開發模式執行一次：
-
-```bash
-cd %2
-npm install
-npm run dev
-```
-
-有關擴充套件開發的更多資訊，請參閱 [Vicinae 文件](https://docs.vicinae.com/)。
-</translation>
-    </message>
-    <message>
         <location line="+37"/>
         <source>Open in %1</source>
         <translation>在 %1 中開啟</translation>
@@ -4976,11 +4943,6 @@ Vicinae 也有自己的 [Extension Store](vicinae://launch/core/store)。
         <translation>內容</translation>
     </message>
     <message>
-        <location line="+2"/>
-        <source>You can use {dynamic placeholders} to make the content dynamic: &lt;a href=&quot;https://docs.vicinae.com/snippets&quot;&gt;learn more&lt;/a&gt;.</source>
-        <translation>可使用 {dynamic placeholders} 建立動態內容：&lt;a href=&quot;https://docs.vicinae.com/snippets&quot;&gt;瞭解詳情&lt;/a&gt;。</translation>
-    </message>
-    <message>
         <location line="+16"/>
         <source>Keyword</source>
         <translation>關鍵詞</translation>
@@ -4989,11 +4951,6 @@ Vicinae 也有自己的 [Extension Store](vicinae://launch/core/store)。
         <location line="+2"/>
         <source>Typing this keyword anywhere will result in it being replaced by the content of the snippet.</source>
         <translation>在任意位置輸入此關鍵詞都會將其替換為片段內容。</translation>
-    </message>
-    <message>
-        <location line="+0"/>
-        <source>The snippet server is not running. Keyword expansion is unavailable. &lt;a href=&quot;https://docs.vicinae.com/snippets&quot;&gt;Learn more&lt;/a&gt;.</source>
-        <translation>片段伺服器未執行，關鍵詞展開不可用。&lt;a href=&quot;https://docs.vicinae.com/snippets&quot;&gt;瞭解詳情&lt;/a&gt;。</translation>
     </message>
     <message>
         <location line="+12"/>
@@ -5585,27 +5542,6 @@ Vicinae 也有自己的 [Extension Store](vicinae://launch/core/store)。
         <location line="+9"/>
         <source>Always show intro</source>
         <translation>始終顯示介紹</translation>
-    </message>
-    <message>
-        <location line="+10"/>
-        <source>
-# Welcome to the vicinae extension store
-
-The vicinae extension store features community-built extensions that have been approved by our core contributors.
-
-Every extension listed here has its source code available in the [vicinaehq/extensions](https://github.com/vicinaehq/extensions) repository.
-
-If you&apos;re looking to build your own extension, take a look at the [documentation](https://docs.vicinae.com/extensions/introduction). If you think your extension would be a good fit for the store, feel free to submit it!
-</source>
-        <translation>
-# 歡迎來到 Vicinae Store
-
-Vicinae Store 收錄了由社群開發並經核心貢獻者批准的擴充套件。
-
-這裡列出的每個擴充套件都可在 [vicinaehq/extensions](https://github.com/vicinaehq/extensions) 倉庫中檢視原始碼。
-
-如果你想開發自己的擴充套件，請檢視[文件](https://docs.vicinae.com/extensions/introduction)。如果你認為自己的擴充套件適合上架，歡迎提交！
-</translation>
     </message>
     <message>
         <location line="+13"/>

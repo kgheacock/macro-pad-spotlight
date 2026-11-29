@@ -2710,39 +2710,6 @@
 <context>
     <name>CreateExtensionSuccessViewHost</name>
     <message>
-        <location filename="../src/builtins/developer/create-extension-success-view-host.cpp" line="+8"/>
-        <source>
-# Extension successfully created
-
-Your new extension %1 has been succesfully created at `%2`.
-
-For commands from this extension to be picked up by Vicinae, you need to run your extension in development mode at least once:
-
-```bash
-cd &apos;%2&apos;
-npm install
-npm run dev
-```
-
-You can learn more about extension development in the [Vicinae documentation](https://docs.vicinae.com/).
-</source>
-        <translation>
-# 확장 프로그램을 만들었습니다
-
-새 확장 프로그램 %1을 `%2`에 만들었습니다.
-
-Vicinae에서 이 확장 프로그램의 명령을 인식하려면 개발 모드로 한 번 이상 실행해야 합니다:
-
-```bash
-cd &apos;%2&apos;
-npm install
-npm run dev
-```
-
-확장 프로그램 개발에 대한 자세한 내용은 [Vicinae 문서](https://docs.vicinae.com/)에서 확인하세요.
-</translation>
-    </message>
-    <message>
         <location line="+37"/>
         <source>Open in %1</source>
         <translation>%1에서 열기</translation>
@@ -8329,11 +8296,6 @@ Vicinae는 자체 [Extension Store](vicinae://launch/core/store)도 제공합니
         <translation>내용</translation>
     </message>
     <message>
-        <location line="+2"/>
-        <source>You can use {dynamic placeholders} to make the content dynamic: &lt;a href=&quot;https://docs.vicinae.com/snippets&quot;&gt;learn more&lt;/a&gt;.</source>
-        <translation>{dynamic placeholders}로 동적 콘텐츠를 만들 수 있습니다: &lt;a href=&quot;https://docs.vicinae.com/snippets&quot;&gt;자세히 알아보기&lt;/a&gt;.</translation>
-    </message>
-    <message>
         <location line="+26"/>
         <source>Keyword</source>
         <translation>키워드</translation>
@@ -8342,11 +8304,6 @@ Vicinae는 자체 [Extension Store](vicinae://launch/core/store)도 제공합니
         <location line="+2"/>
         <source>Typing this keyword anywhere will result in it being replaced by the content of the snippet.</source>
         <translation>어디서든 이 키워드를 입력하면 스니펫의 내용으로 바뀝니다.</translation>
-    </message>
-    <message>
-        <location line="+0"/>
-        <source>The snippet server is not running. Keyword expansion is unavailable. &lt;a href=&quot;https://docs.vicinae.com/snippets&quot;&gt;Learn more&lt;/a&gt;.</source>
-        <translation>스니펫 서버가 실행 중이 아닙니다. 키워드 확장을 사용할 수 없습니다. &lt;a href=&quot;https://docs.vicinae.com/snippets&quot;&gt;자세히 알아보기&lt;/a&gt;.</translation>
     </message>
     <message>
         <location line="+13"/>
@@ -9411,27 +9368,6 @@ Vicinae는 자체 [Extension Store](vicinae://launch/core/store)도 제공합니
         <location filename="../src/builtins/vicinae/vicinae-store-command.hpp" line="+15"/>
         <source>Install extensions from the Vicinae store</source>
         <translation>Vicinae store에서 확장 프로그램 설치</translation>
-    </message>
-    <message>
-        <location line="+13"/>
-        <source>
-# Welcome to the vicinae extension store
-
-The vicinae extension store features community-built extensions that have been approved by our core contributors.
-
-Every extension listed here has its source code available in the [vicinaehq/extensions](https://github.com/vicinaehq/extensions) repository.
-
-If you&apos;re looking to build your own extension, take a look at the [documentation](https://docs.vicinae.com/extensions/introduction). If you think your extension would be a good fit for the store, feel free to submit it!
-</source>
-        <translation>
-# Vicinae Extension Store에 오신 것을 환영합니다
-
-Vicinae Extension Store는 핵심 기여자가 승인한 커뮤니티 제작 확장 프로그램을 제공합니다.
-
-여기 있는 모든 확장 프로그램의 소스 코드는 [vicinaehq/extensions](https://github.com/vicinaehq/extensions) 저장소에서 확인할 수 있습니다.
-
-직접 확장 프로그램을 만들려면 [문서](https://docs.vicinae.com/extensions/introduction)를 살펴보세요. 스토어에 어울리는 확장 프로그램이라면 언제든 제출해 주세요!
-</translation>
     </message>
     <message>
         <location line="+13"/>

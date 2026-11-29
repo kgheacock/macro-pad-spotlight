@@ -740,7 +740,7 @@ void AcpProvider::launch() {
       "initialize",
       std::format(R"({{"protocolVersion":1,"clientCapabilities":{{"fs":{{"readTextFile":false,)"
                   R"("writeTextFile":false}},"terminal":false}},"clientInfo":{{"name":"vicinae",)"
-                  R"("title":"Vicinae","version":"{}"}}}})",
+                  R"("title":"MacroLight","version":"{}"}}}})",
                   VICINAE_GIT_TAG),
       [this](Response response) {
         if (!response) {
@@ -849,7 +849,7 @@ void AcpProvider::handleRequest(const std::string &id, std::string_view method, 
   if (method != "session/request_permission") {
     if (m_process)
       m_process->write(std::format(
-          R"({{"jsonrpc":"2.0","id":{},"error":{{"code":-32601,"message":"Not supported by Vicinae"}}}})",
+          R"({{"jsonrpc":"2.0","id":{},"error":{{"code":-32601,"message":"Not supported by MacroLight"}}}})",
           id));
     return;
   }

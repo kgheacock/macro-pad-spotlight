@@ -16,7 +16,7 @@ class StateCommand : public AbstractCommandLineCommand {
 
 public:
   std::string id() const override { return "state"; }
-  std::string description() const override { return "Query vicinae state"; }
+  std::string description() const override { return "Query MacroLight state"; }
   void setup(CLI::App *app) override {}
 
   StateCommand() { registerCommand<OpenCommand>(); }

@@ -20,10 +20,6 @@ bool isExplicitPathQuery(QStringView text) {
   if (text == u"." || text == u"..") return true;
   if (text.startsWith(u"./") || text.startsWith(u"../")) return true;
 
-#ifdef Q_OS_WIN
-  if (text.startsWith(u'\\') || text.contains(u'\\')) return true;
-  if (text.size() >= 3 && text.at(1) == u':' && (text.at(2) == u'/' || text.at(2) == u'\\')) { return true; }
-#endif
 
   return false;
 }

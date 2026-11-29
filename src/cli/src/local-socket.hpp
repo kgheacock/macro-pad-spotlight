@@ -19,13 +19,8 @@ public:
   bool readAll(void *data, size_t n);
 
 private:
-#ifdef _WIN32
-  explicit LocalSocket(void *handle) : m_handle(handle) {}
-  void *m_handle;
-#else
   explicit LocalSocket(int fd) : m_fd(fd) {}
   int m_fd;
-#endif
 };
 
 } // namespace cli

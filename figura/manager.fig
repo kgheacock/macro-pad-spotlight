@@ -22,7 +22,6 @@ enum LaunchType {
 };
 
 struct Capabilities {
-  browserExtension: bool;
   windowManagement: bool;
   wallpaper: bool;
   fileSearch: bool;

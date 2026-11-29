@@ -8,14 +8,9 @@
 #include <string>
 #include <vector>
 
-#ifdef __APPLE__
 #include <climits>
 #include <mach-o/dyld.h>
-#endif
 
-#ifdef _WIN32
-#include <windows.h>
-#endif
 
 namespace fs = std::filesystem;
 
@@ -27,12 +22,8 @@ bool isAppDeeplink(std::string_view url) {
 }
 
 void enableUtf8() {
-#ifdef _WIN32
-  std::setlocale(LC_ALL, ".UTF-8");
-#endif
 }
 
-#ifdef __APPLE__
 fs::path selfPath() {
   char buf[PATH_MAX];
   uint32_t size = sizeof(buf);
@@ -43,33 +34,11 @@ fs::path selfPath() {
   if (_NSGetExecutablePath(dyn.data(), &size) != 0) return {};
   return fs::weakly_canonical(dyn.c_str(), ec);
 }
-#elif defined(_WIN32)
-fs::path selfPath() {
-  wchar_t buf[MAX_PATH];
-  DWORD const len = GetModuleFileNameW(nullptr, buf, MAX_PATH);
-  if (len == 0) return {};
-  return fs::path(std::wstring(buf, len));
-}
-#else
-// The link keeps resolving after the binary is replaced on disk, but with a " (deleted)" suffix
-// that canonical() rejects. Strip it so helpers are still found next to the running executable.
-fs::path selfPath() {
-  std::error_code ec;
-  auto path = fs::read_symlink("/proc/self/exe", ec).string();
-  if (ec) return {};
-  constexpr std::string_view DELETED_SUFFIX = " (deleted)";
-  if (path.ends_with(DELETED_SUFFIX)) path.resize(path.size() - DELETED_SUFFIX.size());
-  return path;
-}
-#endif
 
 std::vector<fs::path> helperProgramCandidates(std::string_view program) {
   const auto self = selfPath().parent_path();
   fs::path name{program};
 
-#ifdef _WIN32
-  name += ".exe";
-#endif
 
   std::vector<fs::path> candidates;
   candidates.reserve(3);
@@ -103,45 +72,19 @@ std::optional<fs::path> findHelperProgram(std::string_view program) {
 }
 
 fs::path runtimeDir() {
-#ifdef __APPLE__
-  if (const char *t = std::getenv("TMPDIR")) return fs::path(t) / "vicinae";
-  return "/tmp/vicinae";
-#elif defined(_WIN32)
-  return fs::temp_directory_path() / "vicinae";
-#else
-  if (const char *r = std::getenv("XDG_RUNTIME_DIR")) return fs::path(r) / "vicinae";
-  return "/tmp/vicinae";
-#endif
+  if (const char *t = std::getenv("TMPDIR")) return fs::path(t) / "macrolight";
+  return "/tmp/macrolight";
 }
 
 fs::path stateDir() {
-#ifdef __APPLE__
-  if (const char *h = std::getenv("HOME")) return fs::path(h) / ".local" / "state" / "vicinae";
-  return "/tmp/vicinae";
-#elif defined(_WIN32)
-  if (const char *l = std::getenv("LOCALAPPDATA")) return fs::path(l) / "vicinae" / "state";
-  return fs::temp_directory_path() / "vicinae" / "state";
-#else
-  if (const char *s = std::getenv("XDG_STATE_HOME")) return fs::path(s) / "vicinae";
-  if (const char *h = std::getenv("HOME")) return fs::path(h) / ".local" / "state" / "vicinae";
-  return "/tmp/vicinae";
-#endif
+  if (const char *h = std::getenv("HOME")) return fs::path(h) / ".local" / "state" / "macrolight";
+  return "/tmp/macrolight";
 }
 
-fs::path logFilePath() { return stateDir() / "vicinae.log"; }
+fs::path logFilePath() { return stateDir() / "macrolight.log"; }
 
-fs::path serverSocketPath() { return runtimeDir() / "vicinae.sock"; }
+fs::path serverSocketPath() { return runtimeDir() / "macrolight.sock"; }
 
-#ifdef _WIN32
-std::string currentUserName() {
-  char buf[256];
-  DWORD len = sizeof(buf);
-  if (GetUserNameA(buf, &len) && len > 1) return std::string(buf, len - 1);
-  return "default";
-}
-
-std::string serverSocketName() { return "vicinae-" + currentUserName(); }
-#else
 std::string currentUserName() {
   if (const char *u = std::getenv("USER")) return u;
   if (const char *u = std::getenv("LOGNAME")) return u;
@@ -149,15 +92,12 @@ std::string currentUserName() {
 }
 
 std::string serverSocketName() { return serverSocketPath().string(); }
-#endif
 
 std::optional<fs::path> findServerBinary() {
-#ifdef __APPLE__
-  // Inside a .app bundle the server is renamed to "Vicinae" (matches
+  // Inside a .app bundle the server is renamed to "MacroLight" (matches
   // CFBundleExecutable). Flat dev builds keep the Linux name "vicinae-server".
   const auto self = selfPath();
-  if (self.parent_path().filename() == "MacOS") { return findHelperProgram("Vicinae"); }
-#endif
+  if (self.parent_path().filename() == "MacOS") { return findHelperProgram("MacroLight"); }
   return findHelperProgram("vicinae-server");
 }
 

@@ -1,4 +1,4 @@
-import { Action, ActionPanel, Detail, showToast } from "@vicinae/api";
+import { Action, ActionPanel, Detail, showToast } from "@macrolight/api";
 import {
 	DATA_URI_PNG_BASE64,
 	DATA_URI_SVG_BASE64,
@@ -12,9 +12,9 @@ Your extension is *working* successfully.
 
 Now you can start making changes to this command source file and see it update live here.
 
-If you are online, you should be able to see the Vicinae logo below:
+If you are online, you should be able to see the MacroLight icon below:
 
-![](https://github.com/vicinaehq/vicinae/raw/main/.github/assets/vicinae-banner.png?raycast-height=100)
+![](https://raw.githubusercontent.com/kgheacock/macro-pad-spotlight/main/extra/macrolight.png?raycast-height=100)
 
 ---
 
@@ -77,7 +77,6 @@ Table with formatting:
 | Alice        |  28 | **Canada** |
 | Bob          |  34 | _Germany_  |
 | Charlie      |  25 | \`Brazil\` |
-
 
 Table with alignment:
 

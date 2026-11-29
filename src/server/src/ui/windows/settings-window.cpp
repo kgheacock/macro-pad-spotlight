@@ -31,9 +31,7 @@
 #include <QDebug>
 #include <QQmlContext>
 #include <QQuickWindow>
-#ifdef Q_OS_MACOS
 #include "ui/quick/macos-chrome-attached.hpp"
-#endif
 
 SettingsWindow::SettingsWindow(ApplicationContext &ctx, QObject *parent) : QObject(parent), m_ctx(ctx) {}
 
@@ -57,13 +55,7 @@ void SettingsWindow::ensureInitialized() {
 
 void SettingsWindow::loadRoot() {
   m_engine.load(
-#ifdef Q_OS_MACOS
       qml::componentUrl(u"SettingsWindowMacOS")
-#elif defined(Q_OS_WIN)
-      qml::componentUrl(u"SettingsWindowWindows")
-#else
-      qml::componentUrl(u"SettingsWindow")
-#endif
   );
 
   auto rootObjects = m_engine.rootObjects();
@@ -154,9 +146,7 @@ void SettingsWindow::show() {
   m_window->show();
   m_window->raise();
   m_window->requestActivate();
-#ifdef Q_OS_MACOS
   macosActivateApp();
-#endif
 }
 
 void SettingsWindow::hide() {

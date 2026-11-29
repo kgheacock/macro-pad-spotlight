@@ -1,5 +1,4 @@
 #include "ipc/ipc-command-server.hpp"
-#include "ipc/browser-peer.hpp"
 #include "command/argument.hpp"
 #include "command/command-types.hpp"
 #include "common/entrypoint.hpp"
@@ -8,7 +7,6 @@
 #include "ipc/ipc-command-handler.hpp"
 #include "config/config.hpp"
 #include "service-registry.hpp"
-#include "services/browser-extension-service.hpp"
 #include "services/files-service/abstract-file-indexer.hpp"
 #include "services/files-service/file-service.hpp"
 #include "services/ai/ai-preferences.hpp"
@@ -55,7 +53,7 @@ std::expected<AI::ModelRef, std::string> resolveAskModel(AI::Service &ai, const 
           std::format("{} is not a valid model id, expected <provider>:<model>", *requested));
     if (!ai.isAvailable(*ref, AI::Completion)) {
       return std::unexpected(std::format(
-          "Model {} is not available, run `vicinae ai models` to list the usable ones", *requested));
+          "Model {} is not available, run `macrolight ai models` to list the usable ones", *requested));
     }
     return *ref;
   }
@@ -243,7 +241,7 @@ std::expected<ArgumentValues, std::string> buildLaunchArguments(const Entrypoint
   const auto fail = [&](auto &&message) {
     std::ostringstream oss;
 
-    oss << message << "\n" << "Usage: vicinae cmd launch " << std::string{id};
+    oss << message << "\n" << "Usage: macrolight cmd launch " << std::string{id};
 
     for (const auto &[idx, arg] : manifestArgs | vicinae::enumerate) {
       auto openChar = arg.required ? '<' : '[';
@@ -468,43 +466,6 @@ ipc_gen::Result<ipc_gen::DMenuResponse>::Future IpcService::dmenu(ipc_gen::DMenu
   return future;
 }
 
-ipc_gen::Result<void>::Future IpcService::browserInit(ipc_gen::BrowserInitRequest req) {
-  std::shared_ptr<AbstractBrowserPeer> peer;
-
-  if (req.protocolVersion.value_or(1) >= BROWSER_PROTOCOL_VERSION) {
-    peer = std::make_shared<IpcBrowserPeer>(*this);
-  } else {
-    qWarning() << "Browser extension in" << req.name.c_str() << "is too old, it needs to be updated";
-  }
-
-  m_ctx.services->browserExtension()->registerBrowser({.id = req.id,
-                                                       .name = req.name,
-                                                       .engine = req.engine,
-                                                       .version = req.version,
-                                                       .permissions = req.permissions,
-                                                       .optionalPermissions = req.optionalPermissions,
-                                                       .peer = std::move(peer)});
-  m_browser = std::move(req);
-
-  return ipc_gen::Result<void>::ok();
-}
-
-ipc_gen::Result<void>::Future IpcService::browserTabsChanged(std::vector<ipc_gen::BrowserTabInfo> tabs) {
-  if (!m_browser) return ipc_gen::Result<void>::fail("Only browser extensions can do this");
-
-  m_ctx.services->browserExtension()->setTabs(m_browser->id, tabs);
-
-  return ipc_gen::Result<void>::ok();
-}
-
-ipc_gen::Result<void>::Future IpcService::browserPermissionsChanged(std::vector<std::string> permissions) {
-  if (!m_browser) return ipc_gen::Result<void>::fail("Only browser extensions can do this");
-
-  m_ctx.services->browserExtension()->setPermissions(m_browser->id, std::move(permissions));
-
-  return ipc_gen::Result<void>::ok();
-}
-
 // IpcConnection
 
 void IpcConnection::SocketTransport::send(std::string_view data) {
@@ -544,11 +505,6 @@ void IpcConnection::handleRead() {
 IpcCommandServer::IpcCommandServer(ApplicationContext *ctx, QObject *parent) : QObject(parent), m_ctx(*ctx) {}
 
 void IpcCommandServer::handleDisconnection(IpcConnection *connection) {
-  // drop the browser first, so that nothing calls into the connection while it is torn down
-  if (const auto &browser = connection->service()->browser()) {
-    m_ctx.services->browserExtension()->unregisterBrowser(browser->id);
-  }
-
   connection->deleteLater();
 }
 
@@ -562,10 +518,8 @@ void IpcCommandServer::handleConnection() {
 }
 
 bool IpcCommandServer::start(const std::string &name) {
-#ifndef _WIN32
   // Named pipes have no filesystem entry; only a POSIX socket file can go stale and block listen().
   if (std::filesystem::exists(name)) { std::filesystem::remove(name); }
-#endif
 
   if (!m_server.listen(QString::fromStdString(name))) {
     qDebug() << "CommandServer failed to listen" << m_server.errorString();

@@ -6,14 +6,14 @@ export const dataDir = () => {
 	if (process.platform === "win32") {
 		const local =
 			process.env.LOCALAPPDATA ?? path.join(os.homedir(), "AppData", "Local");
-		return path.join(local, "vicinae", "data");
+		return path.join(local, "macrolight", "data");
 	}
 	if (process.platform === "darwin")
-		return path.join(os.homedir(), ".local", "share", "vicinae");
+		return path.join(os.homedir(), ".local", "share", "macrolight");
 
 	return path.join(
 		process.env.XDG_DATA_HOME ?? path.join(os.homedir(), ".local", "share"),
-		"vicinae",
+		"macrolight",
 	);
 };
 
@@ -26,7 +26,13 @@ export const extensionInternalSupportDir = (id: string) =>
 
 export const BUILD_OPTIONS = {
 	bundle: true,
-	external: ["react", "react/jsx-runtime", "@vicinae/api", "@raycast/api"],
+	external: [
+		"react",
+		"react/jsx-runtime",
+		"@macrolight/api",
+		"@vicinae/api",
+		"@raycast/api",
+	],
 	format: "cjs",
 	jsx: "automatic",
 	platform: "node",

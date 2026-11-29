@@ -1,7 +1,6 @@
-import { getClient } from "./client";
-
 /**
- * Use browser extension features, provided that the user has it installed and active.
+ * Browser extension features are not supported by this build. The namespace is kept so that
+ * extensions which import it still load; `environment.canAccess(BrowserExtension)` returns false.
  */
 export namespace BrowserExtension {
 	export type Tab = {
@@ -18,25 +17,17 @@ export namespace BrowserExtension {
 		close: () => void;
 	};
 
+	const unavailable = () =>
+		Promise.reject(new Error("The browser extension is not supported"));
+
 	export async function getTabs(): Promise<Tab[]> {
-		const browser = getClient().BrowserExtension;
-		return browser.getTabs().then((bb) =>
-			bb.map<Tab>((b) => ({
-				...b,
-				focus: () => {
-					getClient().BrowserExtension.focusTab(b.browserId, b.id);
-				},
-				close: () => {
-					getClient().BrowserExtension.closeTab(b.browserId, b.id);
-				},
-			})),
-		);
+		return unavailable();
 	}
 
 	export async function closeTab(
-		browserId: string,
-		tabId: number,
+		_browserId: string,
+		_tabId: number,
 	): Promise<void> {
-		return getClient().BrowserExtension.closeTab(browserId, tabId);
+		return unavailable();
 	}
 }

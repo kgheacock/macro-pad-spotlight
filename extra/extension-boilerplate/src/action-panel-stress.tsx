@@ -6,7 +6,7 @@ import {
 	showToast,
 	Toast,
 	useNavigation,
-} from "@vicinae/api";
+} from "@macrolight/api";
 import { useState, useEffect, useCallback } from "react";
 
 function useTick(ms: number) {

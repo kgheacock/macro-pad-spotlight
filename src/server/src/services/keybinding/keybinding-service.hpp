@@ -9,21 +9,13 @@ class KeyBindingService {
 public:
   // Qt swaps Control and Meta on macOS, so Qt::MetaModifier is the physical Control key there.
   // Navigation chords are physical-Control idioms on every platform; regular shortcuts keep the swap.
-#ifdef Q_OS_MACOS
   static constexpr Qt::KeyboardModifier PHYSICAL_CTRL = Qt::MetaModifier;
-#else
-  static constexpr Qt::KeyboardModifier PHYSICAL_CTRL = Qt::ControlModifier;
-#endif
 
   // "default" resolves to the platform scheme: vim-style on Linux, native keys on macOS.
   static KeyBindingMode getMode(const std::string &keybinding) {
     if (keybinding == "vim") { return KeyBindingMode::Vim; }
     if (keybinding == "emacs") { return KeyBindingMode::Emacs; }
-#ifdef Q_OS_MACOS
     return KeyBindingMode::Native;
-#else
-    return KeyBindingMode::Vim;
-#endif
   }
 
   static bool usesOnly(QKeyEvent *event, Qt::KeyboardModifiers required) {
@@ -35,11 +27,7 @@ public:
   static bool isDownKey(QKeyEvent *event, const std::string &keybinding) {
     switch (getMode(keybinding)) {
     case KeyBindingMode::Native:
-#ifdef Q_OS_MACOS
       return usesOnly(event, PHYSICAL_CTRL) && event->key() == Qt::Key_N;
-#else
-      return false;
-#endif
     case KeyBindingMode::Emacs:
       return usesOnly(event, PHYSICAL_CTRL) && event->key() == Qt::Key_N;
     case KeyBindingMode::Vim:
@@ -51,11 +39,7 @@ public:
   static bool isUpKey(QKeyEvent *event, const std::string &keybinding) {
     switch (getMode(keybinding)) {
     case KeyBindingMode::Native:
-#ifdef Q_OS_MACOS
       return usesOnly(event, PHYSICAL_CTRL) && event->key() == Qt::Key_P;
-#else
-      return false;
-#endif
     case KeyBindingMode::Emacs:
       return usesOnly(event, PHYSICAL_CTRL) && event->key() == Qt::Key_P;
     case KeyBindingMode::Vim:

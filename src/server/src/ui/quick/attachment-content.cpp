@@ -29,13 +29,7 @@ std::optional<QString> AttachmentContent::localPath() const {
 bool AttachmentContent::hasFile() const { return localPath().has_value(); }
 
 QString AttachmentContent::revealLabel() const {
-#ifdef Q_OS_MACOS
   return tr("Show in Finder");
-#elif defined(Q_OS_WIN)
-  return tr("Show in File Explorer");
-#else
-  return tr("Show in File Manager");
-#endif
 }
 
 bool AttachmentContent::canOpen() const {

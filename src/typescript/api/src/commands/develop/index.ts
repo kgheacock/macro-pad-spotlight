@@ -132,7 +132,7 @@ const develop: CommandDef = {
 			await vicinae.ping();
 		} catch (error) {
 			console.error(
-				`Failed to ping vicinae\n`,
+				`Failed to ping MacroLight\n`,
 				error instanceof Error ? error.message : error,
 			);
 			return;

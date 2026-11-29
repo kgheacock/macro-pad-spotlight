@@ -1,105 +1,41 @@
-> **macro-pad-spotlight** is a modified fork of [Vicinae](https://github.com/vicinaehq/vicinae),
-> with changes by [kgheacock](https://github.com/kgheacock) starting 2026-11-28.
-> It is not affiliated with or endorsed by the Vicinae project.
-> It is distributed under the [GNU General Public License v3.0](LICENSE), without any warranty.
-> Third-party components keep their own licenses and notices.
-> The Git history records each change. The rest of this README comes from upstream.
+<p align="center">
+  <img width="128" src="extra/macrolight.png" alt="MacroLight icon">
+</p>
 
-<div>
-  <p align="center">
-    <img
-      width="96"
-      src="extra/vicinae.png"
-      alt="Vicinae text logo"
-    />
-  </p>
-  
-  <h1 align="center"><b>Vicinae</b></h1>
-  <h4 align="center">A focused launcher for your desktop</h4>
-  
-  <p align="center">
-     <a href="https://vicinae.com"><img src="https://img.shields.io/badge/website-vicinae.com-black.svg" alt="Website"></a>
-    <a href="https://discord.gg/rP4ecD42p7"><img src="https://img.shields.io/badge/Discord-Join-5865F2?logo=discord&logoColor=white" alt="Discord"></a>
-  </p>
-  <img alt="Vicinae screenshot" src="extra/screenshot.png" />
-</div>
+<h1 align="center">MacroLight</h1>
 
+A launcher for macOS, built for use with macro-pad.
 
-**Vicinae** (pronounced _"vee-CHEE-nay"_) is a high-performance, native command palette for your desktop.
+## About this fork
 
-Out of the box, Vicinae can be your:
+MacroLight is a modified version of [Vicinae](https://github.com/vicinaehq/vicinae), with changes by
+[kgheacock](https://github.com/kgheacock) starting 2026-11-28. It is not affiliated with or endorsed by
+the Vicinae project. Compared with Vicinae, it:
 
-- [Dictation](https://docs.vicinae.com/dictation)
-- [AI chat](https://docs.vicinae.com/ai)
-- app search
-- [clipboard history](https://docs.vicinae.com/clipboard)
-- [text expander (snippets)](https://docs.vicinae.com/snippets)
-- [file search](https://docs.vicinae.com/file-search)
-- [browser tab switcher](https://docs.vicinae.com/browser-extension)
-- [emoji picker](https://docs.vicinae.com/emoji)
-- [calculator](https://docs.vicinae.com/calculator)
-- [window/workspace switcher](https://docs.vicinae.com/window)
-- font browser
-- volume controller
+- supports macOS only
+- has no browser extension, telemetry, or automatic update checks
+- does not use the Vicinae Store or other Vicinae services, so the calculator has no currency conversion
+- uses its own name, icon, app ID, and data folders
 
-When you need more, Vicinae can be extended in several ways:
+## Building
 
-- [React/Typescript extensions](https://docs.vicinae.com/extensions/introduction), compatible with the Raycast ecosystem. In-app integration with the [Vicinae store](https://www.vicinae.com/extensions) and the [Raycast store](https://www.raycast.com/store).
-- [Script commands](https://docs.vicinae.com/scripts/getting-started), also compatible with the Raycast feature of the same name, with special Vicinae additions.
-- [dmenu style menu creation](https://docs.vicinae.com/dmenu), the linux minimalist way!
+Requires an Apple silicon Mac, Xcode, Node.js, and Homebrew.
 
-## Documentation
+```sh
+make mac-deps
+cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DBUNDLE_SOULVER_CORE=OFF
+cmake --build build
+```
 
-Everything you need to know to get started with Vicinae is at [vicinae.com](https://vicinae.com). If you have any question, please feel free to come ask it on [discord](https://discord.gg/rP4ecD42p7)!
+Run `make mac-bundle` to assemble `build/bin/MacroLight.app`, or `make dmg` to build a disk image.
+To sign and notarize it, set `MACROLIGHT_CODESIGN_IDENTITY` before the CMake step, and set
+`MACROLIGHT_NOTARY_PROFILE` to a `notarytool` keychain profile.
 
-## Sponsors
+SoulverCore, an optional calculator library that is not open source, is on by default.
+`-DBUNDLE_SOULVER_CORE=OFF` leaves it out.
 
-### Gold sponsors
+## License
 
-<table>
-  <tbody>
-    <tr>
-      <td align="center" valign="middle">
-        <a href="https://depot.dev/?utm_source=vicinae&utm_medium=readme" target="_blank">
-          <picture>
-            <source media="(prefers-color-scheme: light)" srcset="https://depot.dev/assets/brand/horizontal/v2/depot-logo-horizontal-on-light-x3.png" />
-            <source media="(prefers-color-scheme: dark)" srcset="https://depot.dev/assets/brand/horizontal/v2/depot-logo-horizontal-on-dark-x3.png" />
-            <img src="https://depot.dev/assets/brand/horizontal/v2/depot-logo-horizontal-on-light-x3.png" width="450" alt="Depot logo" />
-          </picture>
-        </a>
-      </td>
-    </tr>
-  </tbody>
-</table>
-
-### Silver Sponsors
-
-<table>
-  <tbody>
-    <tr>
-      <td align="center" valign="middle">
-        <a href="https://coderabbit.link/vicinaehq" target="_blank"><img src="https://avatars.githubusercontent.com/u/132028505?s=200&v=4" height="100" alt="CodeRabbit logo"></a>
-      </td>
-    </tr>
-  </tbody>
-</table>
-
-### Supporter sponsors
-
-<table>
-  <tbody>
-    <tr>
-      <td align="center" valign="middle">
-        <a href="https://github.com/jaredallard" target="_blank"><img src="https://avatars.githubusercontent.com/u/2391349?v=4" height="60" alt="Jared Allard's pp"></a>
-      </td>
-    </tr>
-  </tbody>
-</table>
-
----
-
-[And all our other amazing sponsors!](https://github.com/sponsors/vicinaehq#sponsors)
-
-## Acknowledgments
-
-Special thanks to the [Soulver](https://soulver.app?utm_source=vicinae&utm_medium=readme) team for allowing us to ship SoulverCore as a calculator backend option on macOS.
+MacroLight is distributed under the [GNU General Public License v3.0](LICENSE), without any warranty.
+It is based on Vicinae, copyright the Vicinae contributors. Third-party components keep their own
+licenses and notices.

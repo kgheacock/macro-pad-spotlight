@@ -10,7 +10,7 @@ import type * as api from "./proto/api";
  *
  * @example
  * ```typescript
- * import { FileSearch } from '@vicinae/api';
+ * import { FileSearch } from '@macrolight/api';
  *
  * const results = await FileSearch.search('invoice');
  * console.log(`Found ${results.length} files`);

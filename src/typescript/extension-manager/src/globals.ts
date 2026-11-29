@@ -1,4 +1,4 @@
-import type { Environment } from "@vicinae/api";
+import type { Environment } from "@macrolight/api";
 import type { Client } from "./proto/api";
 import type { createRenderer } from "./reconciler";
 

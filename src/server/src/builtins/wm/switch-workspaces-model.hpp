@@ -68,11 +68,7 @@ protected:
   std::unique_ptr<ActionPanelState> buildActionPanel(const WorkspaceInfo &e) const override {
     auto panel = std::make_unique<ListActionPanelState>();
     auto main = panel->createSection();
-#ifdef Q_OS_WIN
-    const QString label = tr("Switch to desktop");
-#else
     const QString label = tr("Switch to workspace");
-#endif
     auto focus = new StaticAction(label, ImageURL::builtin(BuiltinIcon::SwitchWindows),
                                   [w = e.workspace](ApplicationContext *ctx) {
                                     ctx->services->windowManager()->provider()->focusWorkspaceSync(*w);

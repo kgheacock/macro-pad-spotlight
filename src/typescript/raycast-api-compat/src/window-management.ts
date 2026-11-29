@@ -1,4 +1,4 @@
-import * as vicinae from "@vicinae/api";
+import * as vicinae from "@macrolight/api";
 import { type RaycastApplication, transformApp } from "./system";
 
 type RaycastWindow = {

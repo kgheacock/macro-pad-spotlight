@@ -184,11 +184,7 @@ public:
       if (!picker) continue;
       picker->lockedPaths.clear();
       for (const auto &path : defaultSearchPaths()) {
-#ifdef Q_OS_WIN
-        picker->lockedPaths.emplace_back(QString::fromStdWString(path.wstring()));
-#else
         picker->lockedPaths.emplace_back(QString::fromStdString(path.string()));
-#endif
       }
       pref.setData(*picker);
     }

@@ -1,4 +1,4 @@
-import { Detail, type LaunchProps } from "@vicinae/api";
+import { Detail, type LaunchProps } from "@macrolight/api";
 
 export default function ContextEcho(props: LaunchProps) {
 	return (

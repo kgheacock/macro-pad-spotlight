@@ -16,7 +16,6 @@ static bool availableOnCurrentPlatform(const Raycast::Extension &ext) {
 
 RaycastStoreService::RaycastStoreService() {
   m_client.setBaseUrl(QStringLiteral("https://backend.raycast.com/api/v1"));
-  m_vicinaeClient.setBaseUrl(Environment::vicinaeApiBaseUrl());
 }
 
 const http::RequestOptions RaycastStoreService::s_requestOpts = {
@@ -72,20 +71,7 @@ QFuture<Raycast::DownloadExtensionResult> RaycastStoreService::downloadExtension
 }
 
 QFuture<Raycast::CompatResult> RaycastStoreService::fetchCompat() {
-  if (!Raycast::hasCompatSheet() || m_compatFetched) {
-    return QtFuture::makeReadyValueFuture<Raycast::CompatResult>(m_compat);
-  }
-
-  return m_vicinaeClient.get<Raycast::CompatMap>(QStringLiteral("/raycast/get-compat"))
-      .then([this](http::Client::Result<Raycast::CompatMap> result) -> Raycast::CompatResult {
-        if (!result) {
-          qWarning() << "[RaycastStore] compat fetch failed:" << result.error();
-          return Raycast::CompatMap{};
-        }
-        m_compat = std::move(*result);
-        m_compatFetched = true;
-        return m_compat;
-      });
+  return QtFuture::makeReadyValueFuture<Raycast::CompatResult>(m_compat);
 }
 
 QFuture<Raycast::ListResult>

@@ -7,7 +7,6 @@
 #include "builtins/vicinae/oauth-token-store-view-host.hpp"
 #include "builtins/vicinae/report-bug-command.hpp"
 #include "builtins/vicinae/builtin-icons-view-host.hpp"
-#include "services/telemetry/telemetry-service.hpp"
 #include "navigation-controller.hpp"
 #include "config/config.hpp"
 #include "builtins/vicinae/config-tools.hpp"
@@ -18,10 +17,7 @@
 #include "configure-fallback-command.hpp"
 #include "builtins/vicinae/search-emoji-command.hpp"
 #include "builtins/vicinae/search-tray-command.hpp"
-#ifdef Q_OS_MACOS
 #include "builtins/vicinae/search-menu-bar-command.hpp"
-#endif
-#include "builtins/vicinae/vicinae-store-command.hpp"
 #include "theme/colors.hpp"
 #include "ui/image/url.hpp"
 #include "command/builtin-url-command.hpp"
@@ -30,40 +26,12 @@
 #include <QCoreApplication>
 #include <qurlquery.h>
 
-class OpenDiscordCommand : public BuiltinUrlCommand {
-  Q_DECLARE_TR_FUNCTIONS(OpenDiscordCommand)
-
-  QString id() const override { return "join-discord-server"; }
-  QString name() const override { return tr("Join the Discord Server"); }
-  QString description() const override {
-    return tr("Open link to join the official Vicinae discord server.");
-  }
-  ImageURL iconUrl() const override {
-    return ImageURL::builtin(BuiltinIcon::Discord).setBackgroundTint(Omnicast::ACCENT_COLOR);
-  }
-  std::vector<QString> keywords() const override { return {"help", "support"}; }
-  QUrl url(const ArgumentValues &values) const override { return Omnicast::DISCORD_INVITE_LINK; }
-};
-
-class SponsorVicinaeCommand : public BuiltinUrlCommand {
-  Q_DECLARE_TR_FUNCTIONS(SponsorVicinaeCommand)
-
-  QString id() const override { return "sponsor"; }
-  QString name() const override { return tr("Donate to Vicinae"); }
-  QString description() const override { return tr("Open link to Vicinae's GitHub sponsor page"); }
-  ImageURL iconUrl() const override {
-    return ImageURL::builtin(BuiltinIcon::Heart).setBackgroundTint(Omnicast::ACCENT_COLOR);
-  }
-  std::vector<QString> keywords() const override { return {"sponsor", "donate"}; }
-  QUrl url(const ArgumentValues &values) const override { return Omnicast::GH_SPONSOR_LINK; }
-};
-
 class OpenVicinaeConfig : public BuiltinCallbackCommand {
   Q_DECLARE_TR_FUNCTIONS(OpenVicinaeConfig)
 
   QString id() const override { return "open-config-file"; }
   QString name() const override { return tr("Open Config File"); }
-  QString description() const override { return tr("Open the main vicinae configuration file"); }
+  QString description() const override { return tr("Open the main MacroLight configuration file"); }
   ImageURL iconUrl() const override {
     return ImageURL::builtin(BuiltinIcon::Pencil).setBackgroundTint(Omnicast::ACCENT_COLOR);
   }
@@ -81,14 +49,14 @@ class ShowLogs : public BuiltinCallbackCommand {
 
   QString id() const override { return "show-logs"; }
   QString name() const override { return tr("Show Log File"); }
-  QString description() const override { return tr("Open the Vicinae log file in your file browser"); }
+  QString description() const override { return tr("Open the MacroLight log file in your file browser"); }
   ImageURL iconUrl() const override {
     return ImageURL::builtin(BuiltinIcon::Paragraph).setBackgroundTint(Omnicast::ACCENT_COLOR);
   }
 
   void execute(CommandController &controller) const override {
     auto ctx = controller.context();
-    ctx->services->appDb()->showInFileBrowser(Omnicast::stateDir() / "vicinae.log", true);
+    ctx->services->appDb()->showInFileBrowser(Omnicast::stateDir() / "macrolight.log", true);
     ctx->navigation->closeWindow();
   }
 };
@@ -98,7 +66,7 @@ class OpenDefaultVicinaeConfig : public BuiltinCallbackCommand {
 
   QString id() const override { return "open-default-config"; }
   QString name() const override { return tr("Open Default Config File"); }
-  QString description() const override { return tr("Open the default vicinae configuration file"); }
+  QString description() const override { return tr("Open the default MacroLight configuration file"); }
   ImageURL iconUrl() const override {
     return ImageURL::builtin(BuiltinIcon::Pencil).setBackgroundTint(SemanticColor::Accent);
   }
@@ -136,9 +104,9 @@ class OpenSettingsCommand : public BuiltinCallbackCommand {
   Q_DECLARE_TR_FUNCTIONS(OpenSettingsCommand)
 
   QString id() const override { return "settings"; }
-  QString name() const override { return tr("Open Vicinae Settings"); }
+  QString name() const override { return tr("Open MacroLight Settings"); }
   QString description() const override {
-    return tr("Open the vicinae settings window, which is an independent floating window.");
+    return tr("Open the MacroLight settings window, which is an independent floating window.");
   }
   ImageURL iconUrl() const override {
     return ImageURL::builtin(BuiltinIcon::Cog).setBackgroundTint(Omnicast::ACCENT_COLOR);
@@ -171,43 +139,6 @@ class ReloadScriptDirectoriesCommand : public BuiltinCallbackCommand {
   }
 };
 
-class ForgetTelemetryCommand : public BuiltinCallbackCommand {
-  Q_DECLARE_TR_FUNCTIONS(ForgetTelemetryCommand)
-
-  QString id() const override { return "forget-telemetry"; }
-  QString name() const override { return tr("Forget Past Vicinae Telemetry"); }
-  QString description() const override {
-    return tr("Asks the vicinae server to anonymize telemetry data that was sent with your vicinae instance "
-              "ID attached. The ID is only linked to your vicinae install, which has no direct relationship "
-              "with your system.");
-  }
-
-  ImageURL iconUrl() const override {
-    return ImageURL(BuiltinIcon::XMarkCircle).setBackgroundTint(Omnicast::ACCENT_COLOR);
-  }
-
-  bool isDefaultDisabled() const override { return true; }
-
-  void execute(CommandController &controller) const override {
-    auto ctx = controller.context();
-    auto toast = ctx->services->toastService();
-    auto telemetry = ctx->services->telemetry();
-    auto config = ctx->services->config();
-
-    ctx->navigation->showWindow();
-    ctx->navigation->setSearchText(">"); // force to exit out of compact mode if it is enabled
-    toast->dynamic(tr("Processing..."));
-    telemetry->forget().then([toast, config](bool ok) {
-      if (ok) {
-        config->mergeWithUser({.telemetry = config::Partial<config::TelemetryConfig>{.systemInfo = false}});
-        toast->success(tr("Past telemetry was successfully detached from your vicinae user ID."));
-      } else {
-        toast->failure(tr("Failed to forget past telemetry data"));
-      }
-    });
-  }
-};
-
 class OAuthTokenStoreCommand : public BuiltinViewCommand<OAuthTokenStoreViewHost> {
   Q_DECLARE_TR_FUNCTIONS(OAuthTokenStoreCommand)
 
@@ -229,7 +160,7 @@ class IconBrowserCommand : public BuiltinViewCommand<BuiltinIconsViewHost> {
 
   QString id() const override { return "search-builtin-icons"; }
   QString name() const override { return tr("Search Builtin Icons"); }
-  QString description() const override { return tr("Search Vicinae builtin set of icons"); }
+  QString description() const override { return tr("Search MacroLight builtin set of icons"); }
   bool isDefaultDisabled() const override { return true; }
   ImageURL iconUrl() const override {
     ImageURL icon{BuiltinIcon::Box};
@@ -245,7 +176,7 @@ class InspectLocalStorage : public BuiltinViewCommand<LocalStorageViewHost> {
   QString name() const override { return tr("Inspect Local Storage"); }
   bool isDefaultDisabled() const override { return true; }
   QString description() const override {
-    return tr("Browse data stored in Vicinae's local storage. This includes data stored for builtin "
+    return tr("Browse data stored in MacroLight's local storage. This includes data stored for builtin "
               "extensions as well as third-party extensions making use of the LocalStorage API.");
   }
   ImageURL iconUrl() const override {
@@ -259,16 +190,9 @@ VicinaeExtension::VicinaeExtension() {
   registerCommand<RefreshAppsCommand>();
   registerCommand<ManageFallbackCommand>();
   registerCommand<SearchEmojiCommand>();
-#ifdef Q_OS_LINUX
-  registerCommand<SearchTrayCommand>();
-#endif
-#ifdef Q_OS_MACOS
   registerCommand<SearchMenuBarCommand>();
-#endif
   registerCommand<ReportVicinaeBugCommand>();
   registerCommand<OpenSettingsCommand>();
-  registerCommand<SponsorVicinaeCommand>();
-  registerCommand<VicinaeStoreCommand>();
   registerCommand<VicinaeListInstalledExtensionsCommand>();
   registerCommand<OpenVicinaeConfig>();
   registerCommand<OpenDefaultVicinaeConfig>();
@@ -279,7 +203,7 @@ VicinaeExtension::VicinaeExtension() {
       {.id = "read_config",
        .title = QCoreApplication::translate("VicinaeExtension", "Read Configuration"),
        .description = QCoreApplication::translate("VicinaeExtension",
-                                                  "Read the default and current Vicinae configuration."),
+                                                  "Read the default and current MacroLight configuration."),
        .icon = ImageURL::builtin(BuiltinIcon::Cog),
        .defaultPolicy = AI::ToolPolicy::Allow,
        .annotations = {.readOnly = true, .openWorld = false},
@@ -287,7 +211,7 @@ VicinaeExtension::VicinaeExtension() {
   registerTool(
       {.id = "write_config",
        .title = QCoreApplication::translate("VicinaeExtension", "Change Configuration"),
-       .description = QCoreApplication::translate("VicinaeExtension", "Change your Vicinae configuration."),
+       .description = QCoreApplication::translate("VicinaeExtension", "Change your MacroLight configuration."),
        .icon = ImageURL::builtin(BuiltinIcon::Cog),
        .annotations = {.destructive = true, .openWorld = false},
        .create = [] { return std::make_unique<WriteConfigTool>(*ServiceRegistry::instance()->config()); }});
@@ -318,7 +242,6 @@ VicinaeExtension::VicinaeExtension() {
        .create = [] { return std::make_unique<SetThemeTool>(*ServiceRegistry::instance()->config()); }});
 
   // disabled by default
-  registerCommand<ForgetTelemetryCommand>();
   registerCommand<IconBrowserCommand>();
   registerCommand<OAuthTokenStoreCommand>();
   registerCommand<InspectLocalStorage>();

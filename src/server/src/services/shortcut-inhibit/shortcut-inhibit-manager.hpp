@@ -3,10 +3,6 @@
 #include <qwindow.h>
 #include "common/types.hpp"
 #include "services/shortcut-inhibit/abstract-shortcut-inhibit-manager.hpp"
-#ifdef Q_OS_LINUX
-#include "environment.hpp"
-#include "services/shortcut-inhibit/wayland-shortcut-inhibit-manager.hpp"
-#endif
 
 class ShortcutInhibitManager : NonCopyable {
 public:
@@ -18,9 +14,6 @@ public:
 
 private:
   static std::unique_ptr<AbstractShortcutInhibitManager> createManager() {
-#ifdef Q_OS_LINUX
-    if (Environment::isWaylandSession()) { return std::make_unique<WaylandShortcutInhibitManager>(); }
-#endif
     return std::make_unique<DummyShortcutInhibitManager>();
   }
 

@@ -39,7 +39,8 @@ public:
   Status status() const { return m_status; }
   QString currentVersionTag() const;
   static std::filesystem::path downloadDir();
-  bool checksSupported() const { return m_currentVersion.has_value() && m_installer->supported(); }
+  // disabled: this fork has no release feed, and the default one offers upstream's builds
+  bool checksSupported() const { return false; }
 
   void downloadAndInstall();
   void skipAvailableVersion();

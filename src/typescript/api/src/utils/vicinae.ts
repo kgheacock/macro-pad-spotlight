@@ -10,15 +10,15 @@ export type VicinaeClientOptions = {
 
 const runtimeDir = (): string => {
 	if (process.platform === "darwin") {
-		return path.join(process.env.TMPDIR ?? "/tmp", "vicinae");
+		return path.join(process.env.TMPDIR ?? "/tmp", "macrolight");
 	}
-	return path.join(process.env.XDG_RUNTIME_DIR ?? "/tmp", "vicinae");
+	return path.join(process.env.XDG_RUNTIME_DIR ?? "/tmp", "macrolight");
 };
 
 export const serverSocketPath = (): string => {
 	if (process.platform === "win32")
 		return `\\\\.\\pipe\\vicinae-${os.userInfo().username}`;
-	return path.join(runtimeDir(), "vicinae.sock");
+	return path.join(runtimeDir(), "macrolight.sock");
 };
 
 export class VicinaeClient {
@@ -30,19 +30,19 @@ export class VicinaeClient {
 
 	refreshDevSession(extensionId: string): Promise<void> {
 		return this.deeplink(
-			`vicinae://api/extensions/develop/refresh?id=${extensionId}`,
+			`macrolight://api/extensions/develop/refresh?id=${extensionId}`,
 		);
 	}
 
 	startDevSession(extensionId: string): Promise<void> {
 		return this.deeplink(
-			`vicinae://api/extensions/develop/start?id=${extensionId}`,
+			`macrolight://api/extensions/develop/start?id=${extensionId}`,
 		);
 	}
 
 	stopDevSession(extensionId: string): Promise<void> {
 		return this.deeplink(
-			`vicinae://api/extensions/develop/stop?id=${extensionId}`,
+			`macrolight://api/extensions/develop/stop?id=${extensionId}`,
 		);
 	}
 
@@ -91,14 +91,14 @@ export class VicinaeClient {
 			);
 
 			socket.setTimeout(timeoutMs, () => {
-				fail(new Error("Timed out waiting for a response from Vicinae"));
+				fail(new Error("Timed out waiting for a response from MacroLight"));
 			});
 
 			socket.on("error", (error: NodeJS.ErrnoException) => {
 				if (error.code === "ENOENT" || error.code === "ECONNREFUSED") {
 					fail(
 						new Error(
-							`Could not connect to Vicinae at ${socketPath}. Is Vicinae running?`,
+							`Could not connect to MacroLight at ${socketPath}. Is MacroLight running?`,
 						),
 					);
 					return;

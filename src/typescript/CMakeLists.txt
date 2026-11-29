@@ -2,7 +2,6 @@ include(cmake/Api.cmake)
 include(cmake/RaycastCompat.cmake)
 include("Figura")
 
-
 set(EXT_MGR_SRC_DIR "${CMAKE_CURRENT_SOURCE_DIR}/extension-manager")
 set(EXT_MGR_OUT "${CMAKE_BINARY_DIR}/extension-runtime.js")
 set(EXT_PROTO_OUT "${EXT_MGR_SRC_DIR}/src/proto")
@@ -72,3 +71,17 @@ add_custom_command(
 add_custom_target(extension-manager ALL
 	DEPENDS ${EXT_MGR_OUT}
 )
+add_dependencies(extension-manager api raycast-compat)
+
+# the SDK that new extensions install, shipped in the app bundle
+set(API_PACKAGE_TARBALL "${CMAKE_BINARY_DIR}/macrolight-api.tgz")
+add_custom_command(
+    OUTPUT ${API_PACKAGE_TARBALL}
+    COMMAND npm pack --pack-destination ${CMAKE_BINARY_DIR}
+    COMMAND ${CMAKE_COMMAND} -E rename ${CMAKE_BINARY_DIR}/macrolight-api-0.0.0.tgz ${API_PACKAGE_TARBALL}
+    WORKING_DIRECTORY ${EXT_API_SRC_DIR}
+    DEPENDS ${API_STAMP}
+    COMMENT "Packaging the extension SDK"
+)
+add_custom_target(api-package ALL DEPENDS ${API_PACKAGE_TARBALL})
+add_dependencies(api-package api)

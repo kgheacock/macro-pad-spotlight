@@ -11,7 +11,7 @@
 	"license": "ISC",
 	"type": "commonjs",
 	"dependencies": {
-		"@vicinae/api": "file:../api"
+		"@macrolight/api": "file:../api"
 	},
 	"devDependencies": {
 		"@raycast/api": "^1.103.6",

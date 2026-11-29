@@ -37,7 +37,7 @@ QmlDevLoader::QmlDevLoader(QString sourceDir)
   connect(&m_watcher, &QFileSystemWatcher::directoryChanged, this, schedule);
 
   rescan();
-  qInfo() << "QML dev mode: serving Vicinae module from" << m_sourceDir;
+  qInfo() << "QML dev mode: serving MacroLight module from" << m_sourceDir;
 }
 
 QUrl QmlDevLoader::intercept(const QUrl &url, DataType type) {

@@ -67,7 +67,7 @@ QString ThemeFile::resolveAsString(SemanticColor color) const { return Utils::rg
 ThemeFile ThemeFile::vicinaeDark() {
   InitData data;
   data.id = "vicinae-dark";
-  data.name = "Vicinae Inkwell";
+  data.name = "MacroLight Inkwell";
   data.variant = ThemeVariant::Dark;
   data.description = "Cool ink grounds, warm sand accents";
   data.semantics = {
@@ -119,7 +119,7 @@ ThemeFile ThemeFile::vicinaeLight() {
   InitData data;
   data.id = "vicinae-light";
   data.variant = ThemeVariant::Light;
-  data.name = "Vicinae Sandstone";
+  data.name = "MacroLight Sandstone";
   data.description = "Warm cream grounds, deepened sand accents";
   data.semantics = {
       {SemanticColor::Background, QColor("#faf8f4")},

@@ -7,14 +7,9 @@
 #include <QJsonObject>
 #include "common/c-ptr.hpp"
 
-#ifndef Q_OS_MACOS
-#include "xdgpp/env/env.hpp"
-#include <dlfcn.h>
-#endif
 
 namespace fs = std::filesystem;
 
-#ifdef Q_OS_MACOS
 
 extern "C" {
 bool soulver_initialize(const char *resourcesPath);
@@ -39,53 +34,6 @@ bool SoulverCoreCalculator::start() {
   return canCompute;
 }
 
-#else
-
-constexpr const char *SHARED_LIB = "libSoulverWrapper.so";
-
-SoulverCoreCalculator::SoulverCoreCalculator() : m_dlHandle(dlopen(SHARED_LIB, RTLD_LAZY)) {
-
-  if (!m_dlHandle) {
-    qDebug() << "unable to load libSoulverWrapper" << dlerror();
-  } else {
-    loadABI();
-  }
-}
-
-bool SoulverCoreCalculator::isActivatable() const { return m_dlHandle && !availableResourcePaths().empty(); };
-
-bool SoulverCoreCalculator::start() {
-  for (const auto &path : availableResourcePaths()) {
-    if (m_abi.soulver_initialize(path.c_str())) break;
-  }
-
-  auto test = calculate("2+2");
-  bool const canCompute = test.has_value() && test.value().result == "4";
-
-  return canCompute;
-}
-
-void SoulverCoreCalculator::loadABI() {
-  m_abi.soulver_initialize =
-      reinterpret_cast<bool (*)(const char *)>(dlsym(m_dlHandle, "soulver_initialize"));
-  m_abi.soulver_is_initialized =
-      reinterpret_cast<bool (*)(void)>(dlsym(m_dlHandle, "soulver_is_initialized"));
-  m_abi.soulver_evaluate = reinterpret_cast<char *(*)(const char *)>(dlsym(m_dlHandle, "soulver_evaluate"));
-}
-
-std::vector<fs::path> SoulverCoreCalculator::availableResourcePaths() const {
-  std::error_code ec;
-  std::vector<fs::path> paths;
-
-  for (const auto &dir : xdgpp::dataDirs()) {
-    fs::path const resource = dir / "soulver-core" / "resources";
-    if (fs::is_directory(resource, ec)) { paths.emplace_back(resource); }
-  }
-
-  return paths;
-}
-
-#endif
 
 std::expected<AbstractCalculatorBackend::CalculatorResult, AbstractCalculatorBackend::CalculatorError>
 SoulverCoreCalculator::compute(const QString &question, const ComputeOptions &opts) {

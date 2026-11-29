@@ -143,19 +143,11 @@ struct ListPaginationOptions {
 };
 
 constexpr bool isNativePlatform() {
-#if defined(Q_OS_MACOS) || defined(Q_OS_WIN)
   return true;
-#else
-  return false;
-#endif
 }
 
 constexpr bool hasCompatSheet() {
-#ifdef Q_OS_LINUX
-  return true;
-#else
   return false;
-#endif
 }
 
 struct CompatInfo {
@@ -202,7 +194,5 @@ private:
 
   std::unordered_map<int, Raycast::ListResponse> m_cachedPages;
   Raycast::CompatMap m_compat;
-  bool m_compatFetched = false;
   http::Client m_client;
-  http::Client m_vicinaeClient;
 };

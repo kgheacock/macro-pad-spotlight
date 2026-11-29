@@ -27,7 +27,7 @@ const build: CommandDef = {
 		out: {
 			short: "o",
 			description:
-				"Path to output the compiled extension bundle to. Defaults to Vicinae extension directory.",
+				"Path to output the compiled extension bundle to. Defaults to MacroLight extension directory.",
 		},
 		src: {
 			short: "s",

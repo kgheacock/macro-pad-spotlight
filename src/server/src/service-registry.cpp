@@ -3,9 +3,6 @@
 #include "service-registry.hpp"
 #include "services/ai-commands/ai-command-store.hpp"
 #include "services/dictation/dictation-service.hpp"
-#ifdef Q_OS_LINUX
-#include "services/input-server/linux-input-server.hpp"
-#endif
 #include "services/audio-control/audio-control-service.hpp"
 #include "services/media-control/media-control-service.hpp"
 #include "extension/manager/extension-manager.hpp"
@@ -15,7 +12,6 @@
 #include "services/app-service/app-service.hpp"
 #include "services/window-material/window-material-manager.hpp"
 #include "services/shortcut-inhibit/shortcut-inhibit-manager.hpp"
-#include "services/browser-extension-service.hpp"
 #include "services/power-manager/power-manager.hpp"
 #include "services/tray-host/abstract-tray-host.hpp"
 #include "services/script-command/script-command-service.hpp"
@@ -29,9 +25,7 @@
 #include "services/local-storage/local-storage-service.hpp"
 #include "services/oauth/oauth-service.hpp"
 #include "services/raycast/raycast-store.hpp"
-#include "services/extension-store/vicinae-store.hpp"
 #include "services/root-item-manager/root-item-manager.hpp"
-#include "services/telemetry/telemetry-service.hpp"
 #include "services/update/update-service.hpp"
 #include "services/toast/toast-service.hpp"
 #include "services/window-manager/window-manager.hpp"
@@ -73,7 +67,6 @@ ToastService *ServiceRegistry::toastService() const { return m_toastService.get(
 ShortcutService *ServiceRegistry::shortcuts() const { return m_shortcutService.get(); }
 FileService *ServiceRegistry::fileService() const { return m_fileService.get(); }
 RaycastStoreService *ServiceRegistry::raycastStore() const { return m_raycastStoreService.get(); }
-VicinaeStoreService *ServiceRegistry::vicinaeStore() const { return m_vicinaeStoreService.get(); }
 ExtensionRegistry *ServiceRegistry::extensionRegistry() const { return m_extensionRegistry.get(); }
 OAuthService *ServiceRegistry::oauthService() const { return m_oauthService.get(); }
 
@@ -82,12 +75,6 @@ PowerManager *ServiceRegistry::powerManager() const { return m_powerManager.get(
 AbstractTrayHost *ServiceRegistry::trayHost() const { return m_trayHost.get(); }
 
 ScriptCommandService *ServiceRegistry::scriptDb() const { return m_scriptCommandService.get(); }
-
-BrowserExtensionService *ServiceRegistry::browserExtension() const { return m_browserExtensionService.get(); }
-
-#ifdef Q_OS_LINUX
-LinuxInputServer *ServiceRegistry::inputServer() const { return m_inputServer.get(); }
-#endif
 
 SnippetService *ServiceRegistry::snippetService() const { return m_snippetService.get(); }
 
@@ -106,7 +93,6 @@ ShortcutInhibitManager *ServiceRegistry::shortcutInhibitManager() const {
   return m_shortcutInhibitManager.get();
 }
 
-TelemetryService *ServiceRegistry::telemetry() const { return m_telemetry.get(); }
 AI::ConversationStore *ServiceRegistry::conversations() const { return m_conversations.get(); }
 
 void ServiceRegistry::setConversations(std::unique_ptr<AI::ConversationStore> store) {
@@ -173,9 +159,6 @@ void ServiceRegistry::ServiceRegistry::setRootItemManager(std::unique_ptr<RootIt
 void ServiceRegistry::ServiceRegistry::setRaycastStore(std::unique_ptr<RaycastStoreService> service) {
   m_raycastStoreService = std::move(service);
 }
-void ServiceRegistry::ServiceRegistry::setVicinaeStore(std::unique_ptr<VicinaeStoreService> service) {
-  m_vicinaeStoreService = std::move(service);
-}
 void ServiceRegistry::ServiceRegistry::setOAuthService(std::unique_ptr<OAuthService> service) {
   m_oauthService = std::move(service);
 }
@@ -223,16 +206,6 @@ void ServiceRegistry::setScriptDb(std::unique_ptr<ScriptCommandService> service)
   m_scriptCommandService = std::move(service);
 }
 
-void ServiceRegistry::setBrowserExtension(std::unique_ptr<BrowserExtensionService> service) {
-  m_browserExtensionService = std::move(service);
-}
-
-#ifdef Q_OS_LINUX
-void ServiceRegistry::setInputServer(std::unique_ptr<LinuxInputServer> server) {
-  m_inputServer = std::move(server);
-}
-#endif
-
 void ServiceRegistry::setSnippetServerBackend(std::unique_ptr<AbstractSnippetServer> backend) {
   m_snippetServerBackend = std::move(backend);
 }
@@ -263,10 +236,6 @@ void ServiceRegistry::setWindowMaterialManager(std::unique_ptr<WindowMaterialMan
 
 void ServiceRegistry::setShortcutInhibitManager(std::unique_ptr<ShortcutInhibitManager> service) {
   m_shortcutInhibitManager = std::move(service);
-}
-
-void ServiceRegistry::setTelemetry(std::unique_ptr<TelemetryService> telemetry) {
-  m_telemetry = std::move(telemetry);
 }
 
 void ServiceRegistry::setUpdateService(std::unique_ptr<UpdateService> service) {

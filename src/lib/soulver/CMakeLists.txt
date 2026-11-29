@@ -3,10 +3,6 @@ set(PROJECT_NAME vicinae-soulver)
 project(${PROJECT_NAME})
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-if (NOT APPLE)
-	message(FATAL_ERROR "vicinae-soulver can only be built on macOS")
-endif()
-
 list(APPEND CMAKE_MODULE_PATH ${CMAKE_CURRENT_SOURCE_DIR}/../../../cmake)
 
 include(FetchContent)

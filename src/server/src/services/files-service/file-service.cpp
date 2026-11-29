@@ -1,17 +1,6 @@
 #include "file-service.hpp"
-#if defined(Q_OS_LINUX)
-#include "file-indexer/file-indexer.hpp"
-#include "linux/xbel-recent-files-provider.hpp"
-#elif defined(Q_OS_MACOS)
 #include "macos/spotlight-file-indexer.hpp"
 #include "macos/spotlight-recent-files-provider.hpp"
-#elif defined(Q_OS_WIN)
-#include "windows/win-file-indexer-selector.hpp"
-#include "windows/win-recent-files-provider.hpp"
-#else
-#include "dummy-file-indexer.hpp"
-#include "dummy-recent-files-provider.hpp"
-#endif
 
 namespace fs = std::filesystem;
 
@@ -39,17 +28,6 @@ void FileService::preferencesChanged(const FilePreferences &preferences) {
 bool FileService::isAvailable() const { return m_indexer->isAvailable(); }
 
 FileService::FileService() {
-#if defined(Q_OS_LINUX)
-  m_indexer = std::make_unique<FileIndexer>();
-  m_recentFiles = std::make_unique<XbelRecentFilesProvider>();
-#elif defined(Q_OS_MACOS)
   m_indexer = std::make_unique<SpotlightFileIndexer>();
   m_recentFiles = std::make_unique<SpotlightRecentFilesProvider>();
-#elif defined(Q_OS_WIN)
-  m_indexer = std::make_unique<WinFileIndexerSelector>();
-  m_recentFiles = std::make_unique<WinRecentFilesProvider>();
-#else
-  m_indexer = std::make_unique<DummyFileIndexer>();
-  m_recentFiles = std::make_unique<DummyRecentFilesProvider>();
-#endif
 }

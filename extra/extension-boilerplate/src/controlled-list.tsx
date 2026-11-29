@@ -1,5 +1,5 @@
 import React, { useState, useMemo } from "react";
-import { Action, ActionPanel, Icon, List, showToast } from "@vicinae/api";
+import { Action, ActionPanel, Icon, List, showToast } from "@macrolight/api";
 
 export default function ControlledList() {
 	// search is explicitly controlled by state

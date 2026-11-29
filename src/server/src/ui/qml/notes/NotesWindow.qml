@@ -30,7 +30,7 @@ Window {
     color: "transparent"
     objectName: "vicinae-notes"
     // Stable prefix for window-manager rules.
-    title: "Vicinae Notes — %1".arg(NotesWindowHost.title || qsTr("Untitled Note"))
+    title: "MacroLight Notes — %1".arg(NotesWindowHost.title || qsTr("Untitled Note"))
     flags: Qt.Window | Qt.WindowTitleHint | Qt.WindowCloseButtonHint | Qt.WindowMinimizeButtonHint | Qt.WindowMaximizeButtonHint | root.stayOnTopFlag
     WindowMaterial.enabled: root.translucentBackground
     onClosing: event => event.accepted = NotesWindowHost.requestClose()

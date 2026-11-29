@@ -11,8 +11,5 @@ endfunction()
 # Added as a source so CMake merges it into the linker-generated manifest via mt.exe,
 # rather than embedding a second, conflicting MANIFEST resource.
 function(vicinae_enable_utf8 target)
-	if(WIN32)
-		target_sources(${target} PRIVATE "${CMAKE_SOURCE_DIR}/extra/windows/vicinae.manifest")
-	endif()
 endfunction()
 

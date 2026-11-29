@@ -137,7 +137,7 @@ export interface Environment {
 	 *
 	 *  @example
 	 * ```typescript
-	 * import { BrowserExtension, environment } from "@vicinae/api";
+	 * import { BrowserExtension, environment } from "@macrolight/api";
 	 *
 	 * export default async function Command() {
 	 *   if (environment.canAccess(BrowserExtension)) {
@@ -169,7 +169,7 @@ export interface Environment {
  *
  * @example
  * ```typescript
- * import { environment } from '@vicinae/api';
+ * import { environment } from '@macrolight/api';
  *
  * console.log({ environment });
  * ```

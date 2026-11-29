@@ -23,11 +23,6 @@ __cmake*
 /qt6
 **/.qmlls.ini
 
-/AppDir
-*AppImage
-
-/result
-
 heaptrack*
 
 .claude/*
@@ -43,7 +38,6 @@ heaptrack*
 /tmp
 
 /internal-docs
-
 
 .worktrees
 .envrc.local

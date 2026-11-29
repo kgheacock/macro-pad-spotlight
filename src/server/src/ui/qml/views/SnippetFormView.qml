@@ -42,7 +42,7 @@ Item {
                     stacked: true
                     label: qsTr("Content")
                     error: root.host.contentError
-                    info: qsTr("You can use {dynamic placeholders} to make the content dynamic: <a href=\"https://docs.vicinae.com/snippets\">learn more</a>.")
+                    info: qsTr("You can use {dynamic placeholders} to make the content dynamic.")
 
                     FormTextArea {
                         // fills what the form has left, the text scrolls inside when it needs more
@@ -70,7 +70,7 @@ Item {
                     stacked: true
                     label: qsTr("Keyword")
                     error: root.host.keywordError
-                    info: root.host.serverRunning ? qsTr("Typing this keyword anywhere will result in it being replaced by the content of the snippet.") : qsTr("The snippet server is not running. Keyword expansion is unavailable. <a href=\"https://docs.vicinae.com/snippets\">Learn more</a>.")
+                    info: root.host.serverRunning ? qsTr("Typing this keyword anywhere will result in it being replaced by the content of the snippet.") : qsTr("The snippet server is not running. Keyword expansion is unavailable.")
 
                     FormTextInput {
                         text: root.host.keyword

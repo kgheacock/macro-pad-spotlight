@@ -27,7 +27,6 @@
 #include "builtins/dictation/dictation.hpp"
 #include "builtins/root/provider-search-view-host.hpp"
 #include "builtins/raycast/raycast-store-detail-host.hpp"
-#include "builtins/vicinae/vicinae-store-detail-host.hpp"
 #include "services/dictation/dictation-service.hpp"
 #include "services/toast/toast.hpp"
 #include "vicinae.hpp"
@@ -56,7 +55,7 @@ std::expected<void, std::string> IpcCommandHandler::handleUrl(const QUrl &url) {
 
   // TODO: add a "quit" command to handle graceful shutdown (requires more work than you would expect)
   if (command == "kill") {
-    qInfo() << "Killing vicinae server because a new instance was started";
+    qInfo() << "Killing MacroLight server because a new instance was started";
     QCoreApplication::exit(1);
     return {};
   }
@@ -215,7 +214,7 @@ std::expected<void, std::string> IpcCommandHandler::handleUrl(const QUrl &url) {
       if (!dictation->cancelSession()) return std::unexpected("No active dictation");
       return {};
     }
-    return std::unexpected("Usage: vicinae://dictation/<start|stop|cancel|toggle>");
+    return std::unexpected("Usage: macrolight://dictation/<start|stop|cancel|toggle>");
   }
 
   if (command == "pop_current") {
@@ -237,12 +236,15 @@ std::expected<void, std::string> IpcCommandHandler::handleUrl(const QUrl &url) {
   if (command == "extensions") {
     auto segments = path.sliced(1).split('/', Qt::SkipEmptyParts);
 
-    if (segments.size() != 2) return std::unexpected("Usage: vicinae://extensions/<author>/<extension-name>");
+    if (segments.size() != 2) return std::unexpected("Usage: macrolight://extensions/<author>/<extension-name>");
 
     auto scheme = url.scheme();
-    BaseView *host = (scheme == "raycast" || scheme == "com.raycast")
-                         ? static_cast<BaseView *>(new RaycastStoreDetailHost(segments[0], segments[1]))
-                         : static_cast<BaseView *>(new VicinaeStoreDetailHost(segments[0], segments[1]));
+
+    if (scheme != "raycast" && scheme != "com.raycast") {
+      return std::unexpected("Only Raycast extension links are supported");
+    }
+
+    BaseView *host = new RaycastStoreDetailHost(segments[0], segments[1]);
 
     m_ctx.navigation->popToRoot({.clearSearch = false});
     m_ctx.navigation->pushView(host);
@@ -257,7 +259,7 @@ std::expected<void, std::string> IpcCommandHandler::handleUrl(const QUrl &url) {
 
     if (verb == "set") {
       if (components.size() != 2) {
-        return std::unexpected("Correct usage is vicinae://theme/set/<theme_id>");
+        return std::unexpected("Correct usage is macrolight://theme/set/<theme_id>");
       }
 
       QString const &id = components.at(1);

@@ -13,9 +13,6 @@
 #include "internal/http-client.hpp"
 #include "generated/version.h"
 #include "vicinae.hpp"
-#ifdef Q_OS_WIN
-#include "internal/zip/unzip.hpp"
-#endif
 
 namespace fs = std::filesystem;
 
@@ -24,7 +21,6 @@ NodeRuntime::NodeRuntime(QObject *parent) : QObject(parent) {
   connect(this, &NodeRuntime::installFailed, this, [this]() { m_downloadStarted = false; });
 }
 
-#ifndef Q_OS_WIN
 // exec node through a hard link so the process shows up as "vicinae-ext-runtime"
 // instead of a bare "node" in system monitors
 fs::path NodeRuntime::tagged(const fs::path &node) {
@@ -44,15 +40,10 @@ fs::path NodeRuntime::tagged(const fs::path &node) {
 
   return tagged;
 }
-#endif
 
 fs::path NodeRuntime::managedExecutable() const {
   const fs::path dir = Omnicast::dataDir() / "node" / VICINAE_NODE_RUNTIME_VERSION;
-#ifdef Q_OS_WIN
-  return dir / "node.exe";
-#else
   return dir / "node";
-#endif
 }
 
 std::optional<fs::path> NodeRuntime::executable() {
@@ -72,11 +63,7 @@ std::optional<fs::path> NodeRuntime::executable() {
 #if VICINAE_NODE_RUNTIME_DOWNLOAD
   const fs::path managed = managedExecutable();
   if (std::error_code ec; fs::is_regular_file(managed, ec)) {
-#ifdef Q_OS_WIN
-    return managed;
-#else
     return tagged(managed);
-#endif
   }
 
   if (!m_downloadStarted) download();
@@ -92,11 +79,7 @@ void NodeRuntime::download() {
 
   std::error_code ec;
   fs::create_directories(Omnicast::cacheDir(), ec);
-#ifdef Q_OS_WIN
-  const fs::path archive = Omnicast::cacheDir() / "node.zip";
-#else
   const fs::path archive = Omnicast::cacheDir() / "node.tar.gz";
-#endif
 
   qInfo() << "Downloading node runtime from" << VICINAE_NODE_RUNTIME_URL;
 
@@ -144,24 +127,6 @@ void NodeRuntime::install(const fs::path &archive) {
 }
 
 bool NodeRuntime::extract(const fs::path &archive, const fs::path &dest) {
-#ifdef Q_OS_WIN
-  Unzipper unzip(archive);
-  if (!unzip) {
-    qCritical() << "Failed to open node runtime archive" << archive.c_str();
-    return false;
-  }
-
-  for (auto &entry : unzip.listFiles()) {
-    if (entry.path().filename() != "node.exe") continue;
-    const std::string data = entry.readAll();
-    std::ofstream ofs(dest / "node.exe", std::ios::binary);
-    ofs.write(data.data(), static_cast<std::streamsize>(data.size()));
-    return ofs.good();
-  }
-
-  qCritical() << "node.exe not found in runtime archive";
-  return false;
-#else
   qInfo() << "Extracting" << VICINAE_NODE_RUNTIME_TAR_MEMBER << "to" << dest.c_str();
 
   QProcess tar;
@@ -176,5 +141,4 @@ bool NodeRuntime::extract(const fs::path &archive, const fs::path &dest) {
   }
 
   return true;
-#endif
 }

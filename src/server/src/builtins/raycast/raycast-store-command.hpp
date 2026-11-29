@@ -25,25 +25,11 @@ class RaycastStoreCommand : public TypedCallbackCommand<StoreIntroPreferences> {
     const bool alwaysShowIntro = ctrl.preferences().alwaysShowIntro;
 
     if (alwaysShowIntro || !ctrl.storage().getItem("introCompleted").toBool()) {
-      static const QString INTRO = [] {
-        QString intro = tr(R"(
+      static const QString INTRO = tr(R"(
 # Welcome to the Raycast Extension Store
 
-Vicinae provides direct integration with the official [Raycast store](https://www.raycast.com/store), allowing you to search and install Raycast extensions directly from Vicinae.
+MacroLight provides direct integration with the official [Raycast store](https://www.raycast.com/store), allowing you to search and install Raycast extensions directly from MacroLight.
 )");
-        if constexpr (Raycast::hasCompatSheet()) {
-          intro += tr(R"(
-Each extension has a colored compatibility indicator showing how well it works on Linux.
-
-Vicinae also has its own [extension store](vicinae://launch/core/store), which does not suffer from these limitations.
-)");
-        } else {
-          intro += tr(R"(
-Vicinae also has its own [extension store](vicinae://launch/core/store).
-)");
-        }
-        return intro;
-      }();
       auto icon = plainIcon();
       auto storage = ctrl.storage();
       ctx->navigation->pushView(

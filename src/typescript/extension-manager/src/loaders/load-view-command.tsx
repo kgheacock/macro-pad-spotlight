@@ -1,4 +1,4 @@
-import { environment, type LaunchProps } from "@vicinae/api";
+import { environment, type LaunchProps } from "@macrolight/api";
 import { createRenderer, serializeViews, type ViewData } from "../reconciler";
 import { type ComponentType, Suspense } from "react";
 import * as React from "react";

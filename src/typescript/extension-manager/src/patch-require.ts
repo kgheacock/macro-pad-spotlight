@@ -32,7 +32,7 @@ export const patchRequire = (env: EnvironmentType) => {
 	const reconciler = require("react-reconciler");
 	const react = require("react");
 	const jsxRuntime = require("react/jsx-runtime");
-	const api = require("@vicinae/api");
+	const api = require("@macrolight/api");
 	const apiCompat = require("@vicinae/raycast-api-compat");
 	delete process.env.NODE_ENV;
 
@@ -54,6 +54,8 @@ export const patchRequire = (env: EnvironmentType) => {
 		react: () => react,
 		"react/jsx-runtime": () => jsxRuntime,
 		"react-reconciler": () => reconciler,
+		"@macrolight/api": () => api,
+		// extensions written against the upstream package name keep working
 		"@vicinae/api": () => api,
 		"@raycast/api": () => raycastApi,
 	};

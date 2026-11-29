@@ -62,6 +62,5 @@ struct ExtensionManifest {
   static std::expected<ExtensionManifest, ManifestError> fromPackageJson(const std::filesystem::path &path);
 
   bool isFromRaycastStore() const { return provenance == ExtensionManifest::Provenance::Raycast; }
-  bool isFromVicinaeStore() const { return provenance == ExtensionManifest::Provenance::Vicinae; }
   bool isLocal() const { return provenance == ExtensionManifest::Provenance::Local; }
 };

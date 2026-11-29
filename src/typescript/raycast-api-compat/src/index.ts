@@ -1,6 +1,6 @@
 /**
  * Raycast compatible entrypoint.
- * We mostly re-export @vicinae/api stuff but it is expected that @vicinae/api will
+ * We mostly re-export @macrolight/api stuff but it is expected that @macrolight/api will
  * become more and more independent overtime, not strictly following what Raycast does
  * but remaining compatible with it.
  */
@@ -43,7 +43,7 @@ export {
 	updateCommandMetadata,
 	useNavigation,
 	launchCommand,
-} from "@vicinae/api";
+} from "@macrolight/api";
 export { Clipboard } from "./clipboard.js";
 export { BrowserExtension } from "./browser.js";
 export { ActionPanel } from "./components/action-panel.js";

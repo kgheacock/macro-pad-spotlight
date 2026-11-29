@@ -93,9 +93,6 @@ void ClipboardExtension::preferencesChanged(const ClipboardPreferences &preferen
   clipman->setIgnoredApps(preferences.ignoredApps);
   clipman->setHistoryEvictionThreshold(evictionThreshold(preferences.evictionThreshold),
                                        preferences.preserveTagged);
-#ifndef Q_OS_MACOS
-  clipman->setIgnorePasswords(preferences.ignorePasswords);
-#endif
 
   clipman->setImageTaggingModel(preferences.imageTaggingModel == AI::NO_MODEL
                                     ? std::nullopt

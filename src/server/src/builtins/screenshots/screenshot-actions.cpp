@@ -116,11 +116,7 @@ std::unique_ptr<ActionPanelState> ScreenshotActions::panel(const Screenshot &ite
                                         }
                                       }));
   section->addAction(new OpenWithAction(filename));
-#ifdef Q_OS_MACOS
   const auto revealTitle = tr("Show in Finder");
-#else
-  const auto revealTitle = tr("Show in File Browser");
-#endif
   section->addAction(new StaticAction(revealTitle, BuiltinIcon::Folder, [path](ApplicationContext *ctx) {
     if (ctx->services->appDb()->showInFileBrowser(path, true)) {
       ctx->navigation->closeWindow();

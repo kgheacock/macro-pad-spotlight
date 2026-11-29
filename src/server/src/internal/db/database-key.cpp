@@ -22,7 +22,7 @@ template <typename Job> void runJob(Job &job) {
 }
 
 std::expected<std::optional<db::EncryptionKey>, QString> readKey() {
-  QKeychain::ReadPasswordJob job(Omnicast::APP_ID);
+  QKeychain::ReadPasswordJob job(Omnicast::KEYCHAIN_SERVICE);
   job.setAutoDelete(false);
   job.setKey(KEY_NAME);
   runJob(job);
@@ -42,7 +42,7 @@ std::expected<db::EncryptionKey, QString> createKey() {
   auto key = Crypto::AES256GCM::generateKey();
   if (!key) return std::unexpected("system random generator unavailable");
 
-  QKeychain::WritePasswordJob job(Omnicast::APP_ID);
+  QKeychain::WritePasswordJob job(Omnicast::KEYCHAIN_SERVICE);
   job.setAutoDelete(false);
   job.setKey(KEY_NAME);
   job.setBinaryData(QByteArray(reinterpret_cast<const char *>(key->data()), db::KEY_SIZE));

@@ -26,46 +26,6 @@ class CalculatorHistoryCommand : public BuiltinViewCommand<CalcHistoryViewHost> 
   }
 };
 
-class CalculatorRefreshRatesCommand : public BuiltinCallbackCommand {
-  Q_DECLARE_TR_FUNCTIONS(CalculatorRefreshRatesCommand)
-  QString id() const override { return "refresh-rates"; }
-  QString name() const override { return tr("Refresh Exchange Rates"); }
-  QString description() const override {
-    return tr("Refresh exchange rates used by the calculator to provide currency conversion features. Not "
-              "all backends may support currency conversions or manually refreshing the rates.");
-  }
-
-  ImageURL iconUrl() const override {
-    return ImageURL::builtin(BuiltinIcon::Globe01).setBackgroundTint(SemanticColor::Blue);
-  }
-
-  void execute(CommandController &ctrl) const override {
-    using Watcher = QFutureWatcher<std::optional<std::string>>;
-
-    auto calc = ctrl.context()->services->calculatorService();
-    auto toast = ctrl.context()->services->toastService();
-    auto task = calc->backend()->refreshExchangeRates();
-    auto watcher = new QFutureWatcher<AbstractCalculatorBackend::RefreshExchangeRatesResult>;
-
-    if (!calc->backend()->supportsRefreshExchangeRates()) {
-      return toast->failure(tr("%1 can't refresh rates").arg(calc->backend()->displayName()));
-    }
-
-    ctrl.context()->navigation->clearSearchText();
-    toast->dynamic(tr("Refreshing rates..."));
-    watcher->setFuture(task);
-
-    QObject::connect(watcher, &Watcher::finished, [watcher, toast]() {
-      watcher->deleteLater();
-      if (!watcher->isFinished()) return;
-      if (auto result = watcher->result(); !result) {
-        return toast->failure(QString::fromStdString(result.error()));
-      }
-      return toast->success(tr("Rates successfully refreshed"));
-    });
-  }
-};
-
 struct CalculatorPreferences {
   std::string backend = "numen";
 };
@@ -102,7 +62,6 @@ public:
 
   CalculatorExtension() {
     registerCommand<CalculatorHistoryCommand>();
-    registerCommand<CalculatorRefreshRatesCommand>();
   }
 
   void preferencesChanged(const CalculatorPreferences &preferences) const override {

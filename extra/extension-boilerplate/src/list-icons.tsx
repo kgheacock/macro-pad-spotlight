@@ -1,4 +1,4 @@
-import { Color, Icon, Image, List } from "@vicinae/api";
+import { Color, Icon, Image, List } from "@macrolight/api";
 import {
 	DATA_URI_PNG_BASE64,
 	DATA_URI_SVG_BASE64,
@@ -37,8 +37,8 @@ export default function ListIcons() {
 					title="Image object with themed source (dark/light)"
 					icon={{
 						source: {
-							dark: "https://docs.vicinae.com/vicinae-dark.svg",
-							light: "https://docs.vicinae.com/vicinae.svg",
+							dark: "https://raw.githubusercontent.com/kgheacock/macro-pad-spotlight/main/extra/macrolight.png",
+							light: "https://raw.githubusercontent.com/kgheacock/macro-pad-spotlight/main/extra/macrolight.png",
 						},
 					}}
 				/>
@@ -61,8 +61,8 @@ export default function ListIcons() {
 					icon={{
 						source: "non_existent_image.png",
 						fallback: {
-							dark: "https://docs.vicinae.com/vicinae-dark.svg",
-							light: "https://docs.vicinae.com/vicinae.svg",
+							dark: "https://raw.githubusercontent.com/kgheacock/macro-pad-spotlight/main/extra/macrolight.png",
+							light: "https://raw.githubusercontent.com/kgheacock/macro-pad-spotlight/main/extra/macrolight.png",
 						},
 					}}
 				/>

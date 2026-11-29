@@ -16,15 +16,13 @@ namespace fs = std::filesystem;
 
 namespace config {
 static constexpr const char *TOP_COMMENT =
-    R"(// This configuration is merged with the default vicinae configuration file, which you can obtain by running the `vicinae config default` command.
+    R"(// This configuration is merged with the default MacroLight configuration file, which you can obtain by running the `macrolight config default` command.
 // Every item defined in this file takes precedence over the values defined in the default config or any other imported file.
 //
-// You can make manual edits to this file, however you should keep in mind that this file may be written to by vicinae when a configuration change is made through the GUI.
+// You can make manual edits to this file, however you should keep in mind that this file may be written to by MacroLight when a configuration change is made through the GUI.
 // When that happens, any custom comments or formatting will be lost.
 //
-// If you want to maintain a configuration file with your own comments and formatting, you should create a separate file and add it to the 'imports' array.
-//
-// Learn more about configuration at https://docs.vicinae.com/config)";
+// If you want to maintain a configuration file with your own comments and formatting, you should create a separate file and add it to the 'imports' array.)";
 
 template <typename T> T static merge(const auto &v1, const auto &v2) {
   std::string buf;

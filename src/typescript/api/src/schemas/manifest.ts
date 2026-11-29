@@ -136,7 +136,7 @@ const preferenceSchema = z.discriminatedUnion("type", [
 			multiple: z
 				.boolean()
 				.describe(
-					"Vicinae only: allow selecting several applications. The value is then an array of applications.",
+					"MacroLight only: allow selecting several applications. The value is then an array of applications.",
 				)
 				.optional(),
 			default: z
@@ -287,7 +287,7 @@ export default z.object({
 				})
 				.strict()
 				.describe(
-					"Keyboard shortcut used to refresh/reload a command while the Vicinae window is focused.",
+					"Keyboard shortcut used to refresh/reload a command while the MacroLight window is focused.",
 				)
 				.optional(),
 		})
@@ -344,13 +344,13 @@ export default z.object({
 						.string()
 						.regex(new RegExp("^[^\\s]+(?:[ ]*[^\\s]+)*$"))
 						.describe(
-							"A 512x512 icon representing the command. It will be displayed in Preferences and Vicinae root search. If a command doesn't have an icon, it will 'inherit' the extension's icon. Please note that light and dark themes are supported; just append '@dark' or '@light' to the icons name and the correct icon will be picked at run-time. For example, write for this property 'icon.png' and have in the assets folder the 'icon@light.png' and 'icon@dark.png' assets.",
+							"A 512x512 icon representing the command. It will be displayed in Preferences and MacroLight root search. If a command doesn't have an icon, it will 'inherit' the extension's icon. Please note that light and dark themes are supported; just append '@dark' or '@light' to the icons name and the correct icon will be picked at run-time. For example, write for this property 'icon.png' and have in the assets folder the 'icon@light.png' and 'icon@dark.png' assets.",
 						)
 						.optional(),
 					mode: z
 						.enum(["view", "no-view", "menu-bar"])
 						.describe(
-							"A value of 'view' indicates that the command will show a main view when performed. 'no-view' means that the command does not push a view to the main navigation stack in Vicinae. The latter is handy for directly opening URL or other API functionality that doesn't require a user interface. 'menu-bar' renders an extra item in the macOS system menu bar at the top of the screen.",
+							"A value of 'view' indicates that the command will show a main view when performed. 'no-view' means that the command does not push a view to the main navigation stack in MacroLight. The latter is handy for directly opening URL or other API functionality that doesn't require a user interface. 'menu-bar' renders an extra item in the macOS system menu bar at the top of the screen.",
 						),
 					name: z
 						.string()
@@ -366,7 +366,7 @@ export default z.object({
 						.min(2)
 						.max(255)
 						.describe(
-							"The command title will be displayed in the Store, Preferences, and in Vicinae's root search.",
+							"The command title will be displayed in the Store, Preferences, and in MacroLight's root search.",
 						),
 					keywords: z.any().optional(),
 					subtitle: z
@@ -396,7 +396,7 @@ export default z.object({
 					preferences: z
 						.array(preferenceSchema)
 						.describe(
-							'Commands can optionally contribute preferences that are shown in Vicinae Preferences > Extensions when selecting the command. You can use preferences for configuration values and passwords or personal access tokens. Commands automatically "inherit" extension preferences and can also override entries with the same `name`.',
+							'Commands can optionally contribute preferences that are shown in MacroLight Preferences > Extensions when selecting the command. You can use preferences for configuration values and passwords or personal access tokens. Commands automatically "inherit" extension preferences and can also override entries with the same `name`.',
 						)
 						.optional(),
 					arguments: z
@@ -425,7 +425,7 @@ export default z.object({
 						.string()
 						.regex(new RegExp("^[^\\s]+(?:[ ]*[^\\s]+)*$"))
 						.describe(
-							"A 512x512 icon representing the tool. It will be displayed in various places across Vicinae. If a tool doesn't have an icon, it will 'inherit' the extension's icon. Please note that light and dark themes are supported; just append '@dark' or '@light' to the icons name and the correct icon will be picked at run-time. For example, write for this property 'icon.png' and have in the assets folder the 'icon@light.png' and 'icon@dark.png' assets.",
+							"A 512x512 icon representing the tool. It will be displayed in various places across MacroLight. If a tool doesn't have an icon, it will 'inherit' the extension's icon. Please note that light and dark themes are supported; just append '@dark' or '@light' to the icons name and the correct icon will be picked at run-time. For example, write for this property 'icon.png' and have in the assets folder the 'icon@light.png' and 'icon@dark.png' assets.",
 						)
 						.optional(),
 					name: z
@@ -442,7 +442,7 @@ export default z.object({
 						.min(2)
 						.max(255)
 						.describe(
-							"The tool title will be displayed in the Store, Preferences, and any other places the tool might be referenced in the Vicinae UI.",
+							"The tool title will be displayed in the Store, Preferences, and any other places the tool might be referenced in the MacroLight UI.",
 						),
 					keywords: z.any().optional(),
 					description: z
@@ -462,7 +462,7 @@ export default z.object({
 					preferences: z
 						.array(preferenceSchema)
 						.describe(
-							'Tools can optionally contribute preferences that are shown in Vicinae Preferences > Extensions when selecting the AI Extension item. You can use preferences for configuration values and passwords or personal access tokens. Tools automatically "inherit" extension preferences and can also override entries with the same `name`.',
+							'Tools can optionally contribute preferences that are shown in MacroLight Preferences > Extensions when selecting the AI Extension item. You can use preferences for configuration values and passwords or personal access tokens. Tools automatically "inherit" extension preferences and can also override entries with the same `name`.',
 						)
 						.optional(),
 				})
@@ -489,7 +489,7 @@ export default z.object({
 						usedAsExample: z
 							.boolean()
 							.describe(
-								"Whether the eval can be used as an example in Vicinae (default `true`)",
+								"Whether the eval can be used as an example in MacroLight (default `true`)",
 							)
 							.optional(),
 					}),
@@ -515,7 +515,7 @@ export default z.object({
 	preferences: z
 		.array(preferenceSchema)
 		.describe(
-			"Extensions can contribute preferences that are shown in Vicinae Preferences > Extensions. You can use preferences for configuration values and passwords or personal access tokens.",
+			"Extensions can contribute preferences that are shown in MacroLight Preferences > Extensions. You can use preferences for configuration values and passwords or personal access tokens.",
 		)
 		.optional(),
 	categories: z
@@ -567,9 +567,13 @@ export default z.object({
 		.optional(),
 	dependencies: z
 		.object({
+			"@macrolight/api": z
+				.string()
+				.describe("The MacroLight API version used by this extension.")
+				.optional(),
 			"@vicinae/api": z
 				.string()
-				.describe("The Vicinae API version used by this extension.")
+				.describe("The package name used by extensions written for Vicinae.")
 				.optional(),
 		})
 		.describe(

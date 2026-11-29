@@ -1302,39 +1302,6 @@
 <context>
     <name>CreateExtensionSuccessViewHost</name>
     <message>
-        <location filename="../src/qml/create-extension-success-view-host.cpp" line="+7" />
-        <source>
-# Extension successfully created
-
-Your new extension %1 has been succesfully created at `%2`.
-
-For commands from this extension to be picked up by Vicinae, you need to run your extension in development mode at least once:
-
-```bash
-cd %2
-npm install
-npm run dev
-```
-
-You can learn more about extension development in the [Vicinae documentation](https://docs.vicinae.com/).
-</source>
-        <translation>
-# Расширение успешно создано
-
-Ваше новое расширение %1 успешно создано в `%2`.
-
-Чтобы команды этого расширения были доступны в Vicinae, необходимо хотя бы раз запустить его в режиме разработки:
-
-```bash
-cd %2
-npm install
-npm run dev
-```
-
-Подробнее о разработке расширений — в [документации Vicinae](https://docs.vicinae.com/).
-</translation>
-    </message>
-    <message>
         <location line="+37" />
         <source>Open in %1</source>
         <translation>Открыть в %1</translation>
@@ -5014,11 +4981,6 @@ Vicinae also has its own [extension store](vicinae://launch/core/store).
         <translation>Содержимое</translation>
     </message>
     <message>
-        <location line="+2" />
-        <source>You can use {dynamic placeholders} to make the content dynamic: &lt;a href="https://docs.vicinae.com/snippets"&gt;learn more&lt;/a&gt;.</source>
-        <translation>Вы можете использовать {dynamic placeholders}, чтобы сделать содержимое динамическим: &lt;a href="https://docs.vicinae.com/snippets"&gt;узнать больше&lt;/a&gt;.</translation>
-    </message>
-    <message>
         <location line="+16" />
         <source>Keyword</source>
         <translation>Ключевое слово</translation>
@@ -5027,11 +4989,6 @@ Vicinae also has its own [extension store](vicinae://launch/core/store).
         <location line="+2" />
         <source>Typing this keyword anywhere will result in it being replaced by the content of the snippet.</source>
         <translation>Ввод этого ключевого слова в любом месте приведёт к его замене на содержимое сниппета.</translation>
-    </message>
-    <message>
-        <location line="+0" />
-        <source>The snippet server is not running. Keyword expansion is unavailable. &lt;a href="https://docs.vicinae.com/snippets"&gt;Learn more&lt;/a&gt;.</source>
-        <translation>Сервер сниппетов не запущен. Раскрытие по ключевым словам недоступно. &lt;a href="https://docs.vicinae.com/snippets"&gt;Узнать больше&lt;/a&gt;.</translation>
     </message>
     <message>
         <location line="+12" />
@@ -5696,27 +5653,6 @@ Vicinae also has its own [extension store](vicinae://launch/core/store).
         <location line="+9" />
         <source>Always show intro</source>
         <translation>Всегда показывать вступление</translation>
-    </message>
-    <message>
-        <location line="+10" />
-        <source>
-# Welcome to the vicinae extension store
-
-The vicinae extension store features community-built extensions that have been approved by our core contributors.
-
-Every extension listed here has its source code available in the [vicinaehq/extensions](https://github.com/vicinaehq/extensions) repository.
-
-If you're looking to build your own extension, take a look at the [documentation](https://docs.vicinae.com/extensions/introduction). If you think your extension would be a good fit for the store, feel free to submit it!
-</source>
-        <translation>
-# Добро пожаловать в магазин расширений vicinae
-
-В магазине расширений vicinae представлены расширения от сообщества, одобренные нашими ключевыми участниками.
-
-Исходный код каждого расширения доступен в репозитории [vicinaehq/extensions](https://github.com/vicinaehq/extensions).
-
-Если вы хотите создать собственное расширение, ознакомьтесь с [документацией](https://docs.vicinae.com/extensions/introduction). Если считаете, что ваше расширение подойдёт для магазина, смело отправляйте его!
-</translation>
     </message>
     <message>
         <location line="+13" />

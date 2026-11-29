@@ -9,11 +9,7 @@ void SwitchWorkspacesViewHost::initialize() {
   initModel();
 
   model()->addSource(&m_section);
-#ifdef Q_OS_WIN
-  setSearchPlaceholderText(tr("Search desktops..."));
-#else
   setSearchPlaceholderText(tr("Search workspaces..."));
-#endif
 
   auto wm = context()->services->windowManager();
   wm->provider()->refresh();

@@ -28,12 +28,6 @@ AccessoryList InstalledExtensionsSection::displayAccessories(const ExtensionMani
              .fillBackground = true,
              .icon = ImageURL::builtin(BuiltinIcon::Raycast)}};
   }
-  if (m.isFromVicinaeStore()) {
-    return {{.text = "Vicinae",
-             .color = SemanticColor::Accent,
-             .fillBackground = true,
-             .icon = ImageURL::builtin(BuiltinIcon::Vicinae)}};
-  }
   if (m.isLocal()) {
     return {{.text = tr("Local"),
              .color = SemanticColor::Cyan,

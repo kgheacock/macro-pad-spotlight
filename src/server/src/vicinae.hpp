@@ -12,31 +12,19 @@ constexpr long long GB = 1e9;
 constexpr long long IMAGE_DISK_CACHE_MAX_SIZE = GB * 5;
 constexpr const int WINDOW_BORDER_WIDTH = 3;
 
-static const QString GH_REPO = "https://github.com/vicinaehq/vicinae";
+static const QString GH_REPO = "https://github.com/kgheacock/macro-pad-spotlight";
 static const QString GH_REPO_CREATE_ISSUE = GH_REPO + "/issues/new";
 static const QString GH_REPO_LICENSE = GH_REPO + "/blob/main/LICENSE";
-static const QString GH_EXTENSIONS_CREATE_ISSUE = "https://github.com/vicinaehq/extensions/issues/new/choose";
-static const QString MAIN_WINDOW_NAME = "Vicinae Launcher";
-static const QString DOC_URL = "https://docs.vicinae.com";
-static const QString DOC_TELEMETRY_URL = DOC_URL + "/telemetry";
+static const QString MAIN_WINDOW_NAME = "MacroLight Launcher";
 static const QString HEADLINE = "A focused launcher for your desktop — native, fast, extensible";
 static const QString APP_ID = "vicinae";
-static const QString APP_SCHEME = APP_ID;
-static const std::set<QString> APP_SCHEMES = {APP_SCHEME, "raycast", "com.raycast"};
-#ifdef Q_OS_WIN
-static const QString APP_USER_MODEL_ID = VICINAE_BUNDLE_ID;
-#endif
+static const QString APP_SCHEME = "macrolight";
+// APP_ID stays "vicinae": it identifies builtin commands. Keychain entries are per app.
+static const QString KEYCHAIN_SERVICE = "macrolight";
+static const std::set<QString> APP_SCHEMES = {APP_SCHEME, "vicinae", "raycast", "com.raycast"};
 static const QString DEFAULT_ICON_THEME_NAME = "vicinae";
-static const QString VICINAE_NPM_API_PACKAGE = "@vicinae/api";
+static const QString VICINAE_NPM_API_PACKAGE = "@macrolight/api";
 static const QString RAYCAST_NPM_API_PACKAGE = "@raycast/api";
-
-/**
- * We use the http:// scheme instead of discord:// as we don't make assumptions
- * about whether discord is installed on the desktop.
- */
-static const QString DISCORD_INVITE_LINK = "https://discord.gg/rP4ecD42p7";
-static const QString GH_SPONSOR_LINK = "https://github.com/sponsors/vicinaehq";
-static const QString X_PROFILE_LINK = "https://x.com/aurelienb42";
 
 static const SemanticColor ACCENT_COLOR = SemanticColor::Accent;
 

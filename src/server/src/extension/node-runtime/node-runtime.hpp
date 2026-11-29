@@ -29,9 +29,7 @@ private:
   void download();
   void install(const std::filesystem::path &archive);
   bool extract(const std::filesystem::path &archive, const std::filesystem::path &dest);
-#ifndef Q_OS_WIN
   static std::filesystem::path tagged(const std::filesystem::path &node);
-#endif
 
   bool m_downloadStarted = false;
 };

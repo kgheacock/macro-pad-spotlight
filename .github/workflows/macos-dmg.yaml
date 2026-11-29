@@ -110,8 +110,8 @@ jobs:
 
       - name: Package DMG (sign, notarize, staple)
         env:
-          VICINAE_CODESIGN_IDENTITY: "Developer ID Application: Aurelien Brabant (GAKKWN484D)"
-          VICINAE_NOTARY_PROFILE: vicinae
+          MACROLIGHT_CODESIGN_IDENTITY: "Developer ID Application: Keith Heacock (5H7XV686LC)"
+          MACROLIGHT_NOTARY_PROFILE: vicinae
         run: make dmg
 
       - name: Verify DMG

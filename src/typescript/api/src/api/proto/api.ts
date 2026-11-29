@@ -287,17 +287,6 @@ export type SetWallpaperOptions = {
 	screen?: string;
 }
 
-export type BrowserTab = {
-	id: number;
-	title?: string;
-	url: string;
-	active: boolean;
-	browserId: string;
-	lastAccessed: number;
-	pinned: boolean;
-	audible: boolean;
-}
-
 export type AskOptions = {
 	model?: string;
 }
@@ -535,23 +524,6 @@ class WallpaperService {
 
 }
 
-class BrowserExtensionService {
-	constructor(private readonly transport: RpcTransport) {}
-
-	getTabs(): Promise<BrowserTab[]> {
-		return this.transport.request("BrowserExtension/getTabs", { });	
-	}
-
-	focusTab(browserId: string, tabId: number): Promise<void> {
-		return this.transport.request("BrowserExtension/focusTab", { browserId, tabId});	
-	}
-
-	closeTab(browserId: string, tabId: number): Promise<void> {
-		return this.transport.request("BrowserExtension/closeTab", { browserId, tabId});	
-	}
-
-}
-
 class EventCoreService {
 	constructor(private readonly transport: RpcTransport) {}
 
@@ -594,7 +566,6 @@ export class Client {
 		this.Command = new CommandService(this.transport);
 		this.OAuth = new OAuthService(this.transport);
 		this.Wallpaper = new WallpaperService(this.transport);
-		this.BrowserExtension = new BrowserExtensionService(this.transport);
 		this.EventCore = new EventCoreService(this.transport);
 		this.AI = new AIService(this.transport);
 	}
@@ -609,7 +580,6 @@ export class Client {
 	Command: CommandService;
 	OAuth: OAuthService;
 	Wallpaper: WallpaperService;
-	BrowserExtension: BrowserExtensionService;
 	EventCore: EventCoreService;
 	AI: AIService;
 

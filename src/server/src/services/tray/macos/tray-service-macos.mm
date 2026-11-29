@@ -56,15 +56,6 @@ NSImage *renderTrayImage() {
 - (void)checkForUpdates:(id)sender {
   if (self.owner) self.owner->emitCheckForUpdates();
 }
-- (void)openSponsor:(id)sender {
-  if (self.owner) self.owner->emitOpenLink(TrayService::Link::Sponsor);
-}
-- (void)openDiscord:(id)sender {
-  if (self.owner) self.owner->emitOpenLink(TrayService::Link::Discord);
-}
-- (void)openFollow:(id)sender {
-  if (self.owner) self.owner->emitOpenLink(TrayService::Link::Follow);
-}
 - (void)quit:(id)sender {
   if (self.owner) self.owner->emitQuit();
 }
@@ -83,7 +74,7 @@ TrayServiceMacOS::TrayServiceMacOS(QObject *parent) : TrayService(parent), m_imp
 
   m_impl->statusItem = [[NSStatusBar systemStatusBar] statusItemWithLength:NSVariableStatusItemLength];
   m_impl->statusItem.button.image = renderTrayImage();
-  m_impl->statusItem.button.toolTip = @"Vicinae";
+  m_impl->statusItem.button.toolTip = @"MacroLight";
 
   NSMenu *menu = [[NSMenu alloc] init];
 
@@ -93,7 +84,7 @@ TrayServiceMacOS::TrayServiceMacOS(QObject *parent) : TrayService(parent), m_imp
   toggleItem.target = m_impl->target;
   [menu addItem:toggleItem];
 
-  m_impl->versionItem = [[NSMenuItem alloc] initWithTitle:@"Vicinae" action:nil keyEquivalent:@""];
+  m_impl->versionItem = [[NSMenuItem alloc] initWithTitle:@"MacroLight" action:nil keyEquivalent:@""];
   [menu addItem:m_impl->versionItem];
 
   [menu addItem:[NSMenuItem separatorItem]];
@@ -120,26 +111,6 @@ TrayServiceMacOS::TrayServiceMacOS(QObject *parent) : TrayService(parent), m_imp
 
   [menu addItem:[NSMenuItem separatorItem]];
 
-  NSMenuItem *sponsorItem = [[NSMenuItem alloc] initWithTitle:sponsorLabel().toNSString()
-                                                       action:@selector(openSponsor:)
-                                                keyEquivalent:@""];
-  sponsorItem.target = m_impl->target;
-  [menu addItem:sponsorItem];
-
-  NSMenuItem *discordItem = [[NSMenuItem alloc] initWithTitle:discordLabel().toNSString()
-                                                       action:@selector(openDiscord:)
-                                                keyEquivalent:@""];
-  discordItem.target = m_impl->target;
-  [menu addItem:discordItem];
-
-  NSMenuItem *followItem = [[NSMenuItem alloc] initWithTitle:followLabel().toNSString()
-                                                      action:@selector(openFollow:)
-                                               keyEquivalent:@""];
-  followItem.target = m_impl->target;
-  [menu addItem:followItem];
-
-  [menu addItem:[NSMenuItem separatorItem]];
-
   NSMenuItem *quitItem = [[NSMenuItem alloc] initWithTitle:quitLabel().toNSString()
                                                     action:@selector(quit:)
                                              keyEquivalent:@""];
@@ -155,7 +126,7 @@ TrayServiceMacOS::~TrayServiceMacOS() {
 
 void TrayServiceMacOS::setVersion(const QString &version) {
   if (!m_impl->versionItem) return;
-  m_impl->versionItem.title = [NSString stringWithFormat:@"Vicinae %@", version.toNSString()];
+  m_impl->versionItem.title = [NSString stringWithFormat:@"MacroLight %@", version.toNSString()];
 }
 
 void TrayServiceMacOS::setCheckForUpdatesVisible(bool visible) {
@@ -182,7 +153,5 @@ void TrayServiceMacOS::emitToggle() { emit toggleRequested(); }
 void TrayServiceMacOS::emitOpenSettings(const QString &tab) { emit openSettingsRequested(tab); }
 
 void TrayServiceMacOS::emitCheckForUpdates() { emit checkForUpdatesRequested(); }
-
-void TrayServiceMacOS::emitOpenLink(Link link) { emit openLinkRequested(link); }
 
 void TrayServiceMacOS::emitQuit() { emit quitRequested(); }
