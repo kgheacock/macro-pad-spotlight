@@ -553,7 +553,6 @@ set(SRCS
 	src/builtins/macrolight/search-tray-view-host.hpp
 	src/builtins/macrolight/search-tray-command.hpp
 
-	src/services/desktop-notification/dummy-desktop-notification-client.hpp
 
 	src/services/audio-control/dummy-audio-control.hpp
 
@@ -899,8 +898,6 @@ list(APPEND SRCS
 	src/services/permissions/macos-permission-service.mm
 	src/services/autostart/macos-login-item.hpp
 	src/services/autostart/macos-login-item.mm
-	src/services/desktop-notification/macos/macos-notification-client.hpp
-	src/services/desktop-notification/macos/macos-notification-client.mm
 	src/services/file-chooser/macos/mac-file-chooser.hpp
 	src/services/file-chooser/macos/mac-file-chooser.mm
 	src/services/menu-bar/macos-menu-bar.hpp
@@ -933,12 +930,11 @@ set_source_files_properties(
 	src/services/update/macos-update-installer.mm
 	src/services/permissions/macos-permission-service.mm
 	src/services/autostart/macos-login-item.mm
-	src/services/desktop-notification/macos/macos-notification-client.mm
 	src/services/file-chooser/macos/mac-file-chooser.mm
 	src/services/menu-bar/macos-menu-bar.mm
 	src/app-platform-macos.mm
 	PROPERTIES COMPILE_OPTIONS "-fobjc-arc")
-list(APPEND LIBS "-framework ServiceManagement" "-framework UserNotifications" "-framework ScriptingBridge")
+list(APPEND LIBS "-framework ServiceManagement" "-framework ScriptingBridge")
 list(APPEND LIBS "-framework QuickLookThumbnailing" "-framework CoreGraphics")
 
 if (AUTO_ENABLE_AUTOSTART)

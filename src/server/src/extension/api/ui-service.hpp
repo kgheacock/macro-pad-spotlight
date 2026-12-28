@@ -6,7 +6,6 @@
 #include "glaze-qt.hpp"
 #include "navigation-controller.hpp"
 #include "extension/views/extension-view-host.hpp"
-#include "services/desktop-notification/desktop-notification-client.hpp"
 #include "services/selection/abstract-selection-service.hpp"
 #include "services/toast/toast-service.hpp"
 #include "ui/alert/alert.hpp"
@@ -148,37 +147,6 @@ public:
     });
   }
 
-  tsapi::Result<void>::Future sendDesktopNotification(tsapi::DesktopNotificationPayload data) override {
-    QString title = QString::fromStdString(data.title);
-    QString body = QString::fromStdString(data.body);
-    auto urgency = mapNotificationUrgency(data.urgency);
-
-    if (!data.icon) {
-      m_notificationClient.provider()->send({title, body, std::nullopt, urgency});
-      return Void::ok();
-    }
-
-    ImageURL iconUrl = TsapiImage::parse(*data.icon);
-
-    auto promise = std::make_shared<QPromise<Void::Type>>();
-    auto future = promise->future();
-    promise->start();
-
-    auto renderFuture = ImageRendering::renderFirstFrame(iconUrl, QSize(128, 128));
-    auto *watcher = new QFutureWatcher<QImage>(this);
-    connect(watcher, &QFutureWatcherBase::finished, this, [this, watcher, promise, title, body, urgency]() {
-      QImage image = watcher->result();
-      const auto iconPath = image.isNull() ? std::nullopt : cacheNotificationIcon(image);
-      m_notificationClient.provider()->send({title, body, iconPath, urgency});
-      promise->addResult(Void::Type{});
-      promise->finish();
-      watcher->deleteLater();
-    });
-    watcher->setFuture(renderFuture);
-
-    return future;
-  }
-
 private slots:
   void modelCreated() {
     auto models = m_modelWatcher.result();
@@ -230,42 +198,6 @@ private:
     }
   }
 
-  // notification servers read the icon whenever they want, so it has to outlive the command
-  static std::optional<QString> cacheNotificationIcon(const QImage &image) {
-    QByteArray png;
-    QBuffer buffer(&png);
-    if (!buffer.open(QIODevice::WriteOnly) || !image.save(&buffer, "PNG")) return std::nullopt;
-
-    const auto hash = QCryptographicHash::hash(png, QCryptographicHash::Sha256).toHex().toStdString();
-    const auto dir = Omnicast::cacheDir() / "notification-icons";
-    const auto path = dir / (hash + ".png");
-    const auto qpath = QString::fromStdString(path.string());
-
-    std::error_code ec;
-    if (std::filesystem::exists(path, ec)) return qpath;
-    std::filesystem::create_directories(dir, ec);
-
-    QSaveFile file(qpath);
-    if (!file.open(QIODevice::WriteOnly) || file.write(png) != png.size() || !file.commit()) {
-      qWarning() << "Failed to write notification icon to" << qpath;
-      return std::nullopt;
-    }
-    return qpath;
-  }
-
-  static AbstractDesktopNotificationClient::Urgency
-  mapNotificationUrgency(tsapi::NotificationUrgency urgency) {
-    using Urgency = AbstractDesktopNotificationClient::Urgency;
-    switch (urgency) {
-    case tsapi::NotificationUrgency::Low:
-      return Urgency::Low;
-    case tsapi::NotificationUrgency::High:
-      return Urgency::High;
-    default:
-      return Urgency::Normal;
-    }
-  }
-
   static ToastStyle mapToastStyle(tsapi::ToastStyle style) {
     switch (style) {
     case tsapi::ToastStyle::Success:
@@ -291,5 +223,4 @@ private:
   tsapi::AbstractEventCore *m_eventCore;
   ToastService &m_toast;
   AbstractSelectionService &m_selection;
-  DesktopNotificationClient m_notificationClient;
 };

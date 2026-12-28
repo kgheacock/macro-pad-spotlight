@@ -172,19 +172,9 @@ Window {
                                     label: qsTr("Full Disk Access")
                                     description: qsTr("Allows file search to cover your entire disk.")
                                     iconSource: Img.system("internaldrive").withFillColor(Theme.foreground)
-                                    showSeparator: Onboarding.permissions.notificationsSupported
+                                    showSeparator: false
                                     granted: Onboarding.permissions.fullDiskAccessGranted
                                     onGrant: Onboarding.permissions.requestFullDiskAccess()
-                                }
-
-                                PermissionRow {
-                                    label: qsTr("Notifications")
-                                    description: qsTr("Allows extensions to send desktop notifications.")
-                                    iconSource: Img.system("bell.badge").withFillColor(Theme.foreground)
-                                    showSeparator: false
-                                    visible: Onboarding.permissions.notificationsSupported
-                                    granted: Onboarding.permissions.notificationsGranted
-                                    onGrant: Onboarding.permissions.requestNotifications()
                                 }
                             }
 

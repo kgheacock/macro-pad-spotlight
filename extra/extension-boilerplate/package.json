@@ -134,14 +134,6 @@
 			"mode": "view"
 		},
 		{
-			"name": "desktop-notif-interval",
-			"title": "Desktop Notification Interval",
-			"description": "Desktop Notification Interval",
-			"mode": "no-view",
-			"interval": "30s",
-			"disabledByDefault": true
-		},
-		{
 			"name": "ai",
 			"title": "AI Features",
 			"description": "Test extension AI features",
