@@ -76,7 +76,7 @@ jobs:
 
       - name: Run tests
         run: |
-          ./build/bin/vicinae-glyph-tests
-          ./build/bin/vicinae-fuzzy-tests
+          ./build/bin/macrolight-glyph-tests
+          ./build/bin/macrolight-fuzzy-tests
           ./build/bin/xdgpp-tests
           ./build/bin/scriptcommand-tests

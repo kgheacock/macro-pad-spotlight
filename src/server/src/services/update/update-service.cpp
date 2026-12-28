@@ -4,7 +4,7 @@
 #include "generated/version.h"
 #include "service-registry.hpp"
 #include "services/toast/toast-service.hpp"
-#include "vicinae.hpp"
+#include "macrolight.hpp"
 #include <algorithm>
 #include <chrono>
 #include <filesystem>
@@ -20,11 +20,11 @@ UpdateService::UpdateService(ToastService &toast, std::unique_ptr<AbstractUpdate
     : m_toast(toast), m_installer(std::move(installer)) {
   using namespace std::chrono_literals;
 
-  m_client.setUserAgent(QString("vicinae/%1").arg(VICINAE_GIT_TAG));
+  m_client.setUserAgent(QString("macrolight/%1").arg(MACROLIGHT_GIT_TAG));
   m_statePath = Omnicast::stateDir() / "updates.json";
 
-  const std::string currentTag = Environment::updateVersionOverride().value_or(VICINAE_GIT_TAG);
-  m_currentVersion = vicinae::Semver::parse(currentTag);
+  const std::string currentTag = Environment::updateVersionOverride().value_or(MACROLIGHT_GIT_TAG);
+  m_currentVersion = macrolight::Semver::parse(currentTag);
 
   if (!m_currentVersion) {
     qInfo() << "Current version" << currentTag.c_str() << "is not a release tag, update checks are disabled";
@@ -50,7 +50,7 @@ UpdateService::UpdateService(ToastService &toast, std::unique_ptr<AbstractUpdate
   }
 }
 
-QString UpdateService::currentVersionTag() const { return VICINAE_GIT_TAG; }
+QString UpdateService::currentVersionTag() const { return MACROLIGHT_GIT_TAG; }
 
 fs::path UpdateService::downloadDir() { return Omnicast::cacheDir() / "updates"; }
 
@@ -76,7 +76,7 @@ void UpdateService::performCheck() {
 }
 
 void UpdateService::handleRelease(const github::Release &release) {
-  auto const remote = vicinae::Semver::parse(release.tag_name);
+  auto const remote = macrolight::Semver::parse(release.tag_name);
   bool const newer = remote && m_currentVersion && *remote > *m_currentVersion;
   bool const skipped = m_state.skippedVersion == release.tag_name;
 

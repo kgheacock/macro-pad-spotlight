@@ -92,8 +92,8 @@ for key in NSAppleEventsUsageDescription NSCalendarsFullAccessUsageDescription \
 done
 
 echo "==> local transcription"
-if [[ ! -x "$APP/Contents/MacOS/vicinae-inference" ]]; then
-  echo "verify-dmg.sh: missing vicinae-inference, was the app built with LOCAL_AI?" >&2
+if [[ ! -x "$APP/Contents/MacOS/macrolight-inference" ]]; then
+  echo "verify-dmg.sh: missing macrolight-inference, was the app built with LOCAL_AI?" >&2
   exit 1
 fi
 

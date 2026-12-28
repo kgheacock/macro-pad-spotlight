@@ -104,7 +104,7 @@ TEST_CASE("ordering: github issue #1326 examples") {
 TEST_CASE("ordering: github issue #946 examples") {
   fuzzy::test::expectRankedOrder({"Konsole", "OpenJDK Java 17 Console"}, "konsole");
   fuzzy::test::expectRankedOrder({"eos-update", "Configure EOS Update Notifier"}, "eos");
-  fuzzy::test::expectRankedOrder({"Avidemux", "Donate to vicinae"}, "avi");
+  fuzzy::test::expectRankedOrder({"Avidemux", "Donate to macrolight"}, "avi");
   fuzzy::test::expectRankedOrder({"Spotify", "Reload Script Directories", "Sysprog"}, "Spo");
 }
 

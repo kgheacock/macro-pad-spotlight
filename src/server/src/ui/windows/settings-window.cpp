@@ -17,7 +17,6 @@
 #include "ui/views/view-utils.hpp"
 #include "config/config.hpp"
 #include "extension/extension.hpp"
-#include "builtins/vicinae/bug-report-url.hpp"
 #include "root-search/extensions/extension-root-provider.hpp"
 #include "service-registry.hpp"
 #include "services/global-shortcuts/global-shortcut-service.hpp"
@@ -25,7 +24,7 @@
 #include "services/app-service/app-service.hpp"
 #include "services/root-item-manager/root-item-manager.hpp"
 #include "ui/settings/settings-controller.hpp"
-#include "vicinae.hpp"
+#include "macrolight.hpp"
 #include "generated/version.h"
 #include "fuzzy/fuzzy-searchable.hpp"
 #include <QDebug>
@@ -125,14 +124,13 @@ void SettingsWindow::setPendingCommandId(const QString &id) {
   }
 }
 
-QString SettingsWindow::version() const { return QStringLiteral(VICINAE_GIT_TAG); }
-QString SettingsWindow::commitHash() const { return QStringLiteral(VICINAE_GIT_COMMIT_HASH); }
+QString SettingsWindow::version() const { return QStringLiteral(MACROLIGHT_GIT_TAG); }
+QString SettingsWindow::commitHash() const { return QStringLiteral(MACROLIGHT_GIT_COMMIT_HASH); }
 QString SettingsWindow::buildInfo() const { return QStringLiteral(BUILD_INFO); }
 QString SettingsWindow::headline() const { return Omnicast::HEADLINE; }
 
 void SettingsWindow::openUrl(const QString &url) { m_ctx.services->appDb()->openTarget(url); }
 
-void SettingsWindow::reportBug() { openUrl(makeVicinaeBugReportUrl().toString(QUrl::FullyEncoded)); }
 
 void SettingsWindow::close() {
   if (m_window) m_window->close();

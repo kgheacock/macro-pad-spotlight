@@ -12,7 +12,7 @@
 #include <qlogging.h>
 #include "common/clipboard-formats.hpp"
 #include "services/clipboard/clipboard-server.hpp"
-#include "vicinae.hpp"
+#include "macrolight.hpp"
 
 /**
  * QMimeData for a saved clipboard selection that is optimized for drag and drop.
@@ -67,7 +67,7 @@ protected:
 
     const auto bytes = data(*m_imageMimeType);
     const auto suffix = QMimeDatabase().mimeTypeForName(*m_imageMimeType).preferredSuffix();
-    auto path = QString::fromStdString((Omnicast::runtimeDir() / "vicinae-drag-image").string());
+    auto path = QString::fromStdString((Omnicast::runtimeDir() / "macrolight-drag-image").string());
 
     if (suffix.isEmpty()) {
       path += ".png";

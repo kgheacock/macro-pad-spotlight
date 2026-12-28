@@ -2,7 +2,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
-import Vicinae
+import MacroLight
 
 Item {
     id: root
@@ -35,7 +35,7 @@ Item {
                 color: Config.withAlpha(Theme.foreground, menuButton.down || Launcher.footerPanel.open ? 0.13 : menuButton.hovered ? 0.07 : 0)
             }
             contentItem: ViciImage {
-                source: Img.icon(BuiltinIcon.Vicinae).withFillColor(Theme.foreground)
+                source: Img.icon(BuiltinIcon.MacroLight).withFillColor(Theme.foreground)
             }
         }
     }

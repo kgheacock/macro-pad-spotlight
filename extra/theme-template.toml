@@ -7,7 +7,7 @@
 name = "MacroLight Dark"
 description = "Default MacroLight dark palette"
 variant = "dark"                              # "dark" | "light": impacts what icon to show in some circumstances
-inherits = "vicinae-dark"
+inherits = "macrolight-dark"
 icon = "icons/theme-name.png"                 # Optional: path to theme icon (relative to the theme directory it is placed in if not an absolute path)
 
 [colors.core]

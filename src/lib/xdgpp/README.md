@@ -1,6 +1,6 @@
 C++ library implementing various [Freedesktop](https://specifications.freedesktop.org/) specifications. 
 
-This is part of the Vicinae launcher and is built with it. It is not published or installable on its own.
+This is part of the MacroLight launcher and is built with it. It is not published or installable on its own.
 
 # Goals
 

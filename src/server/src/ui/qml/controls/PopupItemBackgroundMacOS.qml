@@ -1,6 +1,6 @@
 pragma ComponentBehavior: Bound
 import QtQuick
-import Vicinae
+import MacroLight
 
 SourceBlendRect {
     readonly property PopupItemBackground control: parent as PopupItemBackground

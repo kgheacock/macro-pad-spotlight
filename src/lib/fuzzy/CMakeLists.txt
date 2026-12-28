@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.16)
-set(PROJECT_NAME vicinae-fuzzy)
+set(PROJECT_NAME macrolight-fuzzy)
 project(${PROJECT_NAME})
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
@@ -7,7 +7,7 @@ set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 option(BUILD_TESTS "Build the test suite" OFF)
 
 add_library(${PROJECT_NAME} INTERFACE)
-add_library(vicinae::fuzzy ALIAS ${PROJECT_NAME})
+add_library(macrolight::fuzzy ALIAS ${PROJECT_NAME})
 target_include_directories(${PROJECT_NAME} INTERFACE ${CMAKE_CURRENT_SOURCE_DIR}/include)
 target_compile_features(${PROJECT_NAME} INTERFACE cxx_std_23)
 

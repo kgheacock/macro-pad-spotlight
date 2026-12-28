@@ -7,11 +7,11 @@
 #include "crypto/aes-gcm.hpp"
 #include "crypto/kdf.hpp"
 #include "db-encryption.hpp"
-#include "vicinae.hpp"
+#include "macrolight.hpp"
 
 namespace {
 
-constexpr auto KEY_NAME = "vicinae-master-key";
+constexpr auto KEY_NAME = "macrolight-master-key";
 
 // The key is needed synchronously before any DB opens, so drive the async job to completion.
 template <typename Job> void runJob(Job &job) {
@@ -77,8 +77,8 @@ EncryptionKeys prepareEncryption(bool enabled, std::initializer_list<std::filesy
            "or its daemon is not running, unlock/start it and retry; otherwise the affected database "
            "files must be deleted to reset.");
 
-  auto databaseKey = Crypto::deriveKey(*master, "vicinae-db");
-  auto clipboardKey = Crypto::deriveKey(*master, "vicinae-clipboard");
+  auto databaseKey = Crypto::deriveKey(*master, "macrolight-db");
+  auto clipboardKey = Crypto::deriveKey(*master, "macrolight-clipboard");
   if (!databaseKey || !clipboardKey) qFatal("Failed to derive encryption keys from the master key");
 
   for (const auto &path : databases) {

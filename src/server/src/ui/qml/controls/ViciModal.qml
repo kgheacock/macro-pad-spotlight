@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Controls
-import Vicinae
+import MacroLight
 
 Popup {
     id: root

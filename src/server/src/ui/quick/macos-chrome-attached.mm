@@ -14,8 +14,8 @@
 
 namespace {
 
-NSString *const EFFECT_VIEW_IDENTIFIER = @"vicinae-effect";
-NSString *const EMPTY_TOOLBAR_IDENTIFIER = @"vicinae-empty-toolbar";
+NSString *const EFFECT_VIEW_IDENTIFIER = @"macrolight-effect";
+NSString *const EMPTY_TOOLBAR_IDENTIFIER = @"macrolight-empty-toolbar";
 
 NSView *nsViewFromWinId(WId winId) { return (__bridge NSView *)reinterpret_cast<void *>(winId); }
 
@@ -488,7 +488,7 @@ void MacOSWindowAttached::runAnimate(bool appearing, qreal anchorX, qreal anchor
   anim.timingFunction = [CAMediaTimingFunction
       functionWithName:appearing ? kCAMediaTimingFunctionEaseOut : kCAMediaTimingFunctionEaseIn];
   layer.transform = scaleAboutAnchor(to);
-  [layer addAnimation:anim forKey:@"vicinae-window-transition"];
+  [layer addAnimation:anim forKey:@"macrolight-window-transition"];
 
   [NSAnimationContext runAnimationGroup:^(NSAnimationContext *ctx) {
     ctx.duration = duration;

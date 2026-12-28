@@ -4,7 +4,7 @@
 #include <qlogging.h>
 #include <filesystem>
 
-namespace vicinae::log {
+namespace macrolight::log {
 
 inline constexpr std::string_view SERVER = "V";
 inline constexpr std::string_view FILE_INDEXER = "F";
@@ -18,4 +18,4 @@ void openFile(const std::filesystem::path &path);
 
 void subprocessLine(std::string_view source, QStringView level, QStringView message);
 
-} // namespace vicinae::log
+} // namespace macrolight::log

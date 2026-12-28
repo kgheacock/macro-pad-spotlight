@@ -48,11 +48,11 @@ NSData *toNSData(const QByteArray &bytes) {
 } // namespace
 
 // lazy clipboard data resolution for heavy stuff like images or rich text
-@interface VicinaeClipboardFlavorProvider : NSObject <NSPasteboardItemDataProvider>
+@interface MacroLightClipboardFlavorProvider : NSObject <NSPasteboardItemDataProvider>
 - (instancetype)initWithMimeData:(QMimeData *)mime;
 @end
 
-@implementation VicinaeClipboardFlavorProvider {
+@implementation MacroLightClipboardFlavorProvider {
   QMimeData *_mime;
   NSData *_imageBytesCache;
 }
@@ -275,7 +275,7 @@ bool MacosClipboardServer::writeClipboard(QMimeData *data, const Clipboard::Copy
     }
 
     if (lazyTypes.count > 0) {
-      auto *provider = [[VicinaeClipboardFlavorProvider alloc] initWithMimeData:data];
+      auto *provider = [[MacroLightClipboardFlavorProvider alloc] initWithMimeData:data];
       [item setDataProvider:provider forTypes:lazyTypes];
     } else {
       data->deleteLater();

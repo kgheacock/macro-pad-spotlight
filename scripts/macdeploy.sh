@@ -22,10 +22,10 @@ SRC_DIR="$(cd "$(dirname "$0")/.." && pwd)"
 BUNDLE="$BUILD_DIR/bin/MacroLight.app"
 SIGN_IDENTITY="${MACROLIGHT_CODESIGN_IDENTITY:--}"
 
-SERVER_BIN="$BUILD_DIR/bin/vicinae-server"
+SERVER_BIN="$BUILD_DIR/bin/macrolight-server"
 CLI_BIN="$BUILD_DIR/bin/macrolight"
-MCP_BIN="$BUILD_DIR/bin/vicinae-mcp"
-INFERENCE_BIN="$BUILD_DIR/bin/vicinae-inference"
+MCP_BIN="$BUILD_DIR/bin/macrolight-mcp"
+INFERENCE_BIN="$BUILD_DIR/bin/macrolight-inference"
 INFO_PLIST="$BUILD_DIR/Info.plist"
 API_PACKAGE="$BUILD_DIR/macrolight-api.tgz"
 
@@ -57,12 +57,12 @@ cp "$API_PACKAGE" "$BUNDLE/Contents/Resources/macrolight-api.tgz"
 cp -R "$SRC_DIR/extra/themes" "$BUNDLE/Contents/Resources/themes"
 cp "$SERVER_BIN" "$BUNDLE/Contents/MacOS/MacroLight"
 cp "$CLI_BIN" "$BUNDLE/Contents/MacOS/macrolight-cli"
-cp "$MCP_BIN" "$BUNDLE/Contents/MacOS/vicinae-mcp"
-HELPERS=("$BUNDLE/Contents/MacOS/macrolight-cli" "$BUNDLE/Contents/MacOS/vicinae-mcp")
+cp "$MCP_BIN" "$BUNDLE/Contents/MacOS/macrolight-mcp"
+HELPERS=("$BUNDLE/Contents/MacOS/macrolight-cli" "$BUNDLE/Contents/MacOS/macrolight-mcp")
 # only built with LOCAL_AI
 if [[ -f "$INFERENCE_BIN" ]]; then
-  cp "$INFERENCE_BIN" "$BUNDLE/Contents/MacOS/vicinae-inference"
-  HELPERS+=("$BUNDLE/Contents/MacOS/vicinae-inference")
+  cp "$INFERENCE_BIN" "$BUNDLE/Contents/MacOS/macrolight-inference"
+  HELPERS+=("$BUNDLE/Contents/MacOS/macrolight-inference")
 fi
 chmod +w "$BUNDLE/Contents/MacOS/MacroLight" "${HELPERS[@]}"
 
@@ -209,7 +209,7 @@ done < <(find "$BUNDLE/Contents/MacOS" -type f -print0)
 
 echo "==> strip"
 strip -x "$BUNDLE/Contents/MacOS/MacroLight" "$BUNDLE/Contents/MacOS/macrolight-cli" \
-      "$BUNDLE/Contents/MacOS/vicinae-mcp"
+      "$BUNDLE/Contents/MacOS/macrolight-mcp"
 
 echo "==> signing bundle"
 sign_args=(--force --sign "$SIGN_IDENTITY")
@@ -236,7 +236,7 @@ while IFS= read -r -d '' item; do
   sign "$item"
 done < <(find "$BUNDLE/Contents/Frameworks" -maxdepth 1 -name "*.framework" -print0)
 sign "${HELPERS[@]}"
-sign --entitlements "$SRC_DIR/extra/Vicinae.entitlements" "$BUNDLE"
+sign --entitlements "$SRC_DIR/extra/MacroLight.entitlements" "$BUNDLE"
 
 echo "==> audit"
 fail=0

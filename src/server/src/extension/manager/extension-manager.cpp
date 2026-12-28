@@ -11,7 +11,7 @@
 #include "pid-file/pid-file.hpp"
 #include "generated/version.h"
 #include "log/message-handler.hpp"
-#include "vicinae.hpp"
+#include "macrolight.hpp"
 
 namespace fs = std::filesystem;
 
@@ -60,8 +60,8 @@ Bus::Bus(QIODevice *socket) : device(socket) {
 ExtensionManager::ExtensionManager() : m_bus(&m_process), m_rpc(m_bus), m_client(m_rpc) {
   QProcessEnvironment env = QProcessEnvironment::systemEnvironment();
 
-  env.insert("VICINAE_VERSION", VICINAE_GIT_TAG);
-  env.insert("VICINAE_COMMIT", VICINAE_GIT_COMMIT_HASH);
+  env.insert("MACROLIGHT_VERSION", MACROLIGHT_GIT_TAG);
+  env.insert("MACROLIGHT_COMMIT", MACROLIGHT_GIT_COMMIT_HASH);
   m_process.setProcessEnvironment(env);
 
   connect(&m_process, &QProcess::readyReadStandardError, this, &ExtensionManager::readError);
@@ -170,10 +170,10 @@ void ExtensionManager::readError() {
     int const tab = line.indexOf('\t');
 
     if (tab == -1) {
-      vicinae::log::subprocessLine(vicinae::log::EXTENSION, {}, line);
+      macrolight::log::subprocessLine(macrolight::log::EXTENSION, {}, line);
       continue;
     }
 
-    vicinae::log::subprocessLine(vicinae::log::EXTENSION, line.left(tab), line.sliced(tab + 1));
+    macrolight::log::subprocessLine(macrolight::log::EXTENSION, line.left(tab), line.sliced(tab + 1));
   }
 }

@@ -27,7 +27,7 @@
 #include "services/ai/background-queue.hpp"
 #include "services/clipboard/clipboard-db.hpp"
 #include "services/clipboard/clipboard-image-labels.hpp"
-#include "vicinae.hpp"
+#include "macrolight.hpp"
 #include "services/app-service/app-service.hpp"
 #include "services/app-runtime/app-runtime.hpp"
 #include "services/clipboard/selection-mime-data.hpp"

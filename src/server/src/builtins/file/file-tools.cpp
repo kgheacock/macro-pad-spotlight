@@ -9,8 +9,8 @@
 
 namespace fs = std::filesystem;
 
-template <> struct glz::meta<vicinae::FileCategory> {
-  using enum vicinae::FileCategory;
+template <> struct glz::meta<macrolight::FileCategory> {
+  using enum macrolight::FileCategory;
   static constexpr auto value =
       glz::enumerate("other", Other, "directory", Directory, "image", Image, "video", Video, "audio", Audio,
                      "document", Document, "archive", Archive, "application", Application);
@@ -25,13 +25,13 @@ constexpr std::size_t MAX_READ_BYTES = 64 * 1024;
 
 struct SearchInput {
   std::string query;
-  std::optional<vicinae::FileCategory> category;
+  std::optional<macrolight::FileCategory> category;
   std::optional<int> limit;
 };
 
 struct SearchResult {
   std::string path;
-  std::optional<vicinae::FileCategory> category;
+  std::optional<macrolight::FileCategory> category;
   std::optional<std::string> mime_type;
 };
 

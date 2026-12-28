@@ -12,14 +12,14 @@
 		"format": "biome format --write"
 	},
 	"keywords": [
-		"vicinae",
-		"vicinae-extensions"
+		"macrolight",
+		"macrolight-extensions"
 	],
 	"author": "",
 	"license": "ISC",
 	"dependencies": {
 		"@macrolight/api": "file:../api",
-		"@vicinae/raycast-api-compat": "file:../raycast-api-compat",
+		"@macrolight/raycast-api-compat": "file:../raycast-api-compat",
 		"react-reconciler": "0.32.0"
 	},
 	"devDependencies": {

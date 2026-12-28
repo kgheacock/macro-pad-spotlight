@@ -28,7 +28,7 @@
       "cacheVariables": {
         "CMAKE_BUILD_TYPE": "Debug",
         "LTO": "OFF",
-        "VICINAE_NODE_RUNTIME_DOWNLOAD": "ON",
+        "MACROLIGHT_NODE_RUNTIME_DOWNLOAD": "ON",
         "ENABLE_PREVIEW_FEATURES": "ON",
         "ENABLE_SANITIZERS": "ON",
         "BUILD_TESTS": "ON",
@@ -49,8 +49,8 @@
       "cacheVariables": {
         "CMAKE_BUILD_TYPE": "RelWithDebInfo",
         "LTO": "OFF",
-        "VICINAE_DEV_MODE": "ON",
-        "VICINAE_NODE_RUNTIME_DOWNLOAD": "ON",
+        "MACROLIGHT_DEV_MODE": "ON",
+        "MACROLIGHT_NODE_RUNTIME_DOWNLOAD": "ON",
         "BUILD_TESTS": "ON",
         "LOCAL_AI": "ON"
       }

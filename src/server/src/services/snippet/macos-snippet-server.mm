@@ -16,7 +16,7 @@ constexpr CGKeyCode VK_DELETE = 0x33;
 constexpr CGKeyCode VK_LEFT_ARROW = 0x7B;
 
 // Tag stamped on synthetic events so the tap can skip its own injection.
-constexpr int64_t VICINAE_EVENT_TAG = 0x7669636e; // 'vicn'
+constexpr int64_t MACROLIGHT_EVENT_TAG = 0x7669636e; // 'vicn'
 
 constexpr CGEventFlags BLOCKING_MODS =
     kCGEventFlagMaskCommand | kCGEventFlagMaskControl | kCGEventFlagMaskAlternate;
@@ -29,7 +29,7 @@ void postKey(CGKeyCode key, bool down, CGEventFlags flags, int delayUs) {
   CGEventRef event = CGEventCreateKeyboardEvent(nullptr, key, down);
   if (!event) { return; }
   CGEventSetFlags(event, flags);
-  CGEventSetIntegerValueField(event, kCGEventSourceUserData, VICINAE_EVENT_TAG);
+  CGEventSetIntegerValueField(event, kCGEventSourceUserData, MACROLIGHT_EVENT_TAG);
   CGEventPost(kCGHIDEventTap, event);
   CFRelease(event);
   if (delayUs > 0) { usleep(delayUs); }
@@ -51,7 +51,7 @@ void injectText(std::string_view text, int delayUs) {
       CGEventRef event = CGEventCreateKeyboardEvent(nullptr, 0, down);
       if (!event) { continue; }
       CGEventKeyboardSetUnicodeString(event, static_cast<UniCharCount>(count), units + off);
-      CGEventSetIntegerValueField(event, kCGEventSourceUserData, VICINAE_EVENT_TAG);
+      CGEventSetIntegerValueField(event, kCGEventSourceUserData, MACROLIGHT_EVENT_TAG);
       CGEventPost(kCGHIDEventTap, event);
       CFRelease(event);
     }
@@ -69,7 +69,7 @@ CGEventRef tapCallback(CGEventTapProxy, CGEventType type, CGEventRef event, void
   }
 
   // skip events we injected ourselves to avoid feedback loops
-  if (CGEventGetIntegerValueField(event, kCGEventSourceUserData) == VICINAE_EVENT_TAG) { return event; }
+  if (CGEventGetIntegerValueField(event, kCGEventSourceUserData) == MACROLIGHT_EVENT_TAG) { return event; }
 
   const bool blocking = (CGEventGetFlags(event) & BLOCKING_MODS) != 0;
   const auto keycode = static_cast<int>(CGEventGetIntegerValueField(event, kCGKeyboardEventKeycode));

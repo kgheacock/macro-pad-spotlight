@@ -571,10 +571,6 @@ export default z.object({
 				.string()
 				.describe("The MacroLight API version used by this extension.")
 				.optional(),
-			"@vicinae/api": z
-				.string()
-				.describe("The package name used by extensions written for Vicinae.")
-				.optional(),
 		})
 		.describe(
 			"Source dependencies following the npm package.json dependency format.",

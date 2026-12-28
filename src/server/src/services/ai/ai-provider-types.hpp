@@ -300,7 +300,7 @@ inline constexpr auto PROVIDER_TYPES = std::to_array<ProviderTypeInfo>({
     {
         .type = "local",
         .label = "Built-in",
-        .icon = BuiltinIcon::Vicinae,
+        .icon = BuiltinIcon::MacroLight,
         .description = "MacroLight-managed models, mostly for dictation purposes.",
         .cardinality = Cardinality::Builtin,
         .category = Category::Builtin,

@@ -1,6 +1,6 @@
 pragma ComponentBehavior: Bound
 import QtQuick
-import Vicinae
+import MacroLight
 
 Item {
     id: root
@@ -24,6 +24,6 @@ Item {
     Loader {
         id: macLoader
         active: Platform.supports("nativePanels")
-        source: "qrc:/qt/qml/Vicinae/PopupMaterialMacOS.qml"
+        source: "qrc:/qt/qml/MacroLight/PopupMaterialMacOS.qml"
     }
 }

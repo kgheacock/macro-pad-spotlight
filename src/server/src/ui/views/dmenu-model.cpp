@@ -40,7 +40,7 @@ std::expected<DMenuAction, std::string> DMenuAction::parse(std::string_view spec
 void DMenuSection::setRawEntries(std::vector<std::string_view> entries) {
   m_entries = std::move(entries);
   m_filtered.clear();
-  for (auto [idx, e] : vicinae::enumerate(m_entries)) {
+  for (auto [idx, e] : macrolight::enumerate(m_entries)) {
     m_filtered.push_back({{e, idx}, 0});
   }
   notifyChanged();
@@ -52,7 +52,7 @@ void DMenuSection::setFilter(std::string_view query) {
 
   m_filtered.clear();
   fuzzy::Query const fuzzyQuery{queryStr};
-  for (auto [idx, e] : vicinae::enumerate(m_entries)) {
+  for (auto [idx, e] : macrolight::enumerate(m_entries)) {
     auto const m = fuzzy::scoreWeighted({{e, 1.0}}, fuzzyQuery);
     if (queryStr.empty() || m.accepted()) { m_filtered.push_back({{e, idx}, m.score}); }
   }
@@ -154,7 +154,7 @@ void DMenuSection::addCustomActions(ActionPanelState &panel, const QString &entr
   if (m_actions.empty()) return;
 
   auto *section = panel.createSection();
-  for (auto [idx, action] : vicinae::enumerate(m_actions)) {
+  for (auto [idx, action] : macrolight::enumerate(m_actions)) {
     auto *item = new StaticAction(action.title, std::nullopt,
                                   [this, entry, idx]() { selectEntry(entry, static_cast<int>(idx)); });
     if (action.shortcut) item->setShortcut(*action.shortcut);

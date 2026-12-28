@@ -1,6 +1,6 @@
 #include "theme/theme-db.hpp"
 #include "theme/theme-file.hpp"
-#include "vicinae.hpp"
+#include "macrolight.hpp"
 #include <filesystem>
 #include <qfilesystemwatcher.h>
 #include <qlogging.h>
@@ -29,8 +29,8 @@ void ThemeDatabase::scan() {
   std::error_code ec;
   std::vector<std::shared_ptr<ThemeFile>> themes;
   std::unordered_map<QString, std::shared_ptr<ThemeFile>> mapping;
-  auto defaultDark = std::make_shared<ThemeFile>(ThemeFile::vicinaeDark());
-  auto defaultLight = std::make_shared<ThemeFile>(ThemeFile::vicinaeLight());
+  auto defaultDark = std::make_shared<ThemeFile>(ThemeFile::macrolightDark());
+  auto defaultLight = std::make_shared<ThemeFile>(ThemeFile::macrolightLight());
 
   themes.emplace_back(defaultDark);
   mapping[defaultDark->id()] = defaultDark;

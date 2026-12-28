@@ -3,6 +3,6 @@
 
 
 int main(int ac, char **av) {
-  vicinae::enableUtf8();
+  macrolight::enableUtf8();
   return CommandLineInterface::execute(ac, av);
 }

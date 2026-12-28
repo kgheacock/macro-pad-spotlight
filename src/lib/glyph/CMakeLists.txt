@@ -6,9 +6,9 @@ set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
 OPTION(BUILD_TESTS "Build the test suite" OFF)
 
-add_library(vicinae-glyph STATIC src/emoji.cpp src/emoji-properties.cpp src/glyph.cpp)
-add_library(vicinae::glyph ALIAS vicinae-glyph)
-set(PROJECT_NAME vicinae-glyph)
+add_library(macrolight-glyph STATIC src/emoji.cpp src/emoji-properties.cpp src/glyph.cpp)
+add_library(macrolight::glyph ALIAS macrolight-glyph)
+set(PROJECT_NAME macrolight-glyph)
 # include/glyph on the private path so the generated glyph.cpp can #include "glyph.hpp".
 target_include_directories(${PROJECT_NAME} PUBLIC include PRIVATE src include/glyph)
 target_compile_features(${PROJECT_NAME} PUBLIC cxx_std_23)

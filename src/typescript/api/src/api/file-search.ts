@@ -1,11 +1,11 @@
 import { getClient } from "./client";
 import type * as api from "./proto/api";
 /**
- * Access Vicinae's built-in file search functionality.
+ * Access MacroLight's built-in file search functionality.
  *
  * @remarks
  * This API provides read-only access to the file search system.
- * Use this to find existing files indexed by Vicinae.
+ * Use this to find existing files indexed by MacroLight.
  * This does **not** provide indexing capabilities.
  *
  * @example
@@ -44,7 +44,7 @@ export namespace FileSearch {
 	 * @returns Promise resolving to array of matching files
 	 *
 	 * @remarks
-	 * Uses fuzzy filename matching backed by Vicinae's file index. For example:
+	 * Uses fuzzy filename matching backed by MacroLight's file index. For example:
 	 * - File: "example folder"
 	 * - Matches: "fol exa", "exa fol", "ex fold"
 	 *

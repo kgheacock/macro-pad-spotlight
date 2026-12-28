@@ -10,7 +10,7 @@ import {
 export default async function DesktopNotificationInterval() {
 	if (environment.launchType === LaunchType.Background) {
 		await sendDesktopNotification({
-			title: "Vicinae Extension Boilerplate Notification",
+			title: "MacroLight Extension Boilerplate Notification",
 			body: "This is the body of the notification, hopefully it displays correctly!",
 			icon: { source: Icon.Cog, tintColor: Color.Red },
 		});

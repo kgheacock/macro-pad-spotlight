@@ -1,4 +1,4 @@
-// vicinae-file-indexer (server) <-> main server (client)
+// macrolight-file-indexer (server) <-> main server (client)
 
 struct IndexerConfig {
   paths: string[];

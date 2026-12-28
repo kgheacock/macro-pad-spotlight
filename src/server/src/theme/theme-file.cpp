@@ -64,9 +64,9 @@ QColor ThemeFile::resolve(SemanticColor color) const {
 
 QString ThemeFile::resolveAsString(SemanticColor color) const { return Utils::rgbaFromColor(resolve(color)); }
 
-ThemeFile ThemeFile::vicinaeDark() {
+ThemeFile ThemeFile::macrolightDark() {
   InitData data;
-  data.id = "vicinae-dark";
+  data.id = "macrolight-dark";
   data.name = "MacroLight Inkwell";
   data.variant = ThemeVariant::Dark;
   data.description = "Cool ink grounds, warm sand accents";
@@ -115,9 +115,9 @@ ThemeFile ThemeFile::vicinaeDark() {
   return ThemeFile(data);
 }
 
-ThemeFile ThemeFile::vicinaeLight() {
+ThemeFile ThemeFile::macrolightLight() {
   InitData data;
-  data.id = "vicinae-light";
+  data.id = "macrolight-light";
   data.variant = ThemeVariant::Light;
   data.name = "MacroLight Sandstone";
   data.description = "Warm cream grounds, deepened sand accents";

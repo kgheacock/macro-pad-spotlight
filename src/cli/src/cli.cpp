@@ -356,7 +356,7 @@ class AiModelsCommand : public AbstractCommandLineCommand {
 
     for (const auto &model : res->models) {
       std::string caps;
-      for (const auto &[idx, cap] : model.capabilities | vicinae::enumerate) {
+      for (const auto &[idx, cap] : model.capabilities | macrolight::enumerate) {
         if (idx > 0) caps += ",";
         caps += cap;
       }
@@ -388,7 +388,7 @@ class AiAskCommand : public AbstractCommandLineCommand {
 
     if (!cli::isTerminal(stdin)) {
       cli::setBinaryMode(stdin);
-      auto input = vicinae::slurp(std::cin);
+      auto input = macrolight::slurp(std::cin);
       if (input.size() > MAX_CONTEXT_BYTES) {
         std::println(std::cerr, "Input is too large ({} KB), the limit is {} KB", input.size() / 1024,
                      MAX_CONTEXT_BYTES / 1024);
@@ -599,7 +599,7 @@ class DMenuCommand : public AbstractCommandLineCommand {
       return false;
     }
 
-    m_req.rawContent = vicinae::slurp(std::cin);
+    m_req.rawContent = macrolight::slurp(std::cin);
 
     const auto res =
         cli::IpcClient::connect().and_then([&](cli::IpcClient client) { return client.dmenu(m_req); });
@@ -631,9 +631,9 @@ class VersionCommand : public AbstractCommandLineCommand {
   void setup(CLI::App *app) override { app->alias("ver"); }
 
   bool run(CLI::App *) override {
-    std::cout << "Version " << VICINAE_GIT_TAG << " (commit " << VICINAE_GIT_COMMIT_HASH << ")\n"
+    std::cout << "Version " << MACROLIGHT_GIT_TAG << " (commit " << MACROLIGHT_GIT_COMMIT_HASH << ")\n"
               << "Build: " << BUILD_INFO << "\n"
-              << "Provenance: " << VICINAE_PROVENANCE << "\n";
+              << "Provenance: " << MACROLIGHT_PROVENANCE << "\n";
     return true;
   }
 };
@@ -670,7 +670,7 @@ class LogsCommand : public AbstractCommandLineCommand {
   }
 
   bool run(CLI::App *) override {
-    auto const path = vicinae::logFilePath();
+    auto const path = macrolight::logFilePath();
     cli::FileTailer tailer(path);
 
     if (!tailer.isOpen() && !m_follow) {
@@ -715,11 +715,11 @@ int CommandLineApp::run(int ac, char **av) {
   }
 
   // we still support direct deeplink usage
-  // i.e vicinae vicinae://extensions/vicinae/clipboard/history
+  // i.e macrolight macrolight://extensions/macrolight/clipboard/history
   if (ac == 2) {
     std::string arg = av[1];
 
-    if (vicinae::isAppDeeplink(arg)) {
+    if (macrolight::isAppDeeplink(arg)) {
       if (auto res = cli::IpcClient::sendDeeplink(arg); !res) {
         std::println(std::cerr, "Deeplink execution failed: {}", res.error());
         return 1;

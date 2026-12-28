@@ -1,7 +1,7 @@
 #pragma once
 #include "ui/views/intro-view-host.hpp"
 #include "command/single-view-command-context.hpp"
-#include "vicinae.hpp"
+#include "macrolight.hpp"
 #include <QCoreApplication>
 
 class MarkdownShowcaseView : public IntroViewHost {
@@ -107,7 +107,7 @@ done
 
 ```json
 {
-  "name": "vicinae",
+  "name": "macrolight",
   "version": "1.0.0",
   "features": ["search", "clipboard", "extensions"],
   "config": { "theme": "dark", "fontSize": 14, "enabled": true }

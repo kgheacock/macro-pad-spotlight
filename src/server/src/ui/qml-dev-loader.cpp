@@ -5,15 +5,15 @@
 #include <QFileInfo>
 #include <QQmlEngine>
 
-#ifdef VICINAE_QML_SOURCE_DIR
+#ifdef MACROLIGHT_QML_SOURCE_DIR
 QmlDevLoader *QmlDevLoader::instance() {
-  static auto *loader = new QmlDevLoader(QStringLiteral(VICINAE_QML_SOURCE_DIR));
+  static auto *loader = new QmlDevLoader(QStringLiteral(MACROLIGHT_QML_SOURCE_DIR));
   return loader;
 }
 #endif
 
 void QmlDevLoader::attach(QQmlEngine *engine, std::function<void()> reloadRoot) {
-#ifdef VICINAE_QML_SOURCE_DIR
+#ifdef MACROLIGHT_QML_SOURCE_DIR
   auto *loader = instance();
   loader->m_targets.push_back({engine, std::move(reloadRoot)});
   engine->addUrlInterceptor(loader);
@@ -41,7 +41,7 @@ QmlDevLoader::QmlDevLoader(QString sourceDir)
 }
 
 QUrl QmlDevLoader::intercept(const QUrl &url, DataType type) {
-  if (url.scheme() != QLatin1String("qrc") || !url.path().startsWith(QLatin1String("/qt/qml/Vicinae/")))
+  if (url.scheme() != QLatin1String("qrc") || !url.path().startsWith(QLatin1String("/qt/qml/MacroLight/")))
     return url;
   // Loader.source, StackView.push and setSource resolve through UrlString, not QmlFile
   if (type == UrlString) {

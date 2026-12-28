@@ -42,7 +42,7 @@ public:
     // as we plan on having our own store, we want raycast extension authors
     // to be properly segmented.
     if (isRaycast()) return m_author + "@raycast";
-    if (isVicinae()) return m_author + "@vicinae";
+    if (isMacroLight()) return m_author + "@macrolight";
     return m_author + "@local";
   }
 
@@ -69,7 +69,7 @@ public:
   }
 
   bool isRaycast() const { return m_command.provenance == ExtensionManifest::Provenance::Raycast; }
-  bool isVicinae() const { return m_command.provenance == ExtensionManifest::Provenance::Vicinae; }
+  bool isMacroLight() const { return m_command.provenance == ExtensionManifest::Provenance::MacroLight; }
   bool isLocal() const { return m_command.provenance == ExtensionManifest::Provenance::Local; }
 
   EntrypointId uniqueId() const override;

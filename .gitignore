@@ -14,7 +14,7 @@ extension-manager/runtime/node_modules
 .DS_Store
 
 *.tar.gz
-!extra/icons/vicinae-icon-theme.tar.gz
+!extra/icons/macrolight-icon-theme.tar.gz
 /dist
 
 __cmake*
@@ -41,6 +41,3 @@ heaptrack*
 
 .worktrees
 .envrc.local
-
-# Local translation tooling (stored, not part of translation PRs)
-BACKUP/

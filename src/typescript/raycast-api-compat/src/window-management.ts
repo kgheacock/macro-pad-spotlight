@@ -1,4 +1,4 @@
-import * as vicinae from "@macrolight/api";
+import * as macrolight from "@macrolight/api";
 import { type RaycastApplication, transformApp } from "./system";
 
 type RaycastWindow = {
@@ -31,7 +31,7 @@ type RaycastDesktop = {
 };
 
 const transformNativeDesktop = (
-	win: vicinae.WindowManagement.Workspace,
+	win: macrolight.WindowManagement.Workspace,
 ): RaycastDesktop => {
 	return {
 		id: win.id,
@@ -43,7 +43,7 @@ const transformNativeDesktop = (
 };
 
 const transformNativeWindow = (
-	win: vicinae.WindowManagement.Window,
+	win: macrolight.WindowManagement.Window,
 ): RaycastWindow => {
 	return {
 		id: win.id,
@@ -59,19 +59,19 @@ const transformNativeWindow = (
 
 class RaycastWindowManagement {
 	async getActiveWindow(): Promise<RaycastWindow> {
-		const window = await vicinae.WindowManagement.getActiveWindow();
+		const window = await macrolight.WindowManagement.getActiveWindow();
 
 		return transformNativeWindow(window);
 	}
 
 	async getDesktops(): Promise<RaycastDesktop[]> {
-		const workspaces = await vicinae.WindowManagement.getWorkspaces();
+		const workspaces = await macrolight.WindowManagement.getWorkspaces();
 
 		return workspaces.map(transformNativeDesktop);
 	}
 
 	async getWindowsOnActiveDesktop(): Promise<RaycastWindow[]> {
-		const wins = await vicinae.WindowManagement.getWindowsOnActiveWorkspace();
+		const wins = await macrolight.WindowManagement.getWindowsOnActiveWorkspace();
 
 		return wins.map(transformNativeWindow);
 	}

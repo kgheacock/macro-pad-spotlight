@@ -12,7 +12,7 @@
 #include "ui/bridges/style-bridge.hpp"
 #include "ui/bridges/theme-bridge.hpp"
 #include "services/app-service/app-service.hpp"
-#include "vicinae.hpp"
+#include "macrolight.hpp"
 #include <QDateTime>
 #include <QDebug>
 #include <QQmlContext>
@@ -54,12 +54,12 @@ bool OnboardingWindow::shouldShow() {
 }
 
 bool OnboardingWindow::loginItemSupported() const {
-  return vicinae::macos::isLoginItemSupported();
+  return macrolight::macos::isLoginItemSupported();
 }
 
 void OnboardingWindow::setLoginItemEnabled(bool enabled) {
-  vicinae::macos::setLoginItemEnabled(enabled);
-  const bool effective = vicinae::macos::isLoginItemEnabled();
+  macrolight::macos::setLoginItemEnabled(enabled);
+  const bool effective = macrolight::macos::isLoginItemEnabled();
   if (effective != m_loginItemEnabled) {
     m_loginItemEnabled = effective;
     emit loginItemEnabledChanged();
@@ -95,7 +95,7 @@ void OnboardingWindow::ensureInitialized() {
   QmlEngineScope::set(&m_engine, m_configBridge);
 
   m_permissions = new MacosPermissionService(this);
-  m_loginItemEnabled = vicinae::macos::isLoginItemEnabled();
+  m_loginItemEnabled = macrolight::macos::isLoginItemEnabled();
 
   loadRoot();
 }

@@ -122,8 +122,8 @@ TEST_CASE("adds an application to an existing bookmark", XDGPP_GROUP) {
   auto file = xdgpp::BookmarkFile::fromData(SAMPLE);
   REQUIRE(file);
 
-  file->addApplication("file:///tmp/test.mp4", "vicinae", "'vicinae %u'");
-  file->addApplication("file:///tmp/test.mp4", "vicinae", "'vicinae %u'");
+  file->addApplication("file:///tmp/test.mp4", "macrolight", "'macrolight %u'");
+  file->addApplication("file:///tmp/test.mp4", "macrolight", "'macrolight %u'");
 
   auto video = file->bookmark("file:///tmp/test.mp4");
   REQUIRE(video);
@@ -131,7 +131,7 @@ TEST_CASE("adds an application to an existing bookmark", XDGPP_GROUP) {
   REQUIRE(video->modified > "2026-08-07T08:42:13.260987Z");
   REQUIRE(video->visited == video->modified);
   REQUIRE(video->applications.size() == 3);
-  REQUIRE(video->applications[2].name == "vicinae");
+  REQUIRE(video->applications[2].name == "macrolight");
   REQUIRE(video->applications[2].count == 2);
   REQUIRE(video->applications[0].count == 24);
   REQUIRE(file->bookmarks().size() == 2);
@@ -140,7 +140,7 @@ TEST_CASE("adds an application to an existing bookmark", XDGPP_GROUP) {
 TEST_CASE("creates bookmarks in an empty document", XDGPP_GROUP) {
   xdgpp::BookmarkFile file;
 
-  file.addApplication("file:///home/user/notes.txt", "vicinae", "'vicinae %u'");
+  file.addApplication("file:///home/user/notes.txt", "macrolight", "'macrolight %u'");
   file.setMimeType("file:///home/user/notes.txt", "text/plain");
 
   auto bookmark = file.bookmark("file:///home/user/notes.txt");
@@ -154,7 +154,7 @@ TEST_CASE("creates bookmarks in an empty document", XDGPP_GROUP) {
   REQUIRE(text.starts_with("<?xml version=\"1.0\" encoding=\"UTF-8\"?>"));
   REQUIRE(text.contains("xmlns:bookmark=\"http://www.freedesktop.org/standards/desktop-bookmarks\""));
   REQUIRE(text.contains("xmlns:mime=\"http://www.freedesktop.org/standards/shared-mime-info\""));
-  REQUIRE(text.contains("<bookmark:application name=\"vicinae\" exec=\"'vicinae %u'\""));
+  REQUIRE(text.contains("<bookmark:application name=\"macrolight\" exec=\"'macrolight %u'\""));
 
   auto reparsed = xdgpp::BookmarkFile::fromData(text);
   REQUIRE(reparsed);
@@ -189,7 +189,7 @@ TEST_CASE("saves and reloads from disk", XDGPP_GROUP) {
   REQUIRE(missing);
   REQUIRE(missing->bookmarks().empty());
 
-  missing->addApplication("file:///tmp/a.txt", "vicinae", "'vicinae %u'");
+  missing->addApplication("file:///tmp/a.txt", "macrolight", "'macrolight %u'");
   REQUIRE(missing->save(path));
 
   auto perms = std::filesystem::status(path).permissions();

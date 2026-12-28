@@ -18,7 +18,7 @@ constexpr auto APP_BUNDLE = "kMDItemContentTypeTree == \"com.apple.application-b
  * bundles only make sense when they are explicitly asked for.
  */
 std::string predicateFor(const RecentFilesParams &params) {
-  using vicinae::FileCategory;
+  using macrolight::FileCategory;
 
   if (params.category == FileCategory::Directory) return std::string(LAST_USED) + " && " + FOLDER;
   if (params.category == FileCategory::Application) return std::string(LAST_USED) + " && " + APP_BUNDLE;
@@ -26,7 +26,7 @@ std::string predicateFor(const RecentFilesParams &params) {
 }
 
 CFArrayRef scopeFor(const RecentFilesParams &params) {
-  if (params.category == vicinae::FileCategory::Application) {
+  if (params.category == macrolight::FileCategory::Application) {
     CFStringRef scopes[] = {kMDQueryScopeHome, CFSTR("/Applications")};
     return CFArrayCreate(kCFAllocatorDefault, (const void **)scopes, 2, &kCFTypeArrayCallBacks);
   }
@@ -37,11 +37,11 @@ CFArrayRef scopeFor(const RecentFilesParams &params) {
 
 bool matchesCategory(const fs::path &path, const RecentFilesParams &params) {
   if (!params.category) return true;
-  if (vicinae::normalizedExtension(path) == "app") {
-    return *params.category == vicinae::FileCategory::Application;
+  if (macrolight::normalizedExtension(path) == "app") {
+    return *params.category == macrolight::FileCategory::Application;
   }
   std::error_code ec;
-  return vicinae::fileCategoryFor(path, fs::is_directory(path, ec)) == *params.category;
+  return macrolight::fileCategoryFor(path, fs::is_directory(path, ec)) == *params.category;
 }
 
 std::vector<fs::path> listRecent(const RecentFilesParams &params) {

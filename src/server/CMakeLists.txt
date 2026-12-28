@@ -1,9 +1,9 @@
 set(CMAKE_AUTOMOC ON)
 set(CMAKE_AUTORCC ON)
 set(LIBS)
-set(TARGET vicinae-server)
+set(TARGET macrolight-server)
 
-find_package(Qt6 REQUIRED COMPONENTS Core Network Svg Concurrent Quick Qml GuiPrivate QuickDialogs2 QuickControls2 ShaderTools LinguistTools Multimedia)
+find_package(Qt6 REQUIRED COMPONENTS Core Network Svg Concurrent Quick Qml GuiPrivate QuickDialogs2 QuickControls2 ShaderTools Multimedia)
 
 if (USE_SYSTEM_KF6)
 	find_package(KF6SyntaxHighlighting REQUIRED)
@@ -32,16 +32,16 @@ list(APPEND LIBS
 	qt6keychain
 	pugixml
 	glaze::glaze
-	vicinae::scriptcommand
-	vicinae::glyph
-	vicinae::common
-	vicinae::fuzzy
-	vicinae::crypto
+	macrolight::scriptcommand
+	macrolight::glyph
+	macrolight::common
+	macrolight::fuzzy
+	macrolight::crypto
 	sqlcipher
 	numen::numen
 )
 
-function(vicinae_fetch_inference_engines)
+function(macrolight_fetch_inference_engines)
 	include(FetchContent)
 
 	set(BUILD_SHARED_LIBS OFF)
@@ -79,17 +79,16 @@ endfunction()
 if (LOCAL_AI)
 	add_compile_definitions(LOCAL_AI)
 	if (NOT SYSTEM_INFERENCE_ENGINES)
-		vicinae_fetch_inference_engines()
+		macrolight_fetch_inference_engines()
 	endif()
 endif()
 
-add_subdirectory(${CMAKE_SOURCE_DIR}/src/lib/markdown-editor ${CMAKE_BINARY_DIR}/src/lib/markdown-editor)
-list(APPEND LIBS KF6::SyntaxHighlighting vicinae::editor vicinae-editorplugin)
+list(APPEND LIBS KF6::SyntaxHighlighting)
 
-list(APPEND LIBS vicinae::xdgpp)
+list(APPEND LIBS macrolight::xdgpp)
 
 if (BUNDLE_SOULVER_CORE)
-	list(APPEND LIBS vicinae::soulver)
+	list(APPEND LIBS macrolight::soulver)
 endif()
 
 set(ASSET_PATH ${CMAKE_CURRENT_SOURCE_DIR}/assets)
@@ -98,15 +97,15 @@ set(EXTRA_PATH ${CMAKE_SOURCE_DIR}/extra)
 configure_file(resources-core.qrc.in resources-core.qrc)
 configure_file(resources-extensions.qrc.in resources-extensions.qrc)
 
-if ((CMAKE_BUILD_TYPE MATCHES "Debug" OR VICINAE_DEV_MODE))
+if ((CMAKE_BUILD_TYPE MATCHES "Debug" OR MACROLIGHT_DEV_MODE))
 	add_compile_definitions(LOCAL_THEME_DIR="${THEME_DIR}")
 endif()
 
-if (VICINAE_DEV_MODE)
-	add_compile_definitions(VICINAE_QML_SOURCE_DIR="${CMAKE_CURRENT_SOURCE_DIR}/src/ui/qml")
+if (MACROLIGHT_DEV_MODE)
+	add_compile_definitions(MACROLIGHT_QML_SOURCE_DIR="${CMAKE_CURRENT_SOURCE_DIR}/src/ui/qml")
 endif()
 
-if(CMAKE_BUILD_TYPE STREQUAL "Debug" OR VICINAE_DEV_MODE)
+if(CMAKE_BUILD_TYPE STREQUAL "Debug" OR MACROLIGHT_DEV_MODE)
 	add_compile_definitions(QT_MESSAGELOGCONTEXT)
 else()
 	add_compile_definitions(QT_NO_DEBUG_OUTPUT)
@@ -296,24 +295,16 @@ set(SRCS
 	src/command/command.hpp
 	
 
-	src/vicinae.hpp
-	src/vicinae.cpp
+	src/macrolight.hpp
+	src/macrolight.cpp
 
 	${EXTRA_PATH}/extension-boilerplate/boilerplate.qrc
 
 	./icons/icons.qrc
 
-	./database/vicinae/migrations.qrc
+	./database/macrolight/migrations.qrc
 	./database/clipboard/migrations.qrc
 	./database/conversations/migrations.qrc
-	src/services/notes/notes-preferences.hpp
-	src/services/notes/notes-store.hpp
-	src/services/notes/notes-store.cpp
-	src/services/notes/notes-attachments.hpp
-	src/services/notes/notes-attachments.cpp
-	src/services/notes/notes-front-matter.hpp
-	src/services/notes/notes-front-matter.cpp
-	src/ui/windows/notes-window-controller.cpp
 
 	src/internal/keyboard/keybind-manager.hpp
 	src/internal/keyboard/keybind-manager.cpp
@@ -339,8 +330,8 @@ set(SRCS
 
 	src/builtins/snippet/snippet-extension.cpp
 
-	src/builtins/vicinae/refresh-apps-command.hpp
-	src/builtins/vicinae/refresh-apps-command.cpp
+	src/builtins/macrolight/refresh-apps-command.hpp
+	src/builtins/macrolight/refresh-apps-command.cpp
 	src/builtins/power-management/power-management-extension.cpp
 
 	src/builtins/system/browse-apps-model.hpp
@@ -348,14 +339,14 @@ set(SRCS
 	src/builtins/system/browse-apps-preferences.hpp
 	src/builtins/system/browse-apps-view-host.hpp
 	src/builtins/system/browse-apps-view-host.cpp
-	src/builtins/vicinae/builtin-icons-model.hpp
-	src/builtins/vicinae/builtin-icons-model.cpp
-	src/builtins/vicinae/builtin-icons-view-host.hpp
-	src/builtins/vicinae/builtin-icons-view-host.cpp
-	src/builtins/vicinae/manage-fallback-model.hpp
-	src/builtins/vicinae/manage-fallback-model.cpp
-	src/builtins/vicinae/manage-fallback-view-host.hpp
-	src/builtins/vicinae/manage-fallback-view-host.cpp
+	src/builtins/macrolight/builtin-icons-model.hpp
+	src/builtins/macrolight/builtin-icons-model.cpp
+	src/builtins/macrolight/builtin-icons-view-host.hpp
+	src/builtins/macrolight/builtin-icons-view-host.cpp
+	src/builtins/macrolight/manage-fallback-model.hpp
+	src/builtins/macrolight/manage-fallback-model.cpp
+	src/builtins/macrolight/manage-fallback-view-host.hpp
+	src/builtins/macrolight/manage-fallback-view-host.cpp
 	src/builtins/ai/ai.hpp
 	src/builtins/ai/ai-extension.hpp
 	src/builtins/ai/conversation-history-view-host.hpp
@@ -503,13 +494,11 @@ set(SRCS
 	src/extension/api/wallpaper-service.hpp
 	src/extension/api/ai-service.hpp
 
-	src/builtins/vicinae/vicinae-extension.cpp
-	src/builtins/vicinae/config-tools.cpp
-	src/builtins/vicinae/theme-tools.cpp
+	src/builtins/macrolight/macrolight-extension.cpp
+	src/builtins/macrolight/config-tools.cpp
+	src/builtins/macrolight/theme-tools.cpp
 	src/builtins/clipboard/clipboard-tools.cpp
 	src/builtins/file/file-tools.cpp
-	src/builtins/notes/notes-tools.cpp
-	src/builtins/notes/notes-view-host.hpp
 	src/builtins/system/open-tool.cpp
 
 	src/builtins/file/search-files-model.hpp
@@ -517,7 +506,6 @@ set(SRCS
 	src/builtins/file/search-files-view-host.hpp
 	src/builtins/file/search-files-view-host.cpp
 
-	src/services/raycast/raycast-store.cpp
 
 	src/ui/windows/overlay-controller.hpp
 
@@ -562,8 +550,8 @@ set(SRCS
 	src/services/tray-host/dummy-tray-host.hpp
 	src/services/tray-host/tray-host.hpp
 	src/services/tray-host/tray-host.cpp
-	src/builtins/vicinae/search-tray-view-host.hpp
-	src/builtins/vicinae/search-tray-command.hpp
+	src/builtins/macrolight/search-tray-view-host.hpp
+	src/builtins/macrolight/search-tray-command.hpp
 
 	src/services/desktop-notification/dummy-desktop-notification-client.hpp
 
@@ -576,10 +564,10 @@ set(SRCS
 	src/config/config.hpp
 	src/config/config.cpp
 
-	src/builtins/vicinae/local-storage-model.hpp
-	src/builtins/vicinae/local-storage-model.cpp
-	src/builtins/vicinae/local-storage-view-host.hpp
-	src/builtins/vicinae/local-storage-view-host.cpp
+	src/builtins/macrolight/local-storage-model.hpp
+	src/builtins/macrolight/local-storage-model.cpp
+	src/builtins/macrolight/local-storage-view-host.hpp
+	src/builtins/macrolight/local-storage-view-host.cpp
 
 	src/ui/views/dmenu-model.hpp
 	src/ui/views/dmenu-model.cpp
@@ -704,10 +692,10 @@ set(SRCS
 	src/ui/views/grid-source.hpp
 	src/ui/views/section-grid-model.hpp
 	src/ui/views/section-grid-model.cpp
-	src/builtins/vicinae/emoji-preferences.hpp
-	src/builtins/vicinae/emoji-grid-model.hpp
-	src/builtins/vicinae/emoji-grid-model.cpp
-	src/builtins/vicinae/emoji-grid-view-host.hpp
+	src/builtins/macrolight/emoji-preferences.hpp
+	src/builtins/macrolight/emoji-grid-model.hpp
+	src/builtins/macrolight/emoji-grid-model.cpp
+	src/builtins/macrolight/emoji-grid-view-host.hpp
 	src/ui/views/view-utils.cpp
 	src/extension/views/extension-view-host.hpp
 	src/extension/views/extension-view-host.cpp
@@ -753,14 +741,14 @@ set(SRCS
 	src/ui/settings/shortcut-conflict.cpp
 	src/builtins/developer/create-extension-view-host.hpp
 	src/builtins/developer/create-extension-view-host.cpp
-	src/builtins/vicinae/installed-extensions-model.hpp
-	src/builtins/vicinae/installed-extensions-model.cpp
-	src/builtins/vicinae/installed-extensions-view-host.hpp
-	src/builtins/vicinae/installed-extensions-view-host.cpp
-	src/builtins/vicinae/oauth-token-store-model.hpp
-	src/builtins/vicinae/oauth-token-store-model.cpp
-	src/builtins/vicinae/oauth-token-store-view-host.hpp
-	src/builtins/vicinae/oauth-token-store-view-host.cpp
+	src/builtins/macrolight/installed-extensions-model.hpp
+	src/builtins/macrolight/installed-extensions-model.cpp
+	src/builtins/macrolight/installed-extensions-view-host.hpp
+	src/builtins/macrolight/installed-extensions-view-host.cpp
+	src/builtins/macrolight/oauth-token-store-model.hpp
+	src/builtins/macrolight/oauth-token-store-model.cpp
+	src/builtins/macrolight/oauth-token-store-view-host.hpp
+	src/builtins/macrolight/oauth-token-store-view-host.cpp
 	src/builtins/wm/switch-windows-model.hpp
 	src/builtins/wm/switch-windows-model.cpp
 	src/builtins/wm/switch-windows-view-host.hpp
@@ -776,12 +764,6 @@ set(SRCS
 	src/builtins/snippet/manage-snippets-model.cpp
 	src/builtins/snippet/manage-snippets-view-host.hpp
 	src/builtins/snippet/manage-snippets-view-host.cpp
-	src/builtins/raycast/raycast-store-model.hpp
-	src/builtins/raycast/raycast-store-model.cpp
-	src/builtins/raycast/raycast-store-view-host.hpp
-	src/builtins/raycast/raycast-store-view-host.cpp
-	src/builtins/raycast/raycast-store-detail-host.hpp
-	src/builtins/raycast/raycast-store-detail-host.cpp
 	src/ui/quick/math-renderer.hpp
 	src/ui/quick/math-renderer.cpp
 	src/ui/quick/markdown-math.hpp
@@ -925,8 +907,8 @@ list(APPEND SRCS
 	src/services/menu-bar/macos-menu-bar.mm
 	src/app-platform.hpp
 	src/app-platform-macos.mm
-	src/builtins/vicinae/menu-bar-search-view-host.hpp
-	src/builtins/vicinae/search-menu-bar-command.hpp
+	src/builtins/macrolight/menu-bar-search-view-host.hpp
+	src/builtins/macrolight/search-menu-bar-command.hpp
 )
 set_source_files_properties(
 	src/services/screenshots/macos/macos-screenshot-provider.mm
@@ -1046,25 +1028,25 @@ figura_compile(
 
 qt_add_executable(${TARGET} ${SRCS})
 
-vicinae_enable_utf8(${TARGET})
+macrolight_enable_utf8(${TARGET})
 
 include(EmbedFile)
 embed_file(${TARGET} "${EXTRA_DIR}/theme-template.toml" THEME_TEMPLATE)
 
-set(VICINAE_BUNDLE_EXECUTABLE "MacroLight")
-set(VICINAE_BUNDLE_SHORT_VERSION "${VICINAE_GIT_TAG}")
-string(REGEX REPLACE "^v" "" VICINAE_BUNDLE_SHORT_VERSION "${VICINAE_BUNDLE_SHORT_VERSION}")
-if(NOT VICINAE_BUNDLE_SHORT_VERSION MATCHES "^[0-9]+(\\.[0-9]+)*$")
-	set(VICINAE_BUNDLE_SHORT_VERSION "0.0.0")
+set(MACROLIGHT_BUNDLE_EXECUTABLE "MacroLight")
+set(MACROLIGHT_BUNDLE_SHORT_VERSION "${MACROLIGHT_GIT_TAG}")
+string(REGEX REPLACE "^v" "" MACROLIGHT_BUNDLE_SHORT_VERSION "${MACROLIGHT_BUNDLE_SHORT_VERSION}")
+if(NOT MACROLIGHT_BUNDLE_SHORT_VERSION MATCHES "^[0-9]+(\\.[0-9]+)*$")
+	set(MACROLIGHT_BUNDLE_SHORT_VERSION "0.0.0")
 endif()
-get_git_commit_count(VICINAE_BUNDLE_VERSION)
+get_git_commit_count(MACROLIGHT_BUNDLE_VERSION)
 configure_file(
 	"${CMAKE_SOURCE_DIR}/extra/Info.plist.in"
 	"${CMAKE_BINARY_DIR}/Info.plist"
 	@ONLY
 )
 
-set(VICINAE_QML_FILES
+set(MACROLIGHT_QML_FILES
 	src/ui/qml/launcher/LauncherWindow.qml
 	src/ui/qml/launcher/LauncherWindowBase.qml
 	src/ui/qml/launcher/LauncherAppearance.qml
@@ -1133,7 +1115,6 @@ set(VICINAE_QML_FILES
 	src/ui/qml/views/ChatGreeting.qml
 	src/ui/qml/views/ChatTranscript.qml
 	src/ui/qml/chat/ChatWindow.qml
-	src/ui/qml/notes/NotesWindow.qml
 	src/ui/qml/chat/ChatSidebar.qml
 	src/ui/qml/chat/ChatConversation.qml
 	src/ui/qml/views/QuickAIView.qml
@@ -1185,8 +1166,6 @@ set(VICINAE_QML_FILES
 	src/ui/qml/views/CreateExtensionFormView.qml
 	src/ui/qml/launcher/ArgCompleter.qml
 	src/ui/qml/views/DetailListView.qml
-	src/ui/qml/views/StoreListingView.qml
-	src/ui/qml/views/StoreDetailView.qml
 	src/ui/qml/views/IntroView.qml
 	src/ui/qml/detail/ImageViewer.qml
 	src/ui/qml/markdown/MarkdownView.qml
@@ -1262,7 +1241,7 @@ set(VICINAE_QML_FILES
 	src/ui/qml/onboarding/OnboardingWindow.qml
 )
 
-list(APPEND VICINAE_QML_FILES
+list(APPEND MACROLIGHT_QML_FILES
 	src/ui/qml/launcher/LauncherWindowMacOS.qml
 	src/ui/qml/launcher/LauncherAppearanceMacOS.qml
 	src/ui/qml/launcher/ScrollFadeMacOS.qml
@@ -1279,19 +1258,17 @@ list(APPEND VICINAE_QML_FILES
 	src/ui/qml/controls/PopupItemBackgroundMacOS.qml
 	src/ui/qml/controls/GlassSurfaceMacOS.qml
 	src/ui/qml/chat/ChatWindowMacOS.qml
-	src/ui/qml/notes/NotesWindowMacOS.qml
 	src/ui/qml/settings/SettingsWindowMacOS.qml
 )
 set_source_files_properties(src/ui/qml/controls/MaterialColorsMacOS.qml PROPERTIES QT_QML_SINGLETON_TYPE TRUE)
 
-# Strip directory prefix so resources are qrc:/Vicinae/Foo.qml
-foreach(qml_file IN LISTS VICINAE_QML_FILES)
+# Strip directory prefix so resources are qrc:/MacroLight/Foo.qml
+foreach(qml_file IN LISTS MACROLIGHT_QML_FILES)
 	get_filename_component(alias ${qml_file} NAME)
 	set_source_files_properties(${qml_file} PROPERTIES QT_RESOURCE_ALIAS ${alias})
 endforeach()
 
-set(VICINAE_QML_SOURCES
-	src/ui/windows/notes-window-controller.hpp
+set(MACROLIGHT_QML_SOURCES
 	src/ui/quick/attachment-model.hpp
 	src/ui/quick/attachment-content.hpp
 	src/ui/quick/source-blend-rect.hpp
@@ -1310,7 +1287,6 @@ set(VICINAE_QML_SOURCES
 	src/ui/quick/text-document-edit.cpp
 	src/ui/quick/completion-model.hpp
 	src/ui/views/detail-list-view-host.hpp
-	src/ui/views/store-detail-host.hpp
 	src/ui/quick/markdown-model.hpp
 	src/ui/quick/markdown-document.hpp
 	src/ui/quick/document-controller.hpp
@@ -1328,19 +1304,19 @@ set(VICINAE_QML_SOURCES
 	${CMAKE_SOURCE_DIR}/vendor/kirigami-wheelhandler/wheelhandler.cpp
 )
 
-list(APPEND VICINAE_QML_SOURCES
+list(APPEND MACROLIGHT_QML_SOURCES
 	src/ui/quick/macos-chrome-attached.hpp
 	src/ui/quick/macos-chrome-attached.mm
 )
 
 qt_add_qml_module(${TARGET}
-	URI Vicinae
+	URI MacroLight
 	IMPORT_PATH ${CMAKE_BINARY_DIR}/qml
 	VERSION 1.0
 	RESOURCE_PREFIX /qt/qml
-	QML_FILES ${VICINAE_QML_FILES}
-	SOURCES ${VICINAE_QML_SOURCES}
-	DEPENDENCIES QtQuick Vicinae.Editor
+	QML_FILES ${MACROLIGHT_QML_FILES}
+	SOURCES ${MACROLIGHT_QML_SOURCES}
+	DEPENDENCIES QtQuick MacroLight.Editor
 	NO_PLUGIN
 )
 
@@ -1355,7 +1331,7 @@ qt6_add_shaders(${TARGET} "sourceblend_shaders"
 		src/ui/quick/shaders/sourceblend.frag
 )
 
-# src/ui/quick holds the C++ types registered into the Vicinae QML module. It must be on the
+# src/ui/quick holds the C++ types registered into the MacroLight QML module. It must be on the
 # include path because the generated type registration file includes those headers by basename.
 target_include_directories(${TARGET} PRIVATE
 	${CMAKE_CURRENT_SOURCE_DIR}/src
@@ -1373,7 +1349,7 @@ target_include_directories(${TARGET} PRIVATE
 	${CMAKE_CURRENT_SOURCE_DIR}/src/script
 	${CMAKE_CURRENT_SOURCE_DIR}/src/extension/views
 	${CMAKE_CURRENT_SOURCE_DIR}/src/builtins/shortcut
-	${CMAKE_CURRENT_SOURCE_DIR}/src/builtins/vicinae
+	${CMAKE_CURRENT_SOURCE_DIR}/src/builtins/macrolight
 	${CMAKE_CURRENT_SOURCE_DIR}/src/builtins/clipboard/history
 	${CMAKE_CURRENT_SOURCE_DIR}/src/builtins/file
 	${CMAKE_CURRENT_SOURCE_DIR}/src/builtins/font
@@ -1400,7 +1376,7 @@ qt_add_resources(${TARGET} mediaremote_licenses
 	PREFIX "/licenses"
 	FILES "${MEDIAREMOTE_ADAPTER_SOURCE_DIR}/LICENSE"
 )
-if (CMAKE_BUILD_TYPE STREQUAL "Debug" OR VICINAE_DEV_MODE)
+if (CMAKE_BUILD_TYPE STREQUAL "Debug" OR MACROLIGHT_DEV_MODE)
 	target_compile_definitions(${TARGET} PRIVATE
 		MEDIAREMOTE_ADAPTER_DEV_SCRIPT="${MEDIAREMOTE_ADAPTER_SOURCE_DIR}/bin/mediaremote-adapter.pl"
 		MEDIAREMOTE_ADAPTER_DEV_FRAMEWORK="$<TARGET_BUNDLE_DIR:MediaRemoteAdapter>"
@@ -1412,7 +1388,7 @@ target_link_libraries(${TARGET} PRIVATE "-framework AppKit" "-framework AVFounda
 
 if (DEFINED ENV{MACROLIGHT_CODESIGN_IDENTITY})
 	add_custom_command(TARGET ${TARGET} POST_BUILD
-		COMMAND codesign --force --identifier ${VICINAE_BUNDLE_ID}
+		COMMAND codesign --force --identifier ${MACROLIGHT_BUNDLE_ID}
 			--sign "$ENV{MACROLIGHT_CODESIGN_IDENTITY}" $<TARGET_FILE:${TARGET}>
 		VERBATIM
 		COMMENT "codesign ${TARGET} ($ENV{MACROLIGHT_CODESIGN_IDENTITY})")
@@ -1435,52 +1411,9 @@ else()
 	message(STATUS "Precompiled headers are disabled")
 endif()
 
-# Include sources excluded from the current platform's target.
-file(GLOB_RECURSE VICINAE_I18N_SOURCES CONFIGURE_DEPENDS
-	${CMAKE_CURRENT_SOURCE_DIR}/src/*.hpp
-	${CMAKE_CURRENT_SOURCE_DIR}/src/*.cpp
-	${CMAKE_CURRENT_SOURCE_DIR}/src/*.mm)
-
-qt_add_translations(${TARGET}
-	SOURCE_TARGETS ${TARGET} vicinae-editor
-	TS_FILE_BASE vicinae
-	TS_FILES
-		${CMAKE_CURRENT_SOURCE_DIR}/translations/vicinae_de.ts
-		${CMAKE_CURRENT_SOURCE_DIR}/translations/vicinae_es_ES.ts
-		${CMAKE_CURRENT_SOURCE_DIR}/translations/vicinae_fr.ts
-		${CMAKE_CURRENT_SOURCE_DIR}/translations/vicinae_it.ts
-		${CMAKE_CURRENT_SOURCE_DIR}/translations/vicinae_ko.ts
-		${CMAKE_CURRENT_SOURCE_DIR}/translations/vicinae_pl.ts
-		${CMAKE_CURRENT_SOURCE_DIR}/translations/vicinae_ru.ts
-		${CMAKE_CURRENT_SOURCE_DIR}/translations/vicinae_uk.ts
-		${CMAKE_CURRENT_SOURCE_DIR}/translations/vicinae_zh_CN.ts
-		${CMAKE_CURRENT_SOURCE_DIR}/translations/vicinae_zh_TW.ts
-	PLURALS_TS_FILE ${CMAKE_CURRENT_SOURCE_DIR}/translations/vicinae_en.ts
-	SOURCES ${VICINAE_I18N_SOURCES}
-	LUPDATE_OPTIONS -locations relative -no-obsolete -tr-function-alias QT_TRANSLATE_NOOP+=LOCAL_MODEL_TR,QT_TRANSLATE_NOOP+=SPEECH_LANGUAGE_TR,QT_TRANSLATE_NOOP+=AI_PROVIDER_TR
-	MERGE_QT_TRANSLATIONS
-	QT_TRANSLATION_CATALOGS qtbase qtdeclarative
-)
-
 if(BUILD_TESTS)
 	find_package(Qt6 REQUIRED COMPONENTS Test)
-	qt_add_executable(vicinae-notes-tests
-		tests/notes-invariants.cpp
-		src/services/notes/notes-preferences.hpp
-		src/services/notes/notes-store.hpp
-		src/services/notes/notes-store.cpp
-		src/services/notes/notes-attachments.hpp
-		src/services/notes/notes-attachments.cpp
-		src/services/notes/notes-front-matter.hpp
-		src/services/notes/notes-front-matter.cpp
-		src/builtins/notes/notes-tools.hpp
-		src/builtins/notes/notes-tools.cpp
-	)
-	target_include_directories(vicinae-notes-tests PRIVATE src src/internal src/utils)
-	target_link_libraries(vicinae-notes-tests PRIVATE vicinae::editor vicinae::common vicinae::fuzzy Qt6::Test glaze::glaze)
-	target_link_libraries(vicinae-notes-tests PRIVATE ${CMARK_LIBRARY})
-	target_compile_features(vicinae-notes-tests PRIVATE cxx_std_23)
-	qt_add_executable(vicinae-document-tests
+	qt_add_executable(macrolight-document-tests
 		tests/document-invariants.cpp
 		src/builtins/ai/chat-conversation-model.cpp
 		src/builtins/ai/chat-conversation-model.hpp
@@ -1489,6 +1422,6 @@ if(BUILD_TESTS)
 		src/ui/quick/math-renderer.cpp
 		src/ui/quick/math-renderer.hpp
 	)
-	target_link_libraries(vicinae-document-tests PRIVATE JKQTMathText6 Qt6::Quick Qt6::Svg Qt6::Test glaze::glaze)
-	target_compile_features(vicinae-document-tests PRIVATE cxx_std_23)
+	target_link_libraries(macrolight-document-tests PRIVATE JKQTMathText6 Qt6::Quick Qt6::Svg Qt6::Test glaze::glaze)
+	target_compile_features(macrolight-document-tests PRIVATE cxx_std_23)
 endif()

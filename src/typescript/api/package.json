@@ -1,7 +1,7 @@
 {
 	"name": "@macrolight/api",
 	"version": "0.0.0",
-	"description": "TypeScript SDK to build Vicinae extensions",
+	"description": "TypeScript SDK to build MacroLight extensions",
 	"scripts": {
 		"test": "echo \"Error: no test specified\" && exit 1",
 		"build": "tsc --outDir dist",

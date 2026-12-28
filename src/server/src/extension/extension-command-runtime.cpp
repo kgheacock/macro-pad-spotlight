@@ -30,7 +30,7 @@
 #include "services/root-item-manager/root-item-manager.hpp"
 #include "extension/manager/extension-manager.hpp"
 #include "services/toast/toast.hpp"
-#include "vicinae.hpp"
+#include "macrolight.hpp"
 #include "generated/manager.hpp"
 
 void ExtensionCommandRuntime::initialize() {
@@ -141,7 +141,7 @@ void ExtensionCommandRuntime::load(const LaunchProps &props) {
   opts.cwd = props.cwd.transform([](const QString &s) { return s.toStdString(); });
   opts.fallbackText = props.fallbackText.transform([](const QString &s) { return s.toStdString(); });
   opts.extension_id = m_command->extensionId().toStdString();
-  opts.vicinae_path = Omnicast::dataDir().string();
+  opts.macrolight_path = Omnicast::dataDir().string();
   opts.command_name = m_command->commandId().toStdString();
   opts.extension_name = m_command->repositoryName().toStdString();
   opts.owner_or_author_name = m_command->author().toStdString();

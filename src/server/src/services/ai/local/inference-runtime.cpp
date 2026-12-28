@@ -11,7 +11,7 @@ namespace AI {
 
 namespace {
 
-constexpr auto HELPER_PROGRAM = "vicinae-inference";
+constexpr auto HELPER_PROGRAM = "macrolight-inference";
 constexpr int SAMPLE_RATE = 16000;
 // Covers a cold model load plus inference well below real time; anything slower is a stalled helper.
 constexpr auto TIMEOUT_BASE = std::chrono::seconds{30};
@@ -194,7 +194,7 @@ void InferenceRuntime::release() {
 bool InferenceRuntime::ensureRunning() {
   if (m_process.state() == QProcess::Running) return true;
 
-  const auto path = vicinae::findHelperProgram(HELPER_PROGRAM);
+  const auto path = macrolight::findHelperProgram(HELPER_PROGRAM);
   if (!path) {
     qWarning() << "Could not find the" << HELPER_PROGRAM << "helper, local transcription is unavailable";
     return false;

@@ -1,4 +1,4 @@
-// extension (client) -> vicinae (server)
+// extension (client) -> macrolight (server)
 // this is the definition of the typescript extension API
 
 struct Application {

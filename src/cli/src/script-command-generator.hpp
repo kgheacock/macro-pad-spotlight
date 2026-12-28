@@ -55,60 +55,60 @@ public:
     static const std::unordered_map<Language, LanguageInfo> info = {
       {Language::Bash, {
         "#!/bin/bash\n"
-        "# @vicinae.schemaVersion 1\n"
-        "# @vicinae.title {title}\n"
-        "# @vicinae.mode {mode}\n"
-        "# @vicinae.exec [\"/bin/bash\"]\n"
+        "# @macrolight.schemaVersion 1\n"
+        "# @macrolight.title {title}\n"
+        "# @macrolight.mode {mode}\n"
+        "# @macrolight.exec [\"/bin/bash\"]\n"
         "\n"
         "echo \"Hello world!\"",
         "Bash"
       }},
       {Language::Python, {
         "#!/usr/bin/env python3\n"
-        "# @vicinae.schemaVersion 1\n"
-        "# @vicinae.title {title}\n"
-        "# @vicinae.mode {mode}\n"
-        "# @vicinae.exec [\"/usr/bin/env\", \"python3\"]\n"
+        "# @macrolight.schemaVersion 1\n"
+        "# @macrolight.title {title}\n"
+        "# @macrolight.mode {mode}\n"
+        "# @macrolight.exec [\"/usr/bin/env\", \"python3\"]\n"
         "\n"
         "print(\"Hello world!\")",
         "Python"
       }},
       {Language::Javascript, {
         "#!/usr/bin/env node\n"
-        "// @vicinae.schemaVersion 1\n"
-        "// @vicinae.title {title}\n"
-        "// @vicinae.mode {mode}\n"
-        "// @vicinae.exec [\"/usr/bin/env\", \"node\"]\n"
+        "// @macrolight.schemaVersion 1\n"
+        "// @macrolight.title {title}\n"
+        "// @macrolight.mode {mode}\n"
+        "// @macrolight.exec [\"/usr/bin/env\", \"node\"]\n"
         "\n"
         "console.log('Hello world!');",
         "JavaScript"
       }},
       {Language::TypeScript, {
         "#!/usr/bin/env ts-node\n"
-        "// @vicinae.schemaVersion 1\n"
-        "// @vicinae.title {title}\n"
-        "// @vicinae.mode {mode}\n"
-        "// @vicinae.exec [\"/usr/bin/env\", \"ts-node\"]\n"
+        "// @macrolight.schemaVersion 1\n"
+        "// @macrolight.title {title}\n"
+        "// @macrolight.mode {mode}\n"
+        "// @macrolight.exec [\"/usr/bin/env\", \"ts-node\"]\n"
         "\n"
         "console.log('Hello world!');",
         "TypeScript"
       }},
       {Language::Ruby, {
         "#!/usr/bin/env ruby\n"
-        "# @vicinae.schemaVersion 1\n"
-        "# @vicinae.title {title}\n"
-        "# @vicinae.mode {mode}\n"
-        "# @vicinae.exec [\"/usr/bin/env\", \"ruby\"]\n"
+        "# @macrolight.schemaVersion 1\n"
+        "# @macrolight.title {title}\n"
+        "# @macrolight.mode {mode}\n"
+        "# @macrolight.exec [\"/usr/bin/env\", \"ruby\"]\n"
         "\n"
         "puts 'Hello world!'",
         "Ruby"
       }},
       {Language::Perl, {
         "#!/usr/bin/env perl\n"
-        "# @vicinae.schemaVersion 1\n"
-        "# @vicinae.title {title}\n"
-        "# @vicinae.mode {mode}\n"
-        "# @vicinae.exec [\"/usr/bin/env\", \"perl\"]\n"
+        "# @macrolight.schemaVersion 1\n"
+        "# @macrolight.title {title}\n"
+        "# @macrolight.mode {mode}\n"
+        "# @macrolight.exec [\"/usr/bin/env\", \"perl\"]\n"
         "\n"
         "print \"Hello world!\\n\";",
         "Perl"
@@ -116,30 +116,30 @@ public:
       {Language::Php, {
         "#!/usr/bin/env php\n"
         "<?php\n"
-        "// @vicinae.schemaVersion 1\n"
-        "// @vicinae.title {title}\n"
-        "// @vicinae.mode {mode}\n"
-        "// @vicinae.exec [\"/usr/bin/env\", \"php\"]\n"
+        "// @macrolight.schemaVersion 1\n"
+        "// @macrolight.title {title}\n"
+        "// @macrolight.mode {mode}\n"
+        "// @macrolight.exec [\"/usr/bin/env\", \"php\"]\n"
         "\n"
         "echo \"Hello world!\\n\";",
         "PHP"
       }},
       {Language::Lua, {
         "#!/usr/bin/env lua\n"
-        "-- @vicinae.schemaVersion 1\n"
-        "-- @vicinae.title {title}\n"
-        "-- @vicinae.mode {mode}\n"
-        "-- @vicinae.exec [\"/usr/bin/env\", \"lua\"]\n"
+        "-- @macrolight.schemaVersion 1\n"
+        "-- @macrolight.title {title}\n"
+        "-- @macrolight.mode {mode}\n"
+        "-- @macrolight.exec [\"/usr/bin/env\", \"lua\"]\n"
         "\n"
         "print(\"Hello world!\")",
         "Lua"
       }},
       {Language::Golang, {
         "#!/usr/bin/env go\n"
-        "// @vicinae.schemaVersion 1\n"
-        "// @vicinae.title {title}\n"
-        "// @vicinae.mode {mode}\n"
-        "// @vicinae.exec [\"/usr/bin/env\", \"go\", \"run\"]\n"
+        "// @macrolight.schemaVersion 1\n"
+        "// @macrolight.title {title}\n"
+        "// @macrolight.mode {mode}\n"
+        "// @macrolight.exec [\"/usr/bin/env\", \"go\", \"run\"]\n"
         "\n"
         "package main\n"
         "\n"
@@ -152,10 +152,10 @@ public:
       }},
       {Language::Swift, {
         "#!/usr/bin/env swift\n"
-        "// @vicinae.schemaVersion 1\n"
-        "// @vicinae.title {title}\n"
-        "// @vicinae.mode {mode}\n"
-        "// @vicinae.exec [\"/usr/bin/env\", \"swift\"]\n"
+        "// @macrolight.schemaVersion 1\n"
+        "// @macrolight.title {title}\n"
+        "// @macrolight.mode {mode}\n"
+        "// @macrolight.exec [\"/usr/bin/env\", \"swift\"]\n"
         "\n"
         "print(\"Hello world!\")",
         "Swift"

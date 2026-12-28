@@ -6,7 +6,7 @@ version = 1
 name = "Solarized Light"
 description = "Light variant of the popular Solarized theme"
 variant = "light"
-inherits = "vicinae-light"
+inherits = "macrolight-light"
 icon = "icons/solarized.png"
 
 [colors.core]

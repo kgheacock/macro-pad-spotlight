@@ -48,7 +48,7 @@ export const parseConfig = (target: string): ts.ParsedCommandLine => {
 
 export const typeCheck = (target: string): TypeCheckResult => {
 	const parsed = parseConfig(target);
-	const envFile = path.join(target, "vicinae-env.d.ts");
+	const envFile = path.join(target, "macrolight-env.d.ts");
 	const rootNames = ts.sys.fileExists(envFile)
 		? [...parsed.fileNames, envFile]
 		: parsed.fileNames;

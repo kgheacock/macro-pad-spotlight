@@ -26,7 +26,7 @@ LocalProvider::LocalProvider(LocalModelRegistry &registry)
 }
 
 std::optional<ImageUrl> LocalProvider::icon() const {
-  return ImageUrl{ImageURL::local(QStringLiteral(":/icons/vicinae.png"))};
+  return ImageUrl{ImageURL::local(QStringLiteral(":/icons/macrolight.png"))};
 }
 
 void LocalProvider::configure(const PreferenceValues &values) {

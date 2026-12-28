@@ -54,7 +54,7 @@ parseXdgTerminalsList(const std::filesystem::path &path,
 
 inline bool setDefaultTerminal(std::string_view appId, std::optional<std::string_view> actionId,
                                const std::filesystem::path &path) {
-  constexpr auto HEADER = "# Configured by the Vicinae launcher";
+  constexpr auto HEADER = "# Configured by the MacroLight launcher";
   std::string buf{};
   bool inserted = false;
 

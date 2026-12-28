@@ -45,8 +45,6 @@ class GeneralSettingsModel : public QObject {
   Q_PROPERTY(CompletionModel *iconThemeModel READ iconThemeModel CONSTANT)
   Q_PROPERTY(CompletionModel *faviconServiceModel READ faviconServiceModel CONSTANT)
   Q_PROPERTY(CompletionModel *keybindingSchemeModel READ keybindingSchemeModel CONSTANT)
-  Q_PROPERTY(CompletionModel *languageModel READ languageModel CONSTANT)
-  Q_PROPERTY(QVariant currentLanguage READ currentLanguage NOTIFY configChanged)
   Q_PROPERTY(QVariant currentTheme READ currentTheme NOTIFY configChanged)
   Q_PROPERTY(QVariant currentFont READ currentFont NOTIFY configChanged)
   Q_PROPERTY(QVariant currentIconTheme READ currentIconTheme NOTIFY configChanged)
@@ -109,13 +107,11 @@ public:
   CompletionModel *iconThemeModel() { return &m_iconThemeModel; }
   CompletionModel *faviconServiceModel() { return &m_faviconServiceModel; }
   CompletionModel *keybindingSchemeModel() { return &m_keybindingSchemeModel; }
-  CompletionModel *languageModel() { return &m_languageModel; }
   CompletionModel *popToRootModel() { return &m_popToRootModel; }
 
   QVariant currentWindowMaterial() const;
   Q_INVOKABLE void selectWindowMaterial(const QString &id);
 
-  QVariant currentLanguage() const;
   QVariant currentTheme() const;
   QVariant currentFont() const;
   QVariant currentIconTheme() const;
@@ -128,7 +124,6 @@ public:
   Q_INVOKABLE void selectIconTheme(const QString &id);
   Q_INVOKABLE void selectFaviconService(const QString &id);
   Q_INVOKABLE void selectKeybindingScheme(const QString &id);
-  Q_INVOKABLE void selectLanguage(const QString &id);
   Q_INVOKABLE void selectPopToRoot(const QString &id);
 
   QString toggleShortcut() const;
@@ -144,7 +139,6 @@ private:
   QVariantList iconThemeItems() const;
   QVariantList faviconServiceItems() const;
   QVariantList keybindingSchemeItems() const;
-  QVariantList languageItems() const;
   QVariantList popToRootItems() const;
   void refreshDynamicModels();
 
@@ -154,7 +148,6 @@ private:
   CompletionModel m_iconThemeModel{this};
   CompletionModel m_faviconServiceModel{this};
   CompletionModel m_keybindingSchemeModel{this};
-  CompletionModel m_languageModel{this};
   CompletionModel m_popToRootModel{this};
   QVariantList m_themeItems;
   QVariantList m_iconThemeItems;

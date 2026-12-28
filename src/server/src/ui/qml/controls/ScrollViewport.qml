@@ -1,7 +1,7 @@
 pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Templates as T
-import Vicinae
+import MacroLight
 
 // Layout uses the unobscured page area. Only the scrolling surface extends
 // behind the header; fixed siblings and nested scrollers keep their own bounds.

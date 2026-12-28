@@ -6,7 +6,7 @@
 #include <sstream>
 #include <string>
 #include "pid-file.hpp"
-#include "vicinae.hpp"
+#include "macrolight.hpp"
 
 
 namespace fs = std::filesystem;

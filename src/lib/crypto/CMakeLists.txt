@@ -3,7 +3,7 @@
 # This always uses the platform's native crypto backend (openssl on linux, CryptoKit on macOS, CNG on Windows) so that we can benefit from system security updates to these critical libraries.
 
 cmake_minimum_required(VERSION 3.16)
-set(PROJECT_NAME vicinae-crypto)
+set(PROJECT_NAME macrolight-crypto)
 project(${PROJECT_NAME})
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
@@ -16,11 +16,11 @@ enable_language(Swift)
 set(CRYPTO_BACKEND src/gcm-cryptokit.swift src/gcm-apple.cpp)
 
 add_library(${PROJECT_NAME} STATIC src/aes-gcm.cpp src/kdf.cpp ${CRYPTO_BACKEND})
-add_library(vicinae::crypto ALIAS ${PROJECT_NAME})
+add_library(macrolight::crypto ALIAS ${PROJECT_NAME})
 target_include_directories(${PROJECT_NAME} PUBLIC include PRIVATE src)
 target_compile_features(${PROJECT_NAME} PUBLIC cxx_std_23)
 
-set_target_properties(${PROJECT_NAME} PROPERTIES Swift_MODULE_NAME "VicinaeCrypto")
+set_target_properties(${PROJECT_NAME} PROPERTIES Swift_MODULE_NAME "MacroLightCrypto")
 if (CMAKE_OSX_ARCHITECTURES)
 	set(SWIFT_TARGET_ARCH ${CMAKE_OSX_ARCHITECTURES})
 else()

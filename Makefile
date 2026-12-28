@@ -53,15 +53,6 @@ qmllint:
 	cmake --build $(BUILD_DIR) --target all_qmllint
 .PHONY: qmllint
 
-update-translations:
-	cmake --preset $(PRESET_OS)-debug
-	cmake --build --preset $(PRESET_OS)-debug --target update_translations
-.PHONY: update-translations
-
-check-translations: update-translations
-	git diff --exit-code -- src/server/translations
-.PHONY: check-translations
-
 mac-bundle:
 	./scripts/macdeploy.sh $(BUILD_DIR)
 .PHONY: mac-bundle
@@ -71,7 +62,7 @@ dmg: mac-bundle
 .PHONY: dmg
 
 verify-dmg:
-	./scripts/verify-dmg.sh $(BUILD_DIR)/Vicinae.dmg
+	./scripts/verify-dmg.sh $(BUILD_DIR)/MacroLight.dmg
 .PHONY: verify-dmg
 
 mac-deps:
@@ -97,14 +88,13 @@ install:
 .PHONY: install
 
 test:
-	./$(BIN_DIR)/vicinae-glyph-tests
-	./$(BIN_DIR)/vicinae-fuzzy-tests
-	#./$(BIN_DIR)/vicinae-server-tests
-	QT_QPA_PLATFORM=offscreen ./$(BIN_DIR)/vicinae-document-tests
-	QT_QPA_PLATFORM=offscreen ./$(BIN_DIR)/vicinae-notes-tests
+	./$(BIN_DIR)/macrolight-glyph-tests
+	./$(BIN_DIR)/macrolight-fuzzy-tests
+	#./$(BIN_DIR)/macrolight-server-tests
+	QT_QPA_PLATFORM=offscreen ./$(BIN_DIR)/macrolight-document-tests
 	./$(BIN_DIR)/xdgpp-tests
 	./$(BIN_DIR)/scriptcommand-tests
-	./$(BIN_DIR)/vicinae-crypto-tests
+	./$(BIN_DIR)/macrolight-crypto-tests
 .PHONY: test
 
 static:

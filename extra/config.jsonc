@@ -93,11 +93,11 @@
 	// When editing the current theme through the MacroLight GUI, it will modify the value that maps to the current system appearance.
 	"theme": {
 		"light": {
-			"name": "vicinae-light",
+			"name": "macrolight-light",
 			"icon_theme": "auto"
 		},
 		"dark": {
-			"name": "vicinae-dark",
+			"name": "macrolight-dark",
 			"icon_theme": "auto"
 		}
 	},

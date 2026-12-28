@@ -6,7 +6,7 @@
 #include <glaze/json/raw_string.hpp>
 #include <map>
 #include "utils.hpp"
-#include "vicinae.hpp"
+#include "macrolight.hpp"
 
 namespace fs = std::filesystem;
 
@@ -285,8 +285,8 @@ std::expected<ExtensionManifest, ManifestError> ExtensionManifest::fromPackageJs
   manifest.author = qstr(raw.author);
   manifest.needsRaycastApi = raw.dependencies.contains(Omnicast::RAYCAST_NPM_API_PACKAGE.toStdString());
 
-  if (manifest.id.startsWith("store.vicinae.")) {
-    manifest.provenance = ExtensionManifest::Provenance::Vicinae;
+  if (manifest.id.startsWith("store.macrolight.")) {
+    manifest.provenance = ExtensionManifest::Provenance::MacroLight;
   } else if (manifest.id.startsWith("store.raycast.")) {
     manifest.provenance = ExtensionManifest::Provenance::Raycast;
   } else {

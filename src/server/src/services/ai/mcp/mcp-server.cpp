@@ -169,7 +169,7 @@ void McpServer::initialize(const std::string &id, std::string_view params) {
 
   respond(id, toJson(mcp::InitializeResult{
                   .protocolVersion = version,
-                  .serverInfo = {.name = "vicinae", .title = "MacroLight", .version = VICINAE_GIT_TAG},
+                  .serverInfo = {.name = "macrolight", .title = "MacroLight", .version = MACROLIGHT_GIT_TAG},
               }));
 }
 

@@ -22,7 +22,7 @@ export const extensionDataDir = () => path.join(dataDir(), "extensions");
 export const supportDir = path.join(dataDir(), "support");
 
 export const extensionInternalSupportDir = (id: string) =>
-	path.join(supportDir, id, ".vicinae");
+	path.join(supportDir, id, ".macrolight");
 
 export const BUILD_OPTIONS = {
 	bundle: true,
@@ -30,7 +30,6 @@ export const BUILD_OPTIONS = {
 		"react",
 		"react/jsx-runtime",
 		"@macrolight/api",
-		"@vicinae/api",
 		"@raycast/api",
 	],
 	format: "cjs",

@@ -1,7 +1,7 @@
 #pragma once
 #include "command/command-database.hpp"
 #include "command/single-view-command-context.hpp"
-#include "vicinae.hpp"
+#include "macrolight.hpp"
 #include "markdown-showcase-command.hpp"
 #include <QCoreApplication>
 

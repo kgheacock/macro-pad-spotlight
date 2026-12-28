@@ -1,4 +1,4 @@
-import * as vicinae from "@macrolight/api";
+import * as macrolight from "@macrolight/api";
 import type { PathLike } from "fs";
 
 export type RaycastApplication = {
@@ -9,7 +9,7 @@ export type RaycastApplication = {
 	windowsAppId: string;
 };
 
-export const transformApp = (app: vicinae.Application): RaycastApplication => {
+export const transformApp = (app: macrolight.Application): RaycastApplication => {
 	return {
 		bundleId: app.id,
 		name: app.name,
@@ -22,7 +22,7 @@ export const transformApp = (app: vicinae.Application): RaycastApplication => {
 export const getApplications = async (
 	path?: PathLike,
 ): Promise<RaycastApplication[]> => {
-	const apps = await vicinae.getApplications(path?.toString());
+	const apps = await macrolight.getApplications(path?.toString());
 
 	return apps.map<RaycastApplication>(transformApp);
 };
@@ -30,12 +30,12 @@ export const getApplications = async (
 export const getDefaultApplication = async (
 	path: PathLike,
 ): Promise<RaycastApplication> => {
-	return transformApp(await vicinae.getDefaultApplication(path.toString()));
+	return transformApp(await macrolight.getDefaultApplication(path.toString()));
 };
 
 export const getFrontmostApplication =
 	async (): Promise<RaycastApplication> => {
-		return transformApp(await vicinae.getFrontmostApplication());
+		return transformApp(await macrolight.getFrontmostApplication());
 	};
 
 export const captureException = (exception: unknown): void => {
@@ -44,7 +44,7 @@ export const captureException = (exception: unknown): void => {
 };
 
 export const showInFinder = (path: PathLike) =>
-	vicinae.showInFileBrowser(path, { select: true });
+	macrolight.showInFileBrowser(path, { select: true });
 
 export const getSelectedFinderItems = async (): Promise<{ path: string }[]> => {
 	throw new Error("getSelectedFinderItems is not implemented");

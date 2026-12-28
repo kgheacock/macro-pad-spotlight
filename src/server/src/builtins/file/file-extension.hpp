@@ -9,7 +9,7 @@
 #include "services/files-service/file-preferences.hpp"
 #include "ui/alert/alert.hpp"
 #include "utils.hpp"
-#include "vicinae.hpp"
+#include "macrolight.hpp"
 #include "services/toast/toast-service.hpp"
 #include <QCoreApplication>
 
@@ -96,7 +96,7 @@ public:
                   .create = [] { return std::make_unique<ReadFileTool>(); }});
 
     // XXX - we don't really need this anymore, as the indexer now executes full sweeps at a given interval
-    // This behavior can be easily replicated by simply removing the `.cache/vicinae/file-indexer` directory.
+    // This behavior can be easily replicated by simply removing the `.cache/macrolight/file-indexer` directory.
     // registerCommand<RebuildFileIndexCommand>();
   }
 

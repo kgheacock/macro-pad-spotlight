@@ -62,13 +62,13 @@ Manager::Manager(fs::path path) : m_userPath(std::move(path)) {
   m_fsDebounce.setSingleShot(true);
   m_fsDebounce.setInterval(100);
 
-  if (const char *envOverrides = std::getenv("VICINAE_OVERRIDES")) {
+  if (const char *envOverrides = std::getenv("MACROLIGHT_OVERRIDES")) {
     m_envOverrides =
         std::string_view{envOverrides} | std::views::split(':') |
         std::views::transform([](const auto &part) { return std::string{part.begin(), part.end()}; }) |
         std::ranges::to<std::vector<std::string>>();
 
-    qInfo() << "Loaded" << m_envOverrides.size() << "path(s) from VICINAE_OVERRIDES";
+    qInfo() << "Loaded" << m_envOverrides.size() << "path(s) from MACROLIGHT_OVERRIDES";
 
     for (const auto &override : m_envOverrides) {
       qInfo() << override;

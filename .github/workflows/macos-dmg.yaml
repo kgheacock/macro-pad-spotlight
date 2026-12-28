@@ -83,7 +83,7 @@ jobs:
           APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
           APPLE_APP_SPECIFIC_PASSWORD: ${{ secrets.APPLE_APP_SPECIFIC_PASSWORD }}
         run: |
-          xcrun notarytool store-credentials vicinae \
+          xcrun notarytool store-credentials macrolight \
             --apple-id "$APPLE_ID" \
             --team-id "$APPLE_TEAM_ID" \
             --password "$APPLE_APP_SPECIFIC_PASSWORD"
@@ -93,14 +93,14 @@ jobs:
           VERSION_FLAGS=()
           if [[ -n "${{ inputs.tag }}" ]]; then
             VERSION_FLAGS+=(
-              -DVICINAE_GIT_TAG="${{ inputs.tag }}"
-              -DVICINAE_GIT_COMMIT_HASH="${{ inputs.commit }}"
+              -DMACROLIGHT_GIT_TAG="${{ inputs.tag }}"
+              -DMACROLIGHT_GIT_COMMIT_HASH="${{ inputs.commit }}"
             )
           fi
           cmake -S . -B build -G Ninja \
             -DCMAKE_BUILD_TYPE=Release \
             -DLTO=ON \
-            -DVICINAE_PROVENANCE=dmg \
+            -DMACROLIGHT_PROVENANCE=dmg \
             -DLOCAL_AI=ON \
             -DQT_DIR=$HOME/Qt/$QT_VERSION/macos \
             "${VERSION_FLAGS[@]}"
@@ -111,17 +111,17 @@ jobs:
       - name: Package DMG (sign, notarize, staple)
         env:
           MACROLIGHT_CODESIGN_IDENTITY: "Developer ID Application: Keith Heacock (5H7XV686LC)"
-          MACROLIGHT_NOTARY_PROFILE: vicinae
+          MACROLIGHT_NOTARY_PROFILE: macrolight
         run: make dmg
 
       - name: Verify DMG
-        run: ./scripts/verify-dmg.sh build/Vicinae.dmg
+        run: ./scripts/verify-dmg.sh build/MacroLight.dmg
 
       - name: Upload DMG as workflow artifact
         uses: actions/upload-artifact@v4
         with:
-          name: Vicinae-dmg-${{ github.sha }}
-          path: build/Vicinae.dmg
+          name: MacroLight-dmg-${{ github.sha }}
+          path: build/MacroLight.dmg
           retention-days: 7
           if-no-files-found: error
           overwrite: true

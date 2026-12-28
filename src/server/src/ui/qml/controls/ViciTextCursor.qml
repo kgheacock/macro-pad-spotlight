@@ -1,5 +1,5 @@
 import QtQuick
-import Vicinae
+import MacroLight
 
 // Qt restarts the blink cycle on keystrokes for TextInput but not for TextEdit
 Rectangle {

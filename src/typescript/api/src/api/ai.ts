@@ -6,7 +6,7 @@ export namespace AI {
 	};
 
 	/**
-	 * Create a prompt completion using one of the models set up in Vicinae.
+	 * Create a prompt completion using one of the models set up in MacroLight.
 	 *
 	 * @param prompt - The prompt to ask the AI
 	 * @param options - Optionally select which model to use or cancel the request
@@ -84,7 +84,7 @@ export namespace AI {
 	}
 
 	/**
-	 * List all AI models currently available in vicinae.
+	 * List all AI models currently available in macrolight.
 	 * Only models that are suitable for completion tasks are returned.
 	 */
 	export async function getModels(): Promise<AI.Model[]> {

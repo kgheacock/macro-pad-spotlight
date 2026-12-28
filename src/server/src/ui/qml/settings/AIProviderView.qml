@@ -2,7 +2,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
-import Vicinae
+import MacroLight
 
 // One provider: details, configuration fields and models.
 Flickable {

@@ -5,7 +5,7 @@
 #include "navigation-controller.hpp"
 #include "service-registry.hpp"
 #include "theme/colors.hpp"
-#include "vicinae.hpp"
+#include "macrolight.hpp"
 #include <QCoreApplication>
 #include <algorithm>
 #include <fstream>

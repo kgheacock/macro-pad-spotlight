@@ -3,7 +3,7 @@
 #include "builtins/clipboard/clipboard-preferences.hpp"
 #include "command/typed-command.hpp"
 #include "ui/image/url.hpp"
-#include "vicinae.hpp"
+#include "macrolight.hpp"
 
 class ClipboardExtension : public TypedCommandRepository<ClipboardPreferences> {
   Q_DECLARE_TR_FUNCTIONS(ClipboardExtension)

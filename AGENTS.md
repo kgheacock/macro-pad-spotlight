@@ -1,4 +1,4 @@
-vicinae is a multi purpose launcher built with QtQuick. This file focuses on explaining general rules. For everything else, just look at the codebase.
+macrolight is a multi purpose launcher built with QtQuick. This file focuses on explaining general rules. For everything else, just look at the codebase.
 
 It uses QML for presentation and C++ for business logic.
 React/Typescript is used to power the extension API.
@@ -28,7 +28,7 @@ Here are a few rules to keep in mind:
 - Watch for implicit copies: avoid copies as much as possible, use non owning containers when you can (`std::span`, `std::string_view`, `QStringView`) and just `std::move` the data when applicable. When copy is the safest option, use copy: don't go out of your way to respect this rule.
 - QT vs STL classes: prefer STL containers over QT counterparts.
 - vectors: always reserve `std::vector`s and use `emplace_back` to push new elements.
-- STL ranges: we like to use `<ranges>` where it works well. If you need to use a `for` loop, prioritize ranged ones or use `vicinae::enumerate` (from `common/enumerate.hpp`) if you need to deal with indexes and data. Never use `std::views::enumerate`: libc++ does not implement it on macOS, so it breaks the macOS build. The polyfill yields `std::size_t` indexes.
+- STL ranges: we like to use `<ranges>` where it works well. If you need to use a `for` loop, prioritize ranged ones or use `macrolight::enumerate` (from `common/enumerate.hpp`) if you need to deal with indexes and data. Never use `std::views::enumerate`: libc++ does not implement it on macOS, so it breaks the macOS build. The polyfill yields `std::size_t` indexes.
 - casts: as you may notice from the clang-tidy rules, using `static_cast` is generally discouraged for classes that are related by inheritance, as it is very easy to make mistakes. Unless the logic is in a hot path (e.g a QT event filter), it's preferrable to use `dynamic_cast` as a safety net when there is no safer option. Note however that `dynamic_cast` is STILL a code smell and should generally be avoided in favor of better polymorphism.
 - Global state: avoid mutable globals, including file-scope variables in anonymous namespaces and function-local `static`s. State belongs to an object with a clear owner and lifetime (a service in the `ServiceRegistry`, a controller on the `ApplicationContext`, a view host...). Immutable data such as `constexpr` tables is fine.
 - Dependency injection: prefer passing what a class needs (a service reference, the `ApplicationContext`...) through its constructor or function parameters over reaching for `ServiceRegistry::instance()`. It makes dependencies explicit and the code easier to test. When injection isn't practical, for example deep in code that has no path to the context or where threading a dependency through many layers would be disproportionate, using the singleton is acceptable.
@@ -70,22 +70,9 @@ There are two main families of code generation in the codebase:
 - IPC, used by the CLI, the input server, and the extension runtime. This uses our own generator `figura` which is directly compiled in tree and invoked when needed.
 - Generating of static datasets, such as emoji/symbol lists. We generally generate these using some typescript or python scripts, but do not make them part of the build system. We regenerate the lists from time to time, depending on the usecase. For example we have a `make genicon` and `make emoji` rules.
 
-## Internationalization
+## Strings
 
-User-visible natural-language strings must be marked for translation. English source text is the translation key.
-
-- QML: wrap literals in `qsTr("...")`.
-- C++ classes with `Q_OBJECT`: use `tr("...")`.
-- C++ classes without `Q_OBJECT`: NEVER call the inherited `tr()` (it resolves to the wrong context at runtime). Add `Q_DECLARE_TR_FUNCTIONS(ClassName)` at the top of the class, or for a single string use `QCoreApplication::translate("ClassName", "...")`.
-- Never store translated strings in `static`/`constexpr` data. Plurals use `tr("%n item(s)", nullptr, n)`. Never concatenate translated fragments: use `%1` placeholders with `.arg()`.
-- Preserve brand and product names such as "Raycast Store", "Raycast Compat", and "Extension Store". Translate the surrounding prose, not the name itself.
-- Never translate stable technical notation such as ids, acronyms, unit symbols (`MB`, `GB`), filenames, protocol names, icon names (`ImageURL::builtin`), log output, storage keys, or strings compared as discriminants.
-- Use natural, concise language appropriate for a desktop launcher. Prefer familiar UI wording over literal translations, bureaucratic language, or an excessively formal or polite tone.
-- Use the platform's official localized terminology for operating-system features and settings pages.
-- Use stable explicit translation contexts for shared domain strings. Add translator notes or disambiguation only when the source text is genuinely ambiguous.
-- Source text and location metadata in `src/server/translations/*.ts` are generated: never hand-edit them. Edit
-  translations with Qt Linguist. Contributors are not required to translate new strings or include regenerated catalogs in
-  feature PRs. Maintainers periodically run `make update-translations` in dedicated localization updates.
+MacroLight is English-only. Write user-visible strings as plain literals; `tr()` and `qsTr()` calls that already exist are harmless and can stay.
 
 ## General guidelines
 

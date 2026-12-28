@@ -1,5 +1,5 @@
 // CLI <-> server IPC protocol
-// Served over a Unix domain socket at $XDG_RUNTIME_DIR/vicinae/vicinae.sock
+// Served over a Unix domain socket at $XDG_RUNTIME_DIR/macrolight/macrolight.sock
 
 struct PingResponse {
   version: string;

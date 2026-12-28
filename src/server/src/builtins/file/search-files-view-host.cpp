@@ -24,9 +24,9 @@ bool isExplicitPathQuery(QStringView text) {
   return false;
 }
 
-vicinae::FileCategory categoryForPath(const fs::path &path) {
+macrolight::FileCategory categoryForPath(const fs::path &path) {
   std::error_code ec;
-  return vicinae::fileCategoryFor(path, fs::is_directory(path, ec));
+  return macrolight::fileCategoryFor(path, fs::is_directory(path, ec));
 }
 
 } // namespace
@@ -235,24 +235,24 @@ void SearchFilesViewHost::restoreCategoryFilter() {
   emit currentCategoryFilterChanged();
 }
 
-std::optional<vicinae::FileCategory> SearchFilesViewHost::selectedCategory() const {
+std::optional<macrolight::FileCategory> SearchFilesViewHost::selectedCategory() const {
   switch (m_currentCategoryFilter) {
   case 1:
-    return vicinae::FileCategory::Other;
+    return macrolight::FileCategory::Other;
   case 2:
-    return vicinae::FileCategory::Directory;
+    return macrolight::FileCategory::Directory;
   case 3:
-    return vicinae::FileCategory::Image;
+    return macrolight::FileCategory::Image;
   case 4:
-    return vicinae::FileCategory::Video;
+    return macrolight::FileCategory::Video;
   case 5:
-    return vicinae::FileCategory::Audio;
+    return macrolight::FileCategory::Audio;
   case 6:
-    return vicinae::FileCategory::Document;
+    return macrolight::FileCategory::Document;
   case 7:
-    return vicinae::FileCategory::Archive;
+    return macrolight::FileCategory::Archive;
   case 8:
-    return vicinae::FileCategory::Application;
+    return macrolight::FileCategory::Application;
   default:
     return std::nullopt;
   }

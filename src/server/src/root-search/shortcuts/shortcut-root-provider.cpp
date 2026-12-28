@@ -8,7 +8,7 @@
 #include "ui/image/url.hpp"
 #include "services/shortcut/shortcut-service.hpp"
 #include "services/root-item-manager/root-item-manager.hpp"
-#include "vicinae.hpp"
+#include "macrolight.hpp"
 #include <memory>
 #include <qlogging.h>
 

@@ -1,7 +1,7 @@
 #include "services/extension-boilerplate-generator/extension-boilerplate-generator.hpp"
 #include "command/command-types.hpp"
 #include "utils/utils.hpp"
-#include "vicinae.hpp"
+#include "macrolight.hpp"
 #include <filesystem>
 #include <qcoreapplication.h>
 #include <qfile.h>
@@ -139,7 +139,7 @@ ExtensionBoilerplateGenerator::generate(const fs::path &targetDir, const Extensi
 
   if (!gitignore.open(QIODevice::WriteOnly)) { return std::unexpected(QString("Failed to write gitignore")); }
 
-  gitignore.write("node_modules\nvicinae-env.d.ts\n");
+  gitignore.write("node_modules\nmacrolight-env.d.ts\n");
   userCopy(":boilerplate/tsconfig.json", QString::fromStdString((extDir / "tsconfig.json").string()));
   userCopy(":boilerplate/extension_icon",
            QString::fromStdString((assetsDir / "extension_icon.png").string()));

@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Dialogs
-import Vicinae
+import MacroLight
 
 FileDialog {
     id: root

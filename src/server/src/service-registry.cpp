@@ -1,4 +1,3 @@
-#include "services/notes/notes-store.hpp"
 #include "services/ai/conversation-store.hpp"
 #include "service-registry.hpp"
 #include "services/ai-commands/ai-command-store.hpp"
@@ -24,7 +23,6 @@
 #include "services/files-service/file-service.hpp"
 #include "services/local-storage/local-storage-service.hpp"
 #include "services/oauth/oauth-service.hpp"
-#include "services/raycast/raycast-store.hpp"
 #include "services/root-item-manager/root-item-manager.hpp"
 #include "services/update/update-service.hpp"
 #include "services/toast/toast-service.hpp"
@@ -66,7 +64,6 @@ AppService *ServiceRegistry::appDb() const { return m_appDb.get(); }
 ToastService *ServiceRegistry::toastService() const { return m_toastService.get(); }
 ShortcutService *ServiceRegistry::shortcuts() const { return m_shortcutService.get(); }
 FileService *ServiceRegistry::fileService() const { return m_fileService.get(); }
-RaycastStoreService *ServiceRegistry::raycastStore() const { return m_raycastStoreService.get(); }
 ExtensionRegistry *ServiceRegistry::extensionRegistry() const { return m_extensionRegistry.get(); }
 OAuthService *ServiceRegistry::oauthService() const { return m_oauthService.get(); }
 
@@ -155,9 +152,6 @@ void ServiceRegistry::setWallpaperManager(std::unique_ptr<WallpaperManager> mana
 
 void ServiceRegistry::ServiceRegistry::setRootItemManager(std::unique_ptr<RootItemManager> manager) {
   m_rootItemManager = std::move(manager);
-}
-void ServiceRegistry::ServiceRegistry::setRaycastStore(std::unique_ptr<RaycastStoreService> service) {
-  m_raycastStoreService = std::move(service);
 }
 void ServiceRegistry::ServiceRegistry::setOAuthService(std::unique_ptr<OAuthService> service) {
   m_oauthService = std::move(service);
@@ -262,5 +256,3 @@ void ServiceRegistry::setGlobalShortcuts(std::unique_ptr<GlobalShortcutService> 
 
 ServiceRegistry *ServiceRegistry::instance() { return s_instance; }
 
-Notes::Store *ServiceRegistry::notes() const { return m_notes.get(); }
-void ServiceRegistry::setNotes(std::unique_ptr<Notes::Store> store) { m_notes = std::move(store); }

@@ -9,7 +9,7 @@ TEST_CASE("Should write the new terminal app ID to an empty file") {
   std::filesystem::remove(path);
 
   REQUIRE(xdgpp::setDefaultTerminal("test", {}, path));
-  REQUIRE(slurp(path) == "# Configured by the Vicinae launcher\ntest\n");
+  REQUIRE(slurp(path) == "# Configured by the MacroLight launcher\ntest\n");
 }
 
 TEST_CASE("Should write the new terminal app ID to an existing file, before all other entries") {
@@ -22,7 +22,7 @@ TEST_CASE("Should write the new terminal app ID to an existing file, before all 
   }
 
   REQUIRE(xdgpp::setDefaultTerminal("test", {}, path));
-  REQUIRE(slurp(path) == "# Configured by the Vicinae launcher\ntest\norg.someone.something\n");
+  REQUIRE(slurp(path) == "# Configured by the MacroLight launcher\ntest\norg.someone.something\n");
 }
 
 TEST_CASE("Should write the new terminal app ID to an already modified file") {
@@ -31,12 +31,12 @@ TEST_CASE("Should write the new terminal app ID to an already modified file") {
 
   {
     std::ofstream ofs{path};
-    ofs << "# Configured by the Vicinae launcher\n# This is some "
+    ofs << "# Configured by the MacroLight launcher\n# This is some "
            "comment\norg.someone.something\norg.somethingelse.unrelated\n";
   }
 
   REQUIRE(xdgpp::setDefaultTerminal("test", {}, path));
   REQUIRE(
       slurp(path) ==
-      "# Configured by the Vicinae launcher\n# This is some comment\ntest\norg.somethingelse.unrelated\n");
+      "# Configured by the MacroLight launcher\n# This is some comment\ntest\norg.somethingelse.unrelated\n");
 }

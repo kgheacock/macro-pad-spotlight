@@ -1,6 +1,6 @@
 pragma ComponentBehavior: Bound
 import QtQuick
-import Vicinae
+import MacroLight
 
 Item {
     id: root
@@ -38,7 +38,7 @@ Item {
             id: navIcon
             width: 20
             height: 20
-            source: root.clickable ? Img.icon(BuiltinIcon.Vicinae).withFillColor(Theme.textMuted) : Launcher.navigationIcon
+            source: root.clickable ? Img.icon(BuiltinIcon.MacroLight).withFillColor(Theme.textMuted) : Launcher.navigationIcon
             visible: root.showIcon && (root.clickable || Launcher.navigationIcon.valid)
             anchors.verticalCenter: parent.verticalCenter
         }

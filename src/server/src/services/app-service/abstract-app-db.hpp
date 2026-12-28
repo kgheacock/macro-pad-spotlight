@@ -151,8 +151,8 @@ public:
    * Launch an instance of the application with the provided set of arguments.
    * How this is done is very implementation dependent but a few things are to be kept in mind:
    * - Make sure the process is running detached, as we don't want the launched processed to be killed if
-   * vicinae is.
-   * - You should trash stdout and stderr as vicinae should not print application logs.
+   * macrolight is.
+   * - You should trash stdout and stderr as macrolight should not print application logs.
    */
   virtual bool launch(const AbstractApplication &exec, const std::vector<QString> &args = {}) const = 0;
 

@@ -2,7 +2,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
-import Vicinae
+import MacroLight
 
 Flickable {
     id: root
@@ -81,26 +81,6 @@ Flickable {
                     model: root.model.popToRootModel
                     currentItem: root.model.currentPopToRoot
                     onActivated: item => root.model.selectPopToRoot(item.id)
-                }
-            }
-        }
-
-        SettingsSectionLabel {
-            text: qsTr("Language")
-            Layout.topMargin: 24
-            Layout.bottomMargin: 10
-        }
-
-        SettingsGroup {
-            SettingsRow {
-                label: qsTr("Language")
-                description: qsTr("Requires restarting MacroLight to take effect.")
-                showSeparator: false
-                SearchableDropdown {
-                    width: parent.width
-                    model: root.model.languageModel
-                    currentItem: root.model.currentLanguage
-                    onActivated: item => root.model.selectLanguage(item.id)
                 }
             }
         }

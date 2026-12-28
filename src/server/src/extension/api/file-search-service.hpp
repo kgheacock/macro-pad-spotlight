@@ -31,9 +31,9 @@ public:
   }
 
 private:
-  static vicinae::FileCategory mapCategory(tsapi::FileSearchCategory category) {
+  static macrolight::FileCategory mapCategory(tsapi::FileSearchCategory category) {
     using In = tsapi::FileSearchCategory;
-    using Out = vicinae::FileCategory;
+    using Out = macrolight::FileCategory;
 
     switch (category) {
     case In::Other:
@@ -57,8 +57,8 @@ private:
     std::unreachable();
   }
 
-  static tsapi::FileSearchCategory mapCategory(vicinae::FileCategory category) {
-    using In = vicinae::FileCategory;
+  static tsapi::FileSearchCategory mapCategory(macrolight::FileCategory category) {
+    using In = macrolight::FileCategory;
     using Out = tsapi::FileSearchCategory;
 
     switch (category) {

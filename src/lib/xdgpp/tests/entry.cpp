@@ -556,11 +556,11 @@ TEST_CASE("Should parse URL for link entries") {
 [Desktop Entry]
 Name=MyFile
 Type=Link
-URL=https://vicinae.com
+URL=https://example.com
 )");
 
   REQUIRE(file.isValid());
-  REQUIRE(file.url() == "https://vicinae.com");
+  REQUIRE(file.url() == "https://example.com");
 }
 
 TEST_CASE("Should flag a link entry without an URL as invalid") {

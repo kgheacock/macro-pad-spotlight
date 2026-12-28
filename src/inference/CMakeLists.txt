@@ -3,7 +3,7 @@ project(inference)
 set(CMAKE_CXX_STANDARD 23)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
-set(INFERENCE_BIN vicinae-inference)
+set(INFERENCE_BIN macrolight-inference)
 
 find_package(glaze)
 
@@ -35,7 +35,7 @@ target_include_directories(${INFERENCE_BIN} PRIVATE
 )
 
 # Model paths arrive as UTF-8, which whisper and parakeet open with the process code page.
-vicinae_enable_utf8(${INFERENCE_BIN})
+macrolight_enable_utf8(${INFERENCE_BIN})
 
 target_link_libraries(${INFERENCE_BIN} PRIVATE
 	glaze::glaze
@@ -44,5 +44,5 @@ target_link_libraries(${INFERENCE_BIN} PRIVATE
 )
 
 install(TARGETS ${INFERENCE_BIN}
-	RUNTIME DESTINATION ${VICINAE_LIBEXEC_DIR}
+	RUNTIME DESTINATION ${MACROLIGHT_LIBEXEC_DIR}
 )

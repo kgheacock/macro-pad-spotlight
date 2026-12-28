@@ -1,10 +1,10 @@
 import type * as raycast from "@raycast/api";
-import * as vicinae from "@macrolight/api";
+import * as macrolight from "@macrolight/api";
 import { unsupported } from "./unsupported";
 
 export namespace BrowserExtension {
 	export const getTabs: typeof raycast.BrowserExtension.getTabs = async () => {
-		return vicinae.BrowserExtension.getTabs();
+		return macrolight.BrowserExtension.getTabs();
 	};
 
 	export const getContent: typeof raycast.BrowserExtension.getContent =

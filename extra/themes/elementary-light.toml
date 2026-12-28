@@ -5,7 +5,7 @@
 name = "elementary OS Light"
 description = "Warm, soft elementary OS inspired light theme"
 variant = "light"
-inherits = "vicinae-light"
+inherits = "macrolight-light"
 icon = "icons/elementary.svg"
 
 [colors.core]

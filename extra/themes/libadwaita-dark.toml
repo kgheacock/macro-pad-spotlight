@@ -1,11 +1,11 @@
-# Vicinae theme based on GNOME's LibAdwaita dark palette.
+# MacroLight theme based on GNOME's LibAdwaita dark palette.
 # Colours are sourced directly from LibAdwaita CSS variables
 
 [meta]
 name = "Adwaita Dark"
-description = "GNOME LibAdwaita inspired dark theme for Vicinae"
+description = "GNOME LibAdwaita inspired dark theme for MacroLight"
 variant = "dark"
-inherits = "vicinae-dark"
+inherits = "macrolight-dark"
 icon = "icons/libadwaita.svg"
 
 # swap core.accent below to any of these to match your systems accent colour

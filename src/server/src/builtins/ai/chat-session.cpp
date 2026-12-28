@@ -21,7 +21,7 @@
 #include "services/ai/ai-preferences.hpp"
 #include "services/ai/ai-service.hpp"
 #include "utils/environment.hpp"
-#include "vicinae.hpp"
+#include "macrolight.hpp"
 #include "services/ai/tool-registry.hpp"
 #include "ui/image/url.hpp"
 #include "view-utils.hpp"
@@ -55,7 +55,7 @@ std::string chatSystemPrompt(const config::Manager &config) {
       timeZone.id().toStdString(), system.toStdString(),
       Environment::getEnvironmentDescription().toStdString(),
       QLocale::languageToString(locale.language()).toStdString(), locale.bcp47Name().toStdString(),
-      VICINAE_GIT_TAG);
+      MACROLIGHT_GIT_TAG);
 
   if (const auto *instructions = AI::findPreference(config, "instructions");
       instructions && instructions->is_string() && !instructions->get_string().empty()) {
@@ -595,7 +595,7 @@ QVariantList ChatSession::attachmentItems(const std::vector<AI::ConversationAtta
   QVariantList items;
   items.reserve(attachments.size());
 
-  for (const auto &[index, attachment] : vicinae::enumerate(attachments)) {
+  for (const auto &[index, attachment] : macrolight::enumerate(attachments)) {
     if (!attachment.userProvided) continue;
     auto data = attachment.data;
     data.originalBytes.clear();

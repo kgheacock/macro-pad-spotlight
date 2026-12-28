@@ -47,7 +47,7 @@ export declare type LaunchProps<
 	fallbackText?: string;
 
 	/**
-	 * Set when the command is launched from the command line using `vicinae cmd launch`.
+	 * Set when the command is launched from the command line using `macrolight cmd launch`.
 	 */
 	cwd?: string;
 };
@@ -65,7 +65,7 @@ export enum LaunchType {
 
 	/**
 	 * The command was started from the command line, using e.g
-	 * `vicinae cmd launch`. `process.cwd()` can be called to get the
+	 * `macrolight cmd launch`. `process.cwd()` can be called to get the
 	 * working directory in which the command was issued.
 	 */
 	CommandLine = "commandLine",
@@ -149,9 +149,9 @@ export interface Environment {
 	canAccess(api: AccessCheckable): boolean;
 
 	/**
-	 * The Vicinae version. Vicinae extensions should rely on this and ignore `raycastVersion`.
+	 * The MacroLight version. MacroLight extensions should rely on this and ignore `raycastVersion`.
 	 */
-	vicinaeVersion: {
+	macrolightVersion: {
 		tag: string;
 		commit: string;
 	};
@@ -164,7 +164,7 @@ export interface Environment {
 }
 
 /**
- * General information about the running extension command, the vicinae version, the capabilities of
+ * General information about the running extension command, the macrolight version, the capabilities of
  * the system we are running on, etc...
  *
  * @example

@@ -6,7 +6,7 @@
 #include <string_view>
 #include <vector>
 
-namespace vicinae {
+namespace macrolight {
 
 struct Semver {
   std::vector<unsigned> components;
@@ -55,4 +55,4 @@ struct Semver {
   constexpr bool operator==(const Semver &other) const { return (*this <=> other) == 0; }
 };
 
-} // namespace vicinae
+} // namespace macrolight

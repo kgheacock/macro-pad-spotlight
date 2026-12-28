@@ -7,7 +7,7 @@ import type { ImageLike } from "./image";
 export namespace Tool {
 	/**
 	 * Export a function of this type named `confirmation` from a tool to ask the user before the tool runs.
-	 * Vicinae does not show the returned details yet: the tool always asks for approval.
+	 * MacroLight does not show the returned details yet: the tool always asks for approval.
 	 *
 	 * @example
 	 * ```typescript

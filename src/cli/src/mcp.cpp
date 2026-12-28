@@ -9,11 +9,11 @@
 
 namespace cli {
 
-static constexpr const char *HELPER_PROGRAM = "vicinae-mcp";
+static constexpr const char *HELPER_PROGRAM = "macrolight-mcp";
 
 
 std::expected<int, std::string> runMcpServer() {
-  const auto path = vicinae::findHelperProgram(HELPER_PROGRAM);
+  const auto path = macrolight::findHelperProgram(HELPER_PROGRAM);
   if (!path) return std::unexpected(std::format("Could not find the {} helper", HELPER_PROGRAM));
 
   const std::string name = path->filename().string();

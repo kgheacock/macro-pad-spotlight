@@ -11,7 +11,7 @@ constexpr qreal MENU_BAR_ICON_SCALE = 2.0;
 
 NSImage *renderTrayImage() {
   const int pixelSize = static_cast<int>(MENU_BAR_ICON_POINT_SIZE * MENU_BAR_ICON_SCALE);
-  QSvgRenderer renderer(QStringLiteral(":icons/vicinae.svg"));
+  QSvgRenderer renderer(QStringLiteral(":icons/macrolight.svg"));
   QImage image(QSize(pixelSize, pixelSize), QImage::Format_RGBA8888_Premultiplied);
   image.fill(Qt::transparent);
   {
@@ -39,11 +39,11 @@ NSImage *renderTrayImage() {
 }
 } // namespace
 
-@interface VicinaeTrayTarget : NSObject
+@interface MacroLightTrayTarget : NSObject
 @property(nonatomic, assign) TrayServiceMacOS *owner;
 @end
 
-@implementation VicinaeTrayTarget
+@implementation MacroLightTrayTarget
 - (void)toggle:(id)sender {
   if (self.owner) self.owner->emitToggle();
 }
@@ -65,11 +65,11 @@ struct TrayServiceMacOS::Impl {
   NSStatusItem *statusItem = nil;
   NSMenuItem *versionItem = nil;
   NSMenuItem *checkForUpdatesItem = nil;
-  VicinaeTrayTarget *target = nil;
+  MacroLightTrayTarget *target = nil;
 };
 
 TrayServiceMacOS::TrayServiceMacOS(QObject *parent) : TrayService(parent), m_impl(std::make_unique<Impl>()) {
-  m_impl->target = [[VicinaeTrayTarget alloc] init];
+  m_impl->target = [[MacroLightTrayTarget alloc] init];
   m_impl->target.owner = this;
 
   m_impl->statusItem = [[NSStatusBar systemStatusBar] statusItemWithLength:NSVariableStatusItemLength];

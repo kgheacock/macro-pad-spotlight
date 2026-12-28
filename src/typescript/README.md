@@ -1,9 +1,9 @@
 This directory contains the following typescript projects. 
 More information can be obtained on each project by navigating to their respective directories.
 
-- `extension-manager`: a node process meant to be spawned by the main vicinae executable, ready to load and unload extension workers on-demand.
-- `@macrolight/api`: the vicinae SDK used to build extensions, as published on npm
-- `@vicinae/raycast-api-compat`: a private package that provides a raycast-compatible way to use the `@macrolight/api` package. It is a mere wrapper around it.
+- `extension-manager`: a node process meant to be spawned by the main macrolight executable, ready to load and unload extension workers on-demand.
+- `@macrolight/api`: the macrolight SDK used to build extensions, as published on npm
+- `@macrolight/raycast-api-compat`: a private package that provides a raycast-compatible way to use the `@macrolight/api` package. It is a mere wrapper around it.
 
 # Integration with the build system
 

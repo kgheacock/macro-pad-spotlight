@@ -10,7 +10,7 @@
 #include "services/toast/toast-service.hpp"
 #include "service-registry.hpp"
 #include "command/single-view-command-context.hpp"
-#include "vicinae.hpp"
+#include "macrolight.hpp"
 #include <qfuturewatcher.h>
 
 class CalculatorHistoryCommand : public BuiltinViewCommand<CalcHistoryViewHost> {

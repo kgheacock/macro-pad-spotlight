@@ -11,8 +11,8 @@ using Argv = std::vector<std::string>;
 
 TEST_CASE("Shebang line is recorded") {
   const char *source = R"(#!/usr/bin/env python3
-# @vicinae.schemaVersion 1
-# @vicinae.title Shebang Test
+# @macrolight.schemaVersion 1
+# @macrolight.title Shebang Test
 )";
   auto result = ScriptCommand::parse(source);
   REQUIRE(result.has_value());
@@ -20,15 +20,15 @@ TEST_CASE("Shebang line is recorded") {
 }
 
 TEST_CASE("Shebang with CRLF line ending is trimmed") {
-  const char *source = "#!/bin/bash -x\r\n# @vicinae.schemaVersion 1\r\n# @vicinae.title CRLF\r\n";
+  const char *source = "#!/bin/bash -x\r\n# @macrolight.schemaVersion 1\r\n# @macrolight.title CRLF\r\n";
   auto result = ScriptCommand::parse(source);
   REQUIRE(result.has_value());
   REQUIRE(result->shebang == Argv{"/bin/bash", "-x"});
 }
 
 TEST_CASE("Missing shebang leaves the field empty") {
-  const char *source = R"(# @vicinae.schemaVersion 1
-# @vicinae.title No Shebang
+  const char *source = R"(# @macrolight.schemaVersion 1
+# @macrolight.title No Shebang
 )";
   auto result = ScriptCommand::parse(source);
   REQUIRE(result.has_value());
@@ -80,7 +80,7 @@ TEST_CASE("Interpreter resolution goes through the lookup with alias fallback") 
 }
 
 TEST_CASE("An existing shebang program is used verbatim") {
-  const auto interpreter = std::filesystem::temp_directory_path() / "vicinae-shebang-test-interpreter";
+  const auto interpreter = std::filesystem::temp_directory_path() / "macrolight-shebang-test-interpreter";
   { std::ofstream(interpreter) << ""; }
   const auto lookup = [](std::string_view) -> std::optional<std::string> { return std::nullopt; };
 

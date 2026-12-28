@@ -32,7 +32,7 @@ int main(int ac, char **av) {
 
   QCoreApplication app(ac, av);
 
-  // agents may launch us with a stripped environment, so Vicinae passes its socket explicitly
+  // agents may launch us with a stripped environment, so MacroLight passes its socket explicitly
   QCommandLineParser parser;
   const QCommandLineOption socketOption("socket", "MacroLight server socket to connect to.", "name");
   parser.addOption(socketOption);
@@ -40,7 +40,7 @@ int main(int ac, char **av) {
 
   QLocalSocket socket;
   socket.connectToServer(parser.isSet(socketOption) ? parser.value(socketOption)
-                                                    : QString::fromStdString(vicinae::serverSocketName()));
+                                                    : QString::fromStdString(macrolight::serverSocketName()));
 
   if (!socket.waitForConnected(CONNECT_TIMEOUT_MS)) {
     std::println(std::cerr, "Failed to connect to MacroLight, is it running? {}",
@@ -54,7 +54,7 @@ int main(int ac, char **av) {
 
   client.ipc().onMcpmessage([](const std::string &message) { std::cout << message << '\n' << std::flush; });
 
-  vicinae::FrameParser frames;
+  macrolight::FrameParser frames;
   frames.setHandler([&](std::string_view message) {
     if (auto res = client.route(message); !res)
       std::println(std::cerr, "Failed to route MacroLight message: {}", res.error());

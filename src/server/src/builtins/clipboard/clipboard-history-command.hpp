@@ -3,7 +3,7 @@
 #include "builtins/clipboard/clipboard-preferences.hpp"
 #include "builtins/clipboard/history/clipboard-history-view-host.hpp"
 #include "command/typed-command.hpp"
-#include "vicinae.hpp"
+#include "macrolight.hpp"
 
 class ClipboardHistoryCommand
     : public TypedViewCommand<ClipboardHistoryViewHost, ClipboardHistoryPreferences> {

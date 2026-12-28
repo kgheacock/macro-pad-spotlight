@@ -15,7 +15,7 @@ export function updateExtensionTypes(
 	outDir: string,
 ): { envPath: string } {
 	const content = createExtensionTypes(manifest);
-	const envPath = join(outDir, "vicinae-env.d.ts");
+	const envPath = join(outDir, "macrolight-env.d.ts");
 	writeFileSync(envPath, content);
 	return { envPath };
 }

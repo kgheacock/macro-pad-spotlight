@@ -65,15 +65,15 @@ void startDictation(const ApplicationContext *ctx, const TranscriptionSetup &set
 }
 
 void withMicrophoneAccess(const ApplicationContext *ctx, std::function<void()> start) {
-  using vicinae::permissions::MicrophoneStatus;
+  using macrolight::permissions::MicrophoneStatus;
 
-  switch (vicinae::permissions::microphoneStatus()) {
+  switch (macrolight::permissions::microphoneStatus()) {
   case MicrophoneStatus::Granted:
     start();
     return;
   case MicrophoneStatus::NotDetermined:
     ctx->navigation->closeWindow();
-    vicinae::permissions::requestMicrophone([start = std::move(start)](bool granted) {
+    macrolight::permissions::requestMicrophone([start = std::move(start)](bool granted) {
       if (granted) start();
     });
     return;
@@ -83,7 +83,7 @@ void withMicrophoneAccess(const ApplicationContext *ctx, std::function<void()> s
         TranscribeCommand::tr("Dictation needs to hear you. Turn on the microphone for MacroLight in "
                               "System Settings, then try again."),
         MICROPHONE_OFF_ICON, TranscribeCommand::tr("Open System Settings"), [ctx]() {
-          vicinae::permissions::openMicrophoneSettings();
+          macrolight::permissions::openMicrophoneSettings();
           ctx->navigation->closeWindow();
         }));
     return;

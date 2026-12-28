@@ -53,7 +53,7 @@ public:
   explicit InferenceRuntime(QObject *parent = nullptr);
   ~InferenceRuntime() override;
 
-  // std::nullopt keeps models loaded until Vicinae quits, zero releases them after each request
+  // std::nullopt keeps models loaded until MacroLight quits, zero releases them after each request
   void setIdleTimeout(std::optional<std::chrono::seconds> timeout);
   // Takes effect on the next helper start; a running helper is relaunched once idle.
   void setUseGpu(bool useGpu);

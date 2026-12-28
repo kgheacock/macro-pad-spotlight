@@ -26,10 +26,9 @@
 #include "theme/theme.hpp"
 #include "builtins/dictation/dictation.hpp"
 #include "builtins/root/provider-search-view-host.hpp"
-#include "builtins/raycast/raycast-store-detail-host.hpp"
 #include "services/dictation/dictation-service.hpp"
 #include "services/toast/toast.hpp"
-#include "vicinae.hpp"
+#include "macrolight.hpp"
 
 std::expected<void, std::string> IpcCommandHandler::handleUrl(const QUrl &url) {
   if (!Omnicast::APP_SCHEMES.contains(url.scheme())) {
@@ -42,7 +41,7 @@ std::expected<void, std::string> IpcCommandHandler::handleUrl(const QUrl &url) {
   // pairs correctly. Each value is fully decoded on retrieval instead.
   QUrlQuery const query(url.query(QUrl::FullyEncoded));
 
-  // Command may be in host (raycast://) or as first part of path (com.raycast:/)
+  // Command may be in host (macrolight://)
   QString command = url.host();
   QString path = url.path();
 
@@ -230,26 +229,6 @@ std::expected<void, std::string> IpcCommandHandler::handleUrl(const QUrl &url) {
     }
 
     m_ctx.navigation->popToRoot(opts);
-    return {};
-  }
-
-  if (command == "extensions") {
-    auto segments = path.sliced(1).split('/', Qt::SkipEmptyParts);
-
-    if (segments.size() != 2) return std::unexpected("Usage: macrolight://extensions/<author>/<extension-name>");
-
-    auto scheme = url.scheme();
-
-    if (scheme != "raycast" && scheme != "com.raycast") {
-      return std::unexpected("Only Raycast extension links are supported");
-    }
-
-    BaseView *host = new RaycastStoreDetailHost(segments[0], segments[1]);
-
-    m_ctx.navigation->popToRoot({.clearSearch = false});
-    m_ctx.navigation->pushView(host);
-    m_ctx.navigation->showWindow();
-
     return {};
   }
 

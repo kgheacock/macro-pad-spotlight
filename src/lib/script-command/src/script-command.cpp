@@ -57,7 +57,7 @@ std::ostream &operator<<(std::ostream &ofs, const ScriptCommand &cmd) {
   if (cmd.authorUrl) std::println(ofs, "authorUrl => {}", cmd.authorUrl.value());
   if (cmd.description) std::println(ofs, "description => {}", cmd.description.value());
 
-  for (const auto &[idx, arg] : cmd.arguments | vicinae::enumerate) {
+  for (const auto &[idx, arg] : cmd.arguments | macrolight::enumerate) {
     std::println(ofs, "argument{} => {}", idx, arg.placeholder.value_or("no placeholder"));
   }
 
@@ -105,11 +105,11 @@ struct KV {
 };
 
 /**
- * Parse key value pair such as '@vicinae.icon = 🖌️'
+ * Parse key value pair such as '@macrolight.icon = 🖌️'
  * Empty if the line cannot be parsed as such.
  */
 static std::optional<KV> parseKV(std::string_view line) {
-  static const auto scopes = {"@vicinae", "@raycast"};
+  static const auto scopes = {"@macrolight", "@raycast"};
   size_t i = 0;
 
   while (i < line.size() && std::isspace(line.at(i)))
@@ -226,7 +226,7 @@ std::expected<ScriptCommand, std::string> ScriptCommand::parse(std::string_view 
       if (!scope) {
         scope = kv->scope;
       } else if (kv->scope != scope.value()) {
-        return std::unexpected("Mixing @vicinae and @raycast keys is not allowed");
+        return std::unexpected("Mixing @macrolight and @raycast keys is not allowed");
       }
 
       if (kv->k == "schemaVersion") {
@@ -265,8 +265,8 @@ std::expected<ScriptCommand, std::string> ScriptCommand::parse(std::string_view 
         data.refreshTime = seconds.value();
       }
       if (kv->k == "keywords") {
-        if (kv->scope != "@vicinae") {
-          return std::unexpected("keywords field is only supported in @vicinae scope");
+        if (kv->scope != "@macrolight") {
+          return std::unexpected("keywords field is only supported in @macrolight scope");
         }
         std::string buf{kv->v};
         if (auto error = glz::read_json(data.keywords, buf)) {
@@ -274,8 +274,8 @@ std::expected<ScriptCommand, std::string> ScriptCommand::parse(std::string_view 
         }
       }
       if (kv->k == "exec") {
-        if (kv->scope != "@vicinae") {
-          return std::unexpected("exec field is only supported in @vicinae scope");
+        if (kv->scope != "@macrolight") {
+          return std::unexpected("exec field is only supported in @macrolight scope");
         }
         std::string buf{kv->v};
         if (auto error = glz::read_json(data.exec, buf)) {
@@ -283,8 +283,8 @@ std::expected<ScriptCommand, std::string> ScriptCommand::parse(std::string_view 
         }
       }
       if (kv->k == "terminal") {
-        if (kv->scope != "@vicinae") {
-          return std::unexpected("terminal field is only supported in @vicinae scope");
+        if (kv->scope != "@macrolight") {
+          return std::unexpected("terminal field is only supported in @macrolight scope");
         }
         TerminalOptions termOpts;
         std::string buf{kv->v};

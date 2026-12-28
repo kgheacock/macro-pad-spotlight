@@ -18,7 +18,6 @@ GeneralSettingsModel::GeneralSettingsModel(QObject *parent) : QObject(parent) {
   m_fontModel.setSections(fontItems());
   m_faviconServiceModel.setSections(faviconServiceItems());
   m_keybindingSchemeModel.setSections(keybindingSchemeItems());
-  m_languageModel.setSections(languageItems());
   m_popToRootModel.setSections(popToRootItems());
   refreshDynamicModels();
 
@@ -220,7 +219,7 @@ QVariantList GeneralSettingsModel::themeItems() const {
   QVariantList items;
   for (const auto &theme : ThemeService::instance().themes()) {
     auto iconUrl = theme->icon() ? ImageURL::local(QString::fromStdString(theme->icon()->string()))
-                                 : ImageURL::builtin(BuiltinIcon::Vicinae);
+                                 : ImageURL::builtin(BuiltinIcon::MacroLight);
     items.append(makeDropdownItem(theme->id(), theme->name(), qml::imageSourceFor(iconUrl)));
   }
   return wrapSection(tr("Themes"), items);
@@ -231,7 +230,7 @@ QVariant GeneralSettingsModel::currentTheme() const {
   auto *theme = ThemeService::instance().findTheme(id);
   if (!theme) return makeDropdownItem(id, id);
   auto iconUrl = theme->icon() ? ImageURL::local(QString::fromStdString(theme->icon()->string()))
-                               : ImageURL::builtin(BuiltinIcon::Vicinae);
+                               : ImageURL::builtin(BuiltinIcon::MacroLight);
   return makeDropdownItem(id, theme->name(), qml::imageSourceFor(iconUrl));
 }
 
@@ -311,49 +310,6 @@ void GeneralSettingsModel::selectFaviconService(const QString &id) {
 
 void GeneralSettingsModel::selectKeybindingScheme(const QString &id) {
   cfgManager().mergeWithUser({.keybinding = id.toStdString()});
-}
-
-static QString languageDisplayName(const QString &code) {
-  QString name = QLocale(code).nativeLanguageName();
-  if (name.isEmpty()) return code;
-  name[0] = name.at(0).toUpper();
-  return name;
-}
-
-QVariantList GeneralSettingsModel::languageItems() const {
-  QStringList codes;
-  QDirIterator it(QStringLiteral(":/i18n"), {QStringLiteral("vicinae_*.qm")});
-  while (it.hasNext()) {
-    it.next();
-    codes.append(it.fileInfo().baseName().sliced(QStringLiteral("vicinae_").size()));
-  }
-  codes.sort();
-
-  QVariantList items;
-  items.append(makeDropdownItem(QStringLiteral("system"), tr("System default")));
-  for (const auto &code : codes) {
-    items.append(makeDropdownItem(code, languageDisplayName(code)));
-  }
-  return wrapSection(tr("Languages"), items);
-}
-
-QVariant GeneralSettingsModel::currentLanguage() const {
-  const auto &language = cfg().language;
-  if (!language || *language == "system") {
-    return makeDropdownItem(QStringLiteral("system"), tr("System default"));
-  }
-  auto code = QString::fromStdString(*language);
-  return makeDropdownItem(code, languageDisplayName(code));
-}
-
-void GeneralSettingsModel::selectLanguage(const QString &id) {
-  cfgManager().updateUser([&](config::Partial<config::ConfigValue> &value) {
-    if (id == QStringLiteral("system")) {
-      value.language = "system";
-    } else {
-      value.language = id.toStdString();
-    }
-  });
 }
 
 static constexpr auto POP_TO_ROOT_TIMEOUTS = std::to_array({5, 15, 30, 60, 90});

@@ -5,7 +5,7 @@
 #include <QFileInfo>
 #include <QStandardPaths>
 #include <QTimer>
-#include "vicinae.hpp"
+#include "macrolight.hpp"
 
 namespace AI {
 

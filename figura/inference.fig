@@ -1,4 +1,4 @@
-// vicinae-inference (server) <-> main server (client)
+// macrolight-inference (server) <-> main server (client)
 
 enum Engine { Whisper, Parakeet };
 

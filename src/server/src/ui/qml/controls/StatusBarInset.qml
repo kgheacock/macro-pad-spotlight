@@ -1,7 +1,7 @@
 pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Window
-import Vicinae
+import MacroLight
 
 /// Measures how much of `target`'s bottom edge is covered by the window's
 /// floating status bar and its scroll fade. Bind the result to a Flickable's

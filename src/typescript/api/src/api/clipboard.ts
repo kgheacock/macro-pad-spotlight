@@ -55,7 +55,7 @@ export namespace Clipboard {
 	/**
 	 * Copy the provided content in the clipboard.
 	 * The `concealed` option can be passed so that the created clipboard selection
-	 * does not get indexed by the Vicinae clipboard manager.
+	 * does not get indexed by the MacroLight clipboard manager.
 	 */
 	export async function copy(
 		text: string | number | Clipboard.Content,

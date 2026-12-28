@@ -6,7 +6,7 @@
 #include "services/clipboard/clipboard-service.hpp"
 #include "services/paste/paste-service.hpp"
 #include "utils/utils.hpp"
-#include "vicinae.hpp"
+#include "macrolight.hpp"
 #include <QCoreApplication>
 #include <QDateTime>
 #include <QDir>

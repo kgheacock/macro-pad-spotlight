@@ -75,7 +75,7 @@ std::expected<AI::ChatCompletionPayload, std::string> buildAskPayload(const ipc_
   if (req.context) message.parts.emplace_back(AI::TextPart{*req.context});
   message.parts.emplace_back(AI::TextPart{req.prompt});
 
-  for (auto &&[idx, result] : attachments | vicinae::enumerate) {
+  for (auto &&[idx, result] : attachments | macrolight::enumerate) {
     if (!result)
       return std::unexpected(std::format("{}: {}", req.attachments[idx], result.error().toStdString()));
     auto &attachment = *result;
@@ -207,28 +207,28 @@ namespace {
 
 struct FileCategoryDefinition {
   std::string_view name;
-  vicinae::FileCategory category;
+  macrolight::FileCategory category;
 };
 
 constexpr FileCategoryDefinition FILE_CATEGORIES[] = {
-    {.name = "other", .category = vicinae::FileCategory::Other},
-    {.name = "directory", .category = vicinae::FileCategory::Directory},
-    {.name = "image", .category = vicinae::FileCategory::Image},
-    {.name = "video", .category = vicinae::FileCategory::Video},
-    {.name = "audio", .category = vicinae::FileCategory::Audio},
-    {.name = "document", .category = vicinae::FileCategory::Document},
-    {.name = "archive", .category = vicinae::FileCategory::Archive},
-    {.name = "application", .category = vicinae::FileCategory::Application},
+    {.name = "other", .category = macrolight::FileCategory::Other},
+    {.name = "directory", .category = macrolight::FileCategory::Directory},
+    {.name = "image", .category = macrolight::FileCategory::Image},
+    {.name = "video", .category = macrolight::FileCategory::Video},
+    {.name = "audio", .category = macrolight::FileCategory::Audio},
+    {.name = "document", .category = macrolight::FileCategory::Document},
+    {.name = "archive", .category = macrolight::FileCategory::Archive},
+    {.name = "application", .category = macrolight::FileCategory::Application},
 };
 
-std::optional<vicinae::FileCategory> fileCategoryFromString(std::string_view category) {
+std::optional<macrolight::FileCategory> fileCategoryFromString(std::string_view category) {
   for (const auto &definition : FILE_CATEGORIES) {
     if (definition.name == category) return definition.category;
   }
   return std::nullopt;
 }
 
-std::string_view fileCategoryToString(vicinae::FileCategory category) {
+std::string_view fileCategoryToString(macrolight::FileCategory category) {
   for (const auto &definition : FILE_CATEGORIES) {
     if (definition.category == category) return definition.name;
   }
@@ -243,7 +243,7 @@ std::expected<ArgumentValues, std::string> buildLaunchArguments(const Entrypoint
 
     oss << message << "\n" << "Usage: macrolight cmd launch " << std::string{id};
 
-    for (const auto &[idx, arg] : manifestArgs | vicinae::enumerate) {
+    for (const auto &[idx, arg] : manifestArgs | macrolight::enumerate) {
       auto openChar = arg.required ? '<' : '[';
       auto closeChar = arg.required ? '>' : ']';
       oss << " " << openChar << arg.name.toStdString() << closeChar;
@@ -260,7 +260,7 @@ std::expected<ArgumentValues, std::string> buildLaunchArguments(const Entrypoint
   ArgumentValues arguments;
   arguments.reserve(values.size());
 
-  for (const auto [idx, value] : values | vicinae::enumerate) {
+  for (const auto [idx, value] : values | macrolight::enumerate) {
     const auto &arg = manifestArgs.at(idx);
     const QString qvalue = QString::fromStdString(value);
 
@@ -288,7 +288,7 @@ LaunchContext makeLaunchContext(const ipc_gen::LaunchCommandRequest &req) { retu
 
 ipc_gen::Result<ipc_gen::PingResponse>::Future IpcService::ping() {
   return ipc_gen::Result<ipc_gen::PingResponse>::ok(
-      {.version = VICINAE_GIT_TAG, .pid = static_cast<int>(QCoreApplication::applicationPid())});
+      {.version = MACROLIGHT_GIT_TAG, .pid = static_cast<int>(QCoreApplication::applicationPid())});
 }
 
 ipc_gen::Result<ipc_gen::DeeplinkResponse>::Future IpcService::deeplink(ipc_gen::DeeplinkRequest req) {

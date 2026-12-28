@@ -5,7 +5,7 @@
 #include <string>
 #include <string_view>
 
-namespace vicinae {
+namespace macrolight {
 
 class FrameParser {
 public:
@@ -39,4 +39,4 @@ private:
   Handler m_fn;
 };
 
-} // namespace vicinae
+} // namespace macrolight

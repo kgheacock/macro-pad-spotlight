@@ -14,7 +14,7 @@
 #include "service-registry.hpp"
 #include "services/extension-registry/extension-registry.hpp"
 #include "services/root-item-manager/root-item-manager.hpp"
-#include "vicinae.hpp"
+#include "macrolight.hpp"
 
 namespace fs = std::filesystem;
 

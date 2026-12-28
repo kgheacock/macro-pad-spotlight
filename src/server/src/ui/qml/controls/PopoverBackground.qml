@@ -2,7 +2,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Templates as T
 import QtQuick.Effects
-import Vicinae
+import MacroLight
 
 /// Popover background with a frosted-glass effect for in-scene popups.
 /// Assign to a Popup's `background` and bind `popup` to it. Falls back to the

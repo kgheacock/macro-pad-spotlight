@@ -816,7 +816,7 @@ export enum Icon {
 	Vault = "vault",
 	Vercel = "vercel",
 	Vertx = "vertx",
-	Vicinae = "vicinae",
+	MacroLight = "macrolight",
 	VideoDisabled = "video-disabled",
 	Video = "video",
 	Vim = "vim",

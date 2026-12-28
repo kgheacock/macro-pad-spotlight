@@ -19,12 +19,12 @@ std::shared_ptr<AbstractApplication> AppRuntime::focusTargetApp() const {
   // we have focus, and we are a layer so it means that the current window might be:
   // - the previously focused window, not invalidated by the layer grab (Hyprland does this)
   // - nullptr as there is technically no window owning focus (a layer is not a window)
-  // this logic is here so that we don't mistakingly use stale data when vicinae itself has focus
+  // this logic is here so that we don't mistakingly use stale data when macrolight itself has focus
   // (e.g using ctrl+shift+v because the last window is a terminal, but we are really focusing the
-  // vicinae window)
+  // macrolight window)
   // FIXME: currently this logic will, if not using layer shell, null the window even if the currently
-  // focused window is the vicinae one. The only problem with this is that app filtering won't work on the
-  // vicinae window itself. We probably can fix this by just checking whether we are a layer here, but
+  // focused window is the macrolight one. The only problem with this is that app filtering won't work on the
+  // macrolight window itself. We probably can fix this by just checking whether we are a layer here, but
   // requires pulling config...
   if (QGuiApplication::focusWindow() && !m_wm.provider()->supportsFocusHandoffDetection()) return nullptr;
   return frontmostApp();

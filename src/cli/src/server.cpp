@@ -43,7 +43,7 @@ bool CliServerCommand::run(CLI::App *) {
     std::this_thread::sleep_for(std::chrono::milliseconds(200));
   }
 
-  const auto path = vicinae::findServerBinary();
+  const auto path = macrolight::findServerBinary();
 
   if (!path) {
     std::println(std::cerr, "Could not find MacroLight server binary.");

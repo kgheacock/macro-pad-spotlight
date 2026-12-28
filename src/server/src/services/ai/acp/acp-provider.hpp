@@ -21,7 +21,7 @@ class AcpChatStream;
 
 /**
  * An agent speaking the Agent Client Protocol (https://agentclientprotocol.com). One process serves every
- * conversation, each in its own ACP session. The agent runs its own tools, Vicinae only shows them and
+ * conversation, each in its own ACP session. The agent runs its own tools, MacroLight only shows them and
  * answers its permission requests.
  */
 class AcpProvider : public AbstractProvider {

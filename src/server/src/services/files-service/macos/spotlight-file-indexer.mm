@@ -24,11 +24,11 @@ int candidateLimitFor(int limit) {
   return std::max(MIN_CANDIDATE_LIMIT, limit * CANDIDATE_LIMIT_MULTIPLIER);
 }
 
-vicinae::FileCategory categoryForPath(const std::filesystem::path &path) {
-  if (vicinae::normalizedExtension(path) == "app") { return vicinae::FileCategory::Application; }
+macrolight::FileCategory categoryForPath(const std::filesystem::path &path) {
+  if (macrolight::normalizedExtension(path) == "app") { return macrolight::FileCategory::Application; }
 
   std::error_code ec;
-  return vicinae::fileCategoryFor(path, std::filesystem::is_directory(path, ec));
+  return macrolight::fileCategoryFor(path, std::filesystem::is_directory(path, ec));
 }
 
 std::string anyOf(std::initializer_list<std::string_view> predicates) {
@@ -38,17 +38,17 @@ std::string anyOf(std::initializer_list<std::string_view> predicates) {
   return "(" + predicate + ")";
 }
 
-std::optional<std::string> categoryPredicate(vicinae::FileCategory category) {
+std::optional<std::string> categoryPredicate(macrolight::FileCategory category) {
   switch (category) {
-  case vicinae::FileCategory::Directory:
+  case macrolight::FileCategory::Directory:
     return R"(kMDItemContentTypeTree == "public.folder")";
-  case vicinae::FileCategory::Image:
+  case macrolight::FileCategory::Image:
     return R"(kMDItemContentTypeTree == "public.image")";
-  case vicinae::FileCategory::Video:
+  case macrolight::FileCategory::Video:
     return R"(kMDItemContentTypeTree == "public.movie")";
-  case vicinae::FileCategory::Audio:
+  case macrolight::FileCategory::Audio:
     return R"(kMDItemContentTypeTree == "public.audio")";
-  case vicinae::FileCategory::Document:
+  case macrolight::FileCategory::Document:
     return anyOf({R"(kMDItemContentTypeTree == "public.text")", R"(kMDItemContentTypeTree == "public.rtf")",
                   R"(kMDItemContentTypeTree == "com.adobe.pdf")",
                   R"(kMDItemContentTypeTree == "public.presentation")",
@@ -67,12 +67,12 @@ std::optional<std::string> categoryPredicate(vicinae::FileCategory category) {
                   R"(kMDItemContentTypeTree == "com.apple.iwork.numbers.numbers")",
                   R"(kMDItemContentTypeTree == "com.apple.iwork.keynote.key")",
                   R"(kMDItemContentTypeTree == "org.idpf.epub-container")"});
-  case vicinae::FileCategory::Archive:
+  case macrolight::FileCategory::Archive:
     return R"(kMDItemContentTypeTree == "public.archive")";
-  case vicinae::FileCategory::Application:
+  case macrolight::FileCategory::Application:
     return anyOf({R"(kMDItemContentTypeTree == "com.apple.application")",
                   R"(kMDItemContentTypeTree == "com.apple.application-bundle")"});
-  case vicinae::FileCategory::Other:
+  case macrolight::FileCategory::Other:
     return std::nullopt;
   }
 
@@ -172,7 +172,7 @@ std::vector<IndexerFileResult> runQuery(const std::string &query, const IndexerQ
   struct Scored {
     std::filesystem::path path;
     int score = 0;
-    vicinae::FileCategory category = vicinae::FileCategory::Other;
+    macrolight::FileCategory category = macrolight::FileCategory::Other;
     std::optional<std::string> mimeType;
   };
 

@@ -6,7 +6,7 @@
 #include <ranges>
 #include "dummy-window-manager.hpp"
 #include "services/window-manager/abstract-window-manager.hpp"
-#include "vicinae.hpp"
+#include "macrolight.hpp"
 #include "macos/macos-window-manager.hpp"
 
 std::vector<std::unique_ptr<AbstractWindowManager>> WindowManager::createCandidates() {

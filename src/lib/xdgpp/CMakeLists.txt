@@ -7,7 +7,7 @@ set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
 option(BUILD_TESTS "Build the xdgpp test suite" OFF)
 
-add_library(vicinae-xdgpp STATIC
+add_library(macrolight-xdgpp STATIC
 	xdgpp/locale/locale.cpp
 	xdgpp/desktop-entry/reader.cpp
 	xdgpp/desktop-entry/group.cpp
@@ -23,8 +23,8 @@ add_library(vicinae-xdgpp STATIC
 	xdgpp/uri/file-uri.cpp
 	xdgpp/bookmark/bookmark-file.cpp
 )
-add_library(vicinae::xdgpp ALIAS vicinae-xdgpp)
-set(PROJECT_NAME vicinae-xdgpp)
+add_library(macrolight::xdgpp ALIAS macrolight-xdgpp)
+set(PROJECT_NAME macrolight-xdgpp)
 
 target_link_libraries(${PROJECT_NAME} PRIVATE pugixml)
 target_include_directories(${PROJECT_NAME} PRIVATE $<TARGET_PROPERTY:pugixml,SOURCE_DIR>)

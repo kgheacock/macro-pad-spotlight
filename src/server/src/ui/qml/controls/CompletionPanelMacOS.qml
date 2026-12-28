@@ -1,6 +1,6 @@
 pragma ComponentBehavior: Bound
 import QtQuick
-import Vicinae
+import MacroLight
 
 // Applies non-activating panel behaviour to the popup window it lives in, so a
 // completion popup can show without stealing key focus from the field driving

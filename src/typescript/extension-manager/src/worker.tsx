@@ -119,9 +119,9 @@ const loadEnviron = (
 		launchType: mapLaunchType(data.launch_type),
 		extensionName: data.extension_name,
 		ownerOrAuthorName: data.owner_or_author_name,
-		vicinaeVersion: {
-			tag: process.env.VICINAE_VERSION ?? "unknown",
-			commit: process.env.VICINAE_COMMIT ?? "unknown",
+		macrolightVersion: {
+			tag: process.env.MACROLIGHT_VERSION ?? "unknown",
+			commit: process.env.MACROLIGHT_COMMIT ?? "unknown",
 		},
 		isRaycast: data.is_raycast,
 	});

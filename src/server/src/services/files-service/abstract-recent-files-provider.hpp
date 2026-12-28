@@ -7,7 +7,7 @@
 
 struct RecentFilesParams {
   int limit = 50;
-  std::optional<vicinae::FileCategory> category;
+  std::optional<macrolight::FileCategory> category;
 };
 
 class AbstractRecentFilesProvider {

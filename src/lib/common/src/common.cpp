@@ -14,7 +14,7 @@
 
 namespace fs = std::filesystem;
 
-namespace vicinae {
+namespace macrolight {
 bool isAppDeeplink(std::string_view url) {
   return std::ranges::any_of(APP_SCHEMES, [&](std::string_view scheme) {
     return url.starts_with(scheme) && url.substr(scheme.size()).starts_with(":/");
@@ -44,8 +44,8 @@ std::vector<fs::path> helperProgramCandidates(std::string_view program) {
   candidates.reserve(3);
 
   candidates.emplace_back(self / name);
-  candidates.emplace_back(self.parent_path() / VICINAE_LIBEXECDIR / name);
-  candidates.emplace_back(fs::path{VICINAE_LIBEXEC_PATH} / name);
+  candidates.emplace_back(self.parent_path() / MACROLIGHT_LIBEXECDIR / name);
+  candidates.emplace_back(fs::path{MACROLIGHT_LIBEXEC_PATH} / name);
   return candidates;
 }
 
@@ -56,7 +56,7 @@ std::string slurp(std::istream &is) {
 }
 
 /**
- * Vicinae relies on a lot of small programs in order to provide various pieces of functionnality
+ * MacroLight relies on a lot of small programs in order to provide various pieces of functionnality
  * such as snippet expansion, clipboard history, or simply launching the server from the CLI.
  * This helper attempts to locate the full pat/h of the binary using only its name, relative to where
  * the caller executable is located.
@@ -95,10 +95,10 @@ std::string serverSocketName() { return serverSocketPath().string(); }
 
 std::optional<fs::path> findServerBinary() {
   // Inside a .app bundle the server is renamed to "MacroLight" (matches
-  // CFBundleExecutable). Flat dev builds keep the Linux name "vicinae-server".
+  // CFBundleExecutable). Flat dev builds keep the Linux name "macrolight-server".
   const auto self = selfPath();
   if (self.parent_path().filename() == "MacOS") { return findHelperProgram("MacroLight"); }
-  return findHelperProgram("vicinae-server");
+  return findHelperProgram("macrolight-server");
 }
 
-}; // namespace vicinae
+}; // namespace macrolight

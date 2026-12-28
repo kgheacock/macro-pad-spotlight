@@ -8,7 +8,7 @@
 #include "services/root-item-manager/root-item-manager.hpp"
 #include "services/window-manager/window-manager.hpp"
 #include "services/app-runtime/app-runtime.hpp"
-#include "vicinae.hpp"
+#include "macrolight.hpp"
 #include "actions/window-actions.hpp"
 
 double AppRootItem::baseScoreWeight() const { return 1; }

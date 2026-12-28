@@ -18,7 +18,6 @@ class ToastService;
 class GlyphService;
 class CalculatorService;
 class FileService;
-class RaycastStoreService;
 class ExtensionRegistry;
 class OAuthService;
 class WindowManager;
@@ -54,10 +53,6 @@ class ToolRegistry;
 class ConversationStore;
 }; // namespace AI
 
-namespace Notes {
-class Store;
-}
-
 class ServiceRegistry : public QObject {
 
 public:
@@ -81,7 +76,6 @@ public:
   ToastService *toastService() const;
   ShortcutService *shortcuts() const;
   FileService *fileService() const;
-  RaycastStoreService *raycastStore() const;
   ExtensionRegistry *extensionRegistry() const;
   OAuthService *oauthService() const;
   PowerManager *powerManager() const;
@@ -103,8 +97,6 @@ public:
   AI::BackgroundQueue *aiBackgroundQueue() const;
   AI::ToolRegistry *tools() const;
   AI::ConversationStore *conversations() const;
-  Notes::Store *notes() const;
-  void setNotes(std::unique_ptr<Notes::Store> store);
   LocalModelRegistry *localModels() const;
   DictationService *dictation() const;
   AiCommandStore *aiCommands() const;
@@ -114,7 +106,6 @@ public:
   void setWindowManager(std::unique_ptr<WindowManager> manager);
   void setWallpaperManager(std::unique_ptr<WallpaperManager> manager);
   void setRootItemManager(std::unique_ptr<RootItemManager> manager);
-  void setRaycastStore(std::unique_ptr<RaycastStoreService> service);
   void setScriptDb(std::unique_ptr<ScriptCommandService> service);
   void setOAuthService(std::unique_ptr<OAuthService> service);
   void setConfig(std::unique_ptr<config::Manager> cfg);
@@ -173,7 +164,6 @@ private:
   std::unique_ptr<GlyphService> m_glyphService;
   std::unique_ptr<CalculatorService> m_calculatorService;
   std::unique_ptr<FileService> m_fileService;
-  std::unique_ptr<RaycastStoreService> m_raycastStoreService;
   std::unique_ptr<ExtensionRegistry> m_extensionRegistry;
   std::unique_ptr<OAuthService> m_oauthService;
   std::unique_ptr<PowerManager> m_powerManager;
@@ -199,5 +189,4 @@ private:
   std::unique_ptr<AiCommandStore> m_aiCommands;
   std::unique_ptr<AI::ToolRegistry> m_tools;
   std::unique_ptr<AI::ConversationStore> m_conversations;
-  std::unique_ptr<Notes::Store> m_notes;
 };

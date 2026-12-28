@@ -3,14 +3,14 @@
 
 TEST_CASE("Optional fields are parsed correctly") {
   const char *source = R"(#!/bin/bash
-# @vicinae.schemaVersion 1
-# @vicinae.title Test Command
-# @vicinae.mode inline
-# @vicinae.author John Doe
-# @vicinae.authorURL https://example.com
-# @vicinae.description This is a test script
-# @vicinae.refreshTime 5m
-# @vicinae.currentDirectoryPath /tmp/test
+# @macrolight.schemaVersion 1
+# @macrolight.title Test Command
+# @macrolight.mode inline
+# @macrolight.author John Doe
+# @macrolight.authorURL https://example.com
+# @macrolight.description This is a test script
+# @macrolight.refreshTime 5m
+# @macrolight.currentDirectoryPath /tmp/test
 )";
   auto result = script_command::ScriptCommand::parse(source);
   REQUIRE(result.has_value());
@@ -28,9 +28,9 @@ TEST_CASE("Optional fields are parsed correctly") {
 
 TEST_CASE("Keywords field parses JSON array") {
   const char *source = R"(#!/bin/bash
-# @vicinae.schemaVersion 1
-# @vicinae.title Test
-# @vicinae.keywords ["search", "web", "google"]
+# @macrolight.schemaVersion 1
+# @macrolight.title Test
+# @macrolight.keywords ["search", "web", "google"]
 )";
   auto result = script_command::ScriptCommand::parse(source);
   REQUIRE(result.has_value());
@@ -42,9 +42,9 @@ TEST_CASE("Keywords field parses JSON array") {
 
 TEST_CASE("Empty keywords array") {
   const char *source = R"(#!/bin/bash
-# @vicinae.schemaVersion 1
-# @vicinae.title Test
-# @vicinae.keywords []
+# @macrolight.schemaVersion 1
+# @macrolight.title Test
+# @macrolight.keywords []
 )";
   auto result = script_command::ScriptCommand::parse(source);
   REQUIRE(result.has_value());
@@ -53,9 +53,9 @@ TEST_CASE("Empty keywords array") {
 
 TEST_CASE("Keywords with single item") {
   const char *source = R"(#!/bin/bash
-# @vicinae.schemaVersion 1
-# @vicinae.title Test
-# @vicinae.keywords ["search"]
+# @macrolight.schemaVersion 1
+# @macrolight.title Test
+# @macrolight.keywords ["search"]
 )";
   auto result = script_command::ScriptCommand::parse(source);
   REQUIRE(result.has_value());
@@ -65,8 +65,8 @@ TEST_CASE("Keywords with single item") {
 
 TEST_CASE("Script without keywords has empty vector") {
   const char *source = R"(#!/bin/bash
-# @vicinae.schemaVersion 1
-# @vicinae.title Test
+# @macrolight.schemaVersion 1
+# @macrolight.title Test
 )";
   auto result = script_command::ScriptCommand::parse(source);
   REQUIRE(result.has_value());
@@ -75,9 +75,9 @@ TEST_CASE("Script without keywords has empty vector") {
 
 TEST_CASE("Invalid keywords JSON should fail") {
   const char *source = R"(#!/bin/bash
-# @vicinae.schemaVersion 1
-# @vicinae.title Test
-# @vicinae.keywords [invalid json
+# @macrolight.schemaVersion 1
+# @macrolight.title Test
+# @macrolight.keywords [invalid json
 )";
   auto result = script_command::ScriptCommand::parse(source);
   REQUIRE(!result.has_value());
@@ -92,14 +92,14 @@ TEST_CASE("Keywords in raycast scope should fail") {
 )";
   auto result = script_command::ScriptCommand::parse(source);
   REQUIRE(!result.has_value());
-  REQUIRE(result.error().contains("keywords field is only supported in @vicinae scope"));
+  REQUIRE(result.error().contains("keywords field is only supported in @macrolight scope"));
 }
 
 TEST_CASE("Exec field parses JSON array") {
   const char *source = R"(#!/bin/bash
-# @vicinae.schemaVersion 1
-# @vicinae.title Test
-# @vicinae.exec ["/bin/bash", "-e"]
+# @macrolight.schemaVersion 1
+# @macrolight.title Test
+# @macrolight.exec ["/bin/bash", "-e"]
 )";
   auto result = script_command::ScriptCommand::parse(source);
   REQUIRE(result.has_value());
@@ -110,8 +110,8 @@ TEST_CASE("Exec field parses JSON array") {
 
 TEST_CASE("Exec field is optional") {
   const char *source = R"(#!/bin/bash
-# @vicinae.schemaVersion 1
-# @vicinae.title Test
+# @macrolight.schemaVersion 1
+# @macrolight.title Test
 )";
   auto result = script_command::ScriptCommand::parse(source);
   REQUIRE(result.has_value());
@@ -126,15 +126,15 @@ TEST_CASE("Exec in raycast scope should fail") {
 )";
   auto result = script_command::ScriptCommand::parse(source);
   REQUIRE(!result.has_value());
-  REQUIRE(result.error().contains("exec field is only supported in @vicinae scope"));
+  REQUIRE(result.error().contains("exec field is only supported in @macrolight scope"));
 }
 
 TEST_CASE("Terminal directive parses all fields") {
   const char *source = R"(#!/bin/bash
-# @vicinae.schemaVersion 1
-# @vicinae.title Test
-# @vicinae.mode terminal
-# @vicinae.terminal {"hold": false, "title": "My Terminal", "appId": "com.example.term", "workingDirectory": "/tmp"}
+# @macrolight.schemaVersion 1
+# @macrolight.title Test
+# @macrolight.mode terminal
+# @macrolight.terminal {"hold": false, "title": "My Terminal", "appId": "com.example.term", "workingDirectory": "/tmp"}
 )";
   auto result = script_command::ScriptCommand::parse(source);
   REQUIRE(result.has_value());
@@ -151,10 +151,10 @@ TEST_CASE("Terminal directive parses all fields") {
 
 TEST_CASE("Terminal directive with partial fields") {
   const char *source = R"(#!/bin/bash
-# @vicinae.schemaVersion 1
-# @vicinae.title Test
-# @vicinae.mode terminal
-# @vicinae.terminal {"hold": false}
+# @macrolight.schemaVersion 1
+# @macrolight.title Test
+# @macrolight.mode terminal
+# @macrolight.terminal {"hold": false}
 )";
   auto result = script_command::ScriptCommand::parse(source);
   REQUIRE(result.has_value());
@@ -168,9 +168,9 @@ TEST_CASE("Terminal directive with partial fields") {
 
 TEST_CASE("Terminal directive is optional") {
   const char *source = R"(#!/bin/bash
-# @vicinae.schemaVersion 1
-# @vicinae.title Test
-# @vicinae.mode terminal
+# @macrolight.schemaVersion 1
+# @macrolight.title Test
+# @macrolight.mode terminal
 )";
   auto result = script_command::ScriptCommand::parse(source);
   REQUIRE(result.has_value());
@@ -179,9 +179,9 @@ TEST_CASE("Terminal directive is optional") {
 
 TEST_CASE("Invalid terminal JSON should fail") {
   const char *source = R"(#!/bin/bash
-# @vicinae.schemaVersion 1
-# @vicinae.title Test
-# @vicinae.terminal {invalid
+# @macrolight.schemaVersion 1
+# @macrolight.title Test
+# @macrolight.terminal {invalid
 )";
   auto result = script_command::ScriptCommand::parse(source);
   REQUIRE(!result.has_value());
@@ -196,5 +196,5 @@ TEST_CASE("Terminal in raycast scope should fail") {
 )";
   auto result = script_command::ScriptCommand::parse(source);
   REQUIRE(!result.has_value());
-  REQUIRE(result.error().contains("terminal field is only supported in @vicinae scope"));
+  REQUIRE(result.error().contains("terminal field is only supported in @macrolight scope"));
 }

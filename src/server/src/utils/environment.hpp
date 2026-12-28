@@ -73,14 +73,14 @@ inline bool isHudSupported() {
   return true;
 }
 
-inline bool isHudDisabled() { return std::getenv("VICINAE_DISABLE_HUD") || !isHudSupported(); }
+inline bool isHudDisabled() { return std::getenv("MACROLIGHT_DISABLE_HUD") || !isHudSupported(); }
 
 /**
  * Optional override of the `node` executable to use to spawn the
  * extension manager.
  */
 inline std::optional<std::filesystem::path> nodeBinaryOverride() {
-  if (auto bin = getenv("VICINAE_NODE_BIN")) return bin;
+  if (auto bin = getenv("MACROLIGHT_NODE_BIN")) return bin;
   return std::nullopt;
 }
 
@@ -102,12 +102,12 @@ inline QStringList fallbackIconSearchPaths() {
 }
 
 inline QString updateFeedUrl() {
-  if (const char *url = getenv("VICINAE_UPDATE_FEED_URL")) { return url; }
+  if (const char *url = getenv("MACROLIGHT_UPDATE_FEED_URL")) { return url; }
   return {};
 }
 
 inline std::optional<std::string> updateVersionOverride() {
-  if (const char *version = getenv("VICINAE_UPDATE_FORCE_VERSION")) { return version; }
+  if (const char *version = getenv("MACROLIGHT_UPDATE_FORCE_VERSION")) { return version; }
   return std::nullopt;
 }
 
@@ -115,7 +115,7 @@ inline std::optional<std::string> updateVersionOverride() {
  * Disables automatic exchange rate refreshes (on backend start and periodic).
  * Rates can still be refreshed manually from the calculator extension.
  */
-inline bool isAutoRateRefreshDisabled() { return getenv("VICINAE_DISABLE_AUTO_RATE_REFRESH"); }
+inline bool isAutoRateRefreshDisabled() { return getenv("MACROLIGHT_DISABLE_AUTO_RATE_REFRESH"); }
 
 /**
  * Gets human-readable environment description

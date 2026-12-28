@@ -10,15 +10,15 @@ TEST_CASE("Parse in-memory script with arguments") {
   const char *source = R"(#!/bin/bash -c hello
 
 # Required parameters:
-# @vicinae.schemaVersion 1
-# @vicinae.title Search Flights
-# @vicinae.mode silent
+# @macrolight.schemaVersion 1
+# @macrolight.title Search Flights
+# @macrolight.mode silent
 
 # Optional parameters:
-# @vicinae.icon 🛩
-# @vicinae.packageName Web Searches
-# @vicinae.argument1 { "type": "text", "placeholder": "from city", "percentEncoded": true }
-# @vicinae.argument2 { "type": "text", "placeholder": "to city", "optional": true, "percentEncoded": true }
+# @macrolight.icon 🛩
+# @macrolight.packageName Web Searches
+# @macrolight.argument1 { "type": "text", "placeholder": "from city", "percentEncoded": true }
+# @macrolight.argument2 { "type": "text", "placeholder": "to city", "optional": true, "percentEncoded": true }
 
 open "https://www.google.com/search?q=flights%20from%20$1%20to%20$2"
 )";
@@ -55,15 +55,15 @@ TEST_CASE("Parse file script with arguments") {
   const char *source = R"(#!/bin/bash -c hello
 
 # Required parameters:
-# @vicinae.schemaVersion 1
-# @vicinae.title Search Flights
-# @vicinae.mode silent
+# @macrolight.schemaVersion 1
+# @macrolight.title Search Flights
+# @macrolight.mode silent
 
 # Optional parameters:
-# @vicinae.icon 🛩
-# @vicinae.packageName Web Searches
-# @vicinae.argument1 { "type": "text", "placeholder": "from city", "percentEncoded": true }
-# @vicinae.argument2 { "type": "text", "placeholder": "to city", "optional": true, "percentEncoded": true }
+# @macrolight.icon 🛩
+# @macrolight.packageName Web Searches
+# @macrolight.argument1 { "type": "text", "placeholder": "from city", "percentEncoded": true }
+# @macrolight.argument2 { "type": "text", "placeholder": "to city", "optional": true, "percentEncoded": true }
 
 open "https://www.google.com/search?q=flights%20from%20$1%20to%20$2"
 )";

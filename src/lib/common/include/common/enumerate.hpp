@@ -7,7 +7,7 @@
 // we implement our own std::views::enumerate because latest libc++ still does not
 // implement it on arm64. We care since we now need to build on macOS.
 
-namespace vicinae {
+namespace macrolight {
 
 template <std::ranges::input_range R>
   requires std::ranges::view<R>
@@ -60,4 +60,4 @@ template <std::ranges::viewable_range R> constexpr auto operator|(R &&r, enumera
   return fn(std::forward<R>(r));
 }
 
-} // namespace vicinae
+} // namespace macrolight

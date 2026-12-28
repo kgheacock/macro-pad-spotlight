@@ -16,7 +16,7 @@ struct ManifestError {
 };
 
 struct ExtensionManifest {
-  enum class Provenance { Local, Vicinae, Raycast };
+  enum class Provenance { Local, MacroLight, Raycast };
 
   struct Command {
     QString name;

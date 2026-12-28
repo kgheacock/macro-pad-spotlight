@@ -42,7 +42,7 @@ void openPane(const char *url) { [NSWorkspace.sharedWorkspace openURL:[NSURL URL
 
 } // namespace
 
-namespace vicinae::permissions {
+namespace macrolight::permissions {
 
 MicrophoneStatus microphoneStatus() {
   switch ([AVCaptureDevice authorizationStatusForMediaType:AVMediaTypeAudio]) {
@@ -67,7 +67,7 @@ void requestMicrophone(std::function<void(bool)> done) {
 
 void openMicrophoneSettings() { openPane(MICROPHONE_PANE_URL); }
 
-} // namespace vicinae::permissions
+} // namespace macrolight::permissions
 
 MacosPermissionService::MacosPermissionService(QObject *parent) : QObject(parent) {
   m_accessibilityGranted = AXIsProcessTrusted();

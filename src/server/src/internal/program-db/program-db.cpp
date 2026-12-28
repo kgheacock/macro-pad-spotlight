@@ -1,6 +1,6 @@
 #include "program-db/program-db.hpp"
 #include "fuzzy/fuzzy-searchable.hpp"
-#include "vicinae.hpp"
+#include "macrolight.hpp"
 #include <filesystem>
 #include <qnamespace.h>
 #include <QtConcurrent/QtConcurrent>

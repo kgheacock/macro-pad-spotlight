@@ -20,7 +20,6 @@
 #include "ui/bridges/theme-bridge.hpp"
 #include "navigation-controller.hpp"
 #include "ui/windows/overlay-controller.hpp"
-#include "builtins/vicinae/bug-report-url.hpp"
 #include "builtins/ai/ai.hpp"
 #include "builtins/ai/ai.hpp"
 #include "services/ai/ai-preferences.hpp"
@@ -35,7 +34,7 @@
 #include "services/app-service/app-service.hpp"
 #include "services/file-chooser/file-chooser-service.hpp"
 #include "environment.hpp"
-#include "vicinae.hpp"
+#include "macrolight.hpp"
 #include "internal/keyboard/keyboard.hpp"
 #include "ui/views/base-view.hpp"
 #include "ui/action-panel/action-panel-state.hpp"
@@ -578,7 +577,7 @@ void LauncherWindow::updateWindowTitle() {
   m_pendingWindowTitle.clear();
   if (m_window->title() == title) return;
 
-  // The dynamic title is generally used in order to exclude the Vicinae window from
+  // The dynamic title is generally used in order to exclude the MacroLight window from
   // screen recordings when a sensitive command is active (e.g clipboard history). We need
   // to make sure we don't unexpectedly show the last few frames of the sensitive view before
   // the title is actually changed. To that end, we wait a few frames before applying the title
@@ -918,11 +917,6 @@ void LauncherWindow::buildFooterMenu() {
                                          }));
 
   auto *helpSection = state->createSection();
-  helpSection->addAction(
-      new StaticAction(tr("Report a Bug"), ImageURL::builtin(BuiltinIcon::Bug), [](ApplicationContext *ctx) {
-        ctx->services->appDb()->openTarget(makeVicinaeBugReportUrl());
-        ctx->navigation->showHud(tr("Opened in browser"));
-      }));
   helpSection->addAction(new StaticAction(tr("About MacroLight"), ImageURL::builtin(BuiltinIcon::Info01),
                                           [](ApplicationContext *ctx) {
                                             ctx->navigation->closeWindow();

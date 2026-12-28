@@ -1,7 +1,7 @@
 pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Layouts
-import Vicinae
+import MacroLight
 
 Window {
     id: root
@@ -104,7 +104,7 @@ Window {
                         spacing: 8
 
                         ViciImage {
-                            source: Img.icon(BuiltinIcon.Vicinae)
+                            source: Img.icon(BuiltinIcon.MacroLight)
                             Layout.preferredWidth: 72
                             Layout.preferredHeight: 72
                             Layout.alignment: Qt.AlignHCenter

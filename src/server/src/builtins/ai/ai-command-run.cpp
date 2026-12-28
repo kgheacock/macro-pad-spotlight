@@ -57,7 +57,7 @@ QString expandPrompt(const PlaceholderString &prompt, std::span<const QString> v
                      const std::optional<QString> &selection, bool clipboardImage) {
   const auto arguments = prompt.arguments();
   const auto argumentValue = [&](const QString &name) -> QString {
-    for (const auto &[i, argument] : vicinae::enumerate(arguments)) {
+    for (const auto &[i, argument] : macrolight::enumerate(arguments)) {
       if (argument.name != name) continue;
       const bool filled = i < values.size() && !values[i].isEmpty();
       return filled ? values[i] : argument.defaultValue;
@@ -269,7 +269,7 @@ void AiCommandRunner::run(const AiCommandStore::Command &command, const std::vec
 
   const auto prompt = AiCommands::parsePrompt(command);
   bool missingArgument = false;
-  for (const auto &[i, argument] : vicinae::enumerate(prompt.arguments())) {
+  for (const auto &[i, argument] : macrolight::enumerate(prompt.arguments())) {
     if (argument.defaultValue.isEmpty() && (i >= arguments.size() || arguments[i].isEmpty())) {
       missingArgument = true;
     }

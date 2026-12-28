@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.16)
-set(PROJECT_NAME vicinae)
+set(PROJECT_NAME macrolight)
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 set(CMAKE_OSX_DEPLOYMENT_TARGET "14.4" CACHE STRING "Minimum macOS version to target")
 project(${PROJECT_NAME} VERSION 1.0.0 LANGUAGES C CXX)
@@ -8,7 +8,7 @@ if (NOT APPLE)
 	message(FATAL_ERROR "This fork only supports macOS")
 endif()
 
-set(LIB_NAMESPACE "vicinae")
+set(LIB_NAMESPACE "macrolight")
 
 if (QT_DIR)
 	set(CMAKE_PREFIX_PATH ${QT_DIR} ${CMAKE_PREFIX_PATH})
@@ -23,9 +23,9 @@ include(GNUInstallDirs)
 include(Git)
 include(Utils)
 
-# Vicinae build configuration options
+# MacroLight build configuration options
 
-option(BUILD_TESTS "Build test suites for various vicinae components" OFF)
+option(BUILD_TESTS "Build test suites for various macrolight components" OFF)
 option(IGNORE_CCACHE "Always ignore ccache/sccache even if installed" OFF)
 option(LTO "Enable Link Time Optimization (LTO). This will result in better performance, but greatly increased compile time." OFF)
 option(NOSTRIP "Never strip debug symbols from the binary, even in release mode. Note that symbols are never stripped for debug releases." OFF)
@@ -48,7 +48,7 @@ option(USE_SYSTEM_KF6 "Use system KDE syntax highlighting library for markdown c
 option(USE_SYSTEM_GLAZE "Use system glaze instead of fetching it. This is a header only library so only required at build time" OFF)
 option(USE_SYSTEM_QT_KEYCHAIN "Use system qt-keychain instead of building it from source. Note: still depends on system libsecret." ${USE_SYSTEM_DEFAULT})
 option(USE_SYSTEM_NUMEN "Use system version of the numen calculator backend, instead of fetching it" OFF)
-option(LOCAL_AI "Build local transcription: whisper.cpp, parakeet and the vicinae-inference helper. Dictation with cloud models does not need it." OFF)
+option(LOCAL_AI "Build local transcription: whisper.cpp, parakeet and the macrolight-inference helper. Dictation with cloud models does not need it." OFF)
 # whisper.cpp and parakeet ship together and share a single ggml, so they are always taken together:
 # either both from the system or both fetched and built in tree.
 set(USE_SYSTEM_INFERENCE_ENGINES AUTO CACHE STRING "Use the system whisper.cpp and parakeet (ON), fetch and build them (OFF), or use the system copies when both are found and fetch otherwise (AUTO)")
@@ -57,7 +57,7 @@ set(MIN_WHISPER_VERSION 1.9.2)
 
 option(ENABLE_SANITIZERS "Enable ASan + UBSan for debug builds" OFF)
 option(ENABLE_CLANG_TIDY "Run clang-tidy during compilation" OFF)
-option(VICINAE_DEV_MODE "Developer build: load QML from the source tree with live reload, use the local theme dir, keep debug output. Never enable for packaged builds." OFF)
+option(MACROLIGHT_DEV_MODE "Developer build: load QML from the source tree with live reload, use the local theme dir, keep debug output. Never enable for packaged builds." OFF)
 option(AUTO_ENABLE_AUTOSTART "Register the app to start at login on first launch (currently macOS only)" ON)
 option(ENABLE_ONBOARDING "Show the onboarding window on first launch" ON)
 
@@ -67,7 +67,7 @@ option(
 	ON
 )
 
-set(VICINAE_BUNDLE_ID "com.keithheacock.macro-pad-spotlight" CACHE STRING "App identifier (macOS bundle id)")
+set(MACROLIGHT_BUNDLE_ID "com.keithheacock.macro-pad-spotlight" CACHE STRING "App identifier (macOS bundle id)")
 
 if (ENABLE_CLANG_TIDY)
 	set(CMAKE_CXX_CLANG_TIDY clang-tidy)
@@ -79,8 +79,8 @@ option(USE_PRECOMPILED_HEADERS "Use precompiled headers to speed up compilation"
 set(LIB_DIR "${CMAKE_SOURCE_DIR}/src/lib")
 set(EXTRA_DIR "${CMAKE_SOURCE_DIR}/extra")
 set(THEME_DIR "${EXTRA_DIR}/themes")
-set(VICINAE_LIBEXEC_PATH ${CMAKE_INSTALL_PREFIX}/${CMAKE_INSTALL_LIBEXECDIR}/vicinae)
-set(VICINAE_LIBEXEC_DIR ${CMAKE_INSTALL_LIBEXECDIR}/vicinae)
+set(MACROLIGHT_LIBEXEC_PATH ${CMAKE_INSTALL_PREFIX}/${CMAKE_INSTALL_LIBEXECDIR}/macrolight)
+set(MACROLIGHT_LIBEXEC_DIR ${CMAKE_INSTALL_LIBEXECDIR}/macrolight)
 
 if (NOT QT_DIR AND NOT CMAKE_PREFIX_PATH)
 	file(GLOB _qt_candidates "$ENV{HOME}/Qt/*/macos/lib/cmake/Qt6")
@@ -182,7 +182,7 @@ if (SYSTEM_INFERENCE_ENGINES)
 	message(STATUS "Inference engines: using system whisper.cpp ${WHISPER_VERSION} and parakeet")
 endif()
 
-# End of Vicinae build configuration options
+# End of MacroLight build configuration options
 
 if (PREFER_STATIC_LIBS)
 	set(CMAKE_FIND_LIBRARY_SUFFIXES ".a" ".so" ".dylib")
@@ -191,24 +191,24 @@ if (PREFER_STATIC_LIBS)
 	set(USE_SYSTEM_QT_KEYCHAIN OFF)
 endif()
 
-if (NOT DEFINED VICINAE_GIT_TAG)
-	get_git_tag(VICINAE_GIT_TAG)
+if (NOT DEFINED MACROLIGHT_GIT_TAG)
+	get_git_tag(MACROLIGHT_GIT_TAG)
 endif()
 
-if (NOT DEFINED VICINAE_GIT_COMMIT_HASH)
-	get_git_commit(VICINAE_GIT_COMMIT_HASH)
+if (NOT DEFINED MACROLIGHT_GIT_COMMIT_HASH)
+	get_git_commit(MACROLIGHT_GIT_COMMIT_HASH)
 endif()
 
-if (DEFINED VICINAE_PROVENANCE)
-	message(STATUS "Provenance was explicitly set to ${VICINAE_PROVENANCE}")
+if (DEFINED MACROLIGHT_PROVENANCE)
+	message(STATUS "Provenance was explicitly set to ${MACROLIGHT_PROVENANCE}")
 else()
-	set(VICINAE_PROVENANCE "local")
+	set(MACROLIGHT_PROVENANCE "local")
 endif()
 
-message(STATUS "Vicinae version: ${VICINAE_GIT_TAG}")
-message(STATUS "Vicinae commit hash: ${VICINAE_GIT_COMMIT_HASH}")
+message(STATUS "MacroLight version: ${MACROLIGHT_GIT_TAG}")
+message(STATUS "MacroLight commit hash: ${MACROLIGHT_GIT_COMMIT_HASH}")
 
-set(VICINAE_NODE_RUNTIME_VERSION "v22.23.1" CACHE STRING "Pinned node runtime used to run extensions")
+set(MACROLIGHT_NODE_RUNTIME_VERSION "v22.23.1" CACHE STRING "Pinned node runtime used to run extensions")
 
 # we only support apple silicon macs
 set(_node_runtime_platform "darwin-arm64")
@@ -216,15 +216,15 @@ set(_node_runtime_sha256 "ef28d8fab2c0e4314522d4bb1b7173270aa3937e93b92cb7de79c1
 
 set(_node_runtime_archive_ext "tar.gz")
 
-set(VICINAE_NODE_RUNTIME_SHA256 "${_node_runtime_sha256}" CACHE STRING "sha256 of the node runtime archive")
-set(VICINAE_NODE_RUNTIME_URL
-	"https://nodejs.org/dist/${VICINAE_NODE_RUNTIME_VERSION}/node-${VICINAE_NODE_RUNTIME_VERSION}-${_node_runtime_platform}.${_node_runtime_archive_ext}"
+set(MACROLIGHT_NODE_RUNTIME_SHA256 "${_node_runtime_sha256}" CACHE STRING "sha256 of the node runtime archive")
+set(MACROLIGHT_NODE_RUNTIME_URL
+	"https://nodejs.org/dist/${MACROLIGHT_NODE_RUNTIME_VERSION}/node-${MACROLIGHT_NODE_RUNTIME_VERSION}-${_node_runtime_platform}.${_node_runtime_archive_ext}"
 	CACHE STRING "URL of the node runtime archive")
-set(VICINAE_NODE_RUNTIME_TAR_MEMBER
-	"node-${VICINAE_NODE_RUNTIME_VERSION}-${_node_runtime_platform}/bin/node")
+set(MACROLIGHT_NODE_RUNTIME_TAR_MEMBER
+	"node-${MACROLIGHT_NODE_RUNTIME_VERSION}-${_node_runtime_platform}/bin/node")
 
 # always download the pinned runtime so the node version never depends on what the host has installed
-option(VICINAE_NODE_RUNTIME_DOWNLOAD "Run extensions with the pinned downloaded node runtime"
+option(MACROLIGHT_NODE_RUNTIME_DOWNLOAD "Run extensions with the pinned downloaded node runtime"
 	ON)
 
 get_cxx_compiler_name(CXX_COMPILER_NAME)

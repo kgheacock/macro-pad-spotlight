@@ -6,7 +6,7 @@ all: test
 test:
 	cmake -GNinja -DBUILD_TESTS=ON -B $(BUILD_DIR)
 	cmake --build $(BUILD_DIR)
-	./$(BUILD_DIR)/vicinae-glyph-tests
+	./$(BUILD_DIR)/macrolight-glyph-tests
 .PHONY: test
 
 # Regenerate the glyph tables from the latest Unicode / Emoji / CLDR data.

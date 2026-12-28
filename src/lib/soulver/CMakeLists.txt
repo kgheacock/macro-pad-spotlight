@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.16)
-set(PROJECT_NAME vicinae-soulver)
+set(PROJECT_NAME macrolight-soulver)
 project(${PROJECT_NAME})
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
@@ -36,8 +36,8 @@ add_library(${PROJECT_NAME} STATIC
 	src/result-formatter.swift
 	src/currency-provider.swift
 )
-add_library(vicinae::soulver ALIAS ${PROJECT_NAME})
-set_target_properties(${PROJECT_NAME} PROPERTIES Swift_MODULE_NAME "VicinaeSoulver")
+add_library(macrolight::soulver ALIAS ${PROJECT_NAME})
+set_target_properties(${PROJECT_NAME} PROPERTIES Swift_MODULE_NAME "MacroLightSoulver")
 
 if (CMAKE_OSX_ARCHITECTURES)
 	set(SWIFT_TARGET_ARCH ${CMAKE_OSX_ARCHITECTURES})

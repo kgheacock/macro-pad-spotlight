@@ -9,11 +9,11 @@
 	<key>CFBundleDisplayName</key>
 	<string>MacroLight</string>
 	<key>CFBundleExecutable</key>
-	<string>@VICINAE_BUNDLE_EXECUTABLE@</string>
+	<string>@MACROLIGHT_BUNDLE_EXECUTABLE@</string>
 	<key>CFBundleIconFile</key>
 	<string>macrolight</string>
 	<key>CFBundleIdentifier</key>
-	<string>@VICINAE_BUNDLE_ID@</string>
+	<string>@MACROLIGHT_BUNDLE_ID@</string>
 	<key>CFBundleInfoDictionaryVersion</key>
 	<string>6.0</string>
 	<key>CFBundleName</key>
@@ -21,16 +21,16 @@
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
 	<key>CFBundleShortVersionString</key>
-	<string>@VICINAE_BUNDLE_SHORT_VERSION@</string>
+	<string>@MACROLIGHT_BUNDLE_SHORT_VERSION@</string>
 	<key>CFBundleVersion</key>
-	<string>@VICINAE_BUNDLE_VERSION@</string>
+	<string>@MACROLIGHT_BUNDLE_VERSION@</string>
 	<key>CFBundleURLTypes</key>
 	<array>
 		<dict>
 			<key>CFBundleTypeRole</key>
 			<string>Viewer</string>
 			<key>CFBundleURLName</key>
-			<string>@VICINAE_BUNDLE_ID@.deeplink</string>
+			<string>@MACROLIGHT_BUNDLE_ID@.deeplink</string>
 			<key>CFBundleURLSchemes</key>
 			<array>
 				<string>macrolight</string>

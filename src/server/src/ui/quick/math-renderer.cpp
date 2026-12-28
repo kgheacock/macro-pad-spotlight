@@ -58,7 +58,7 @@ std::shared_ptr<const math::Resource> math::render(const QString &latex, bool di
     if (const auto *value = cache.object(key)) return *value;
   }
 
-  const auto url = QStringLiteral("vicinae-math:/%1")
+  const auto url = QStringLiteral("macrolight-math:/%1")
                        .arg(QString::fromLatin1(
                            QCryptographicHash::hash(key.toUtf8(), QCryptographicHash::Sha256).toHex()));
   if (const auto existing = resource(QUrl(url))) return existing;
@@ -116,7 +116,7 @@ std::shared_ptr<const math::Resource> math::render(const QString &latex, bool di
 }
 
 std::optional<QSizeF> math::size(const QUrl &url, qreal fontSize) {
-  if (url.scheme() != "vicinae-math") return {};
+  if (url.scheme() != "macrolight-math") return {};
   const auto source = resource(url);
   if (!source) return {};
   const auto size = source->size * (fontSize * FONT_SCALE);

@@ -5,7 +5,7 @@
 #include <optional>
 
 // Owns the node binary used to run the extension host: resolves an executable
-// (VICINAE_NODE_BIN override -> managed runtime -> system node) and, on
+// (MACROLIGHT_NODE_BIN override -> managed runtime -> system node) and, on
 // self-distributed builds, downloads/verifies/extracts the pinned runtime.
 class NodeRuntime : public QObject {
   Q_OBJECT

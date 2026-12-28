@@ -65,7 +65,7 @@ private:
   State m_state;
   std::filesystem::path m_statePath;
   std::string m_buf;
-  std::optional<vicinae::Semver> m_currentVersion;
+  std::optional<macrolight::Semver> m_currentVersion;
   std::optional<AvailableUpdate> m_available;
   Status m_status = Status::Idle;
 };

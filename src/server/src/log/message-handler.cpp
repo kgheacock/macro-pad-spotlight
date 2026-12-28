@@ -17,10 +17,10 @@ struct LevelStyle {
 };
 
 rang::fg sourceColor(std::string_view source) {
-  if (source == vicinae::log::FILE_INDEXER) return rang::fg::blue;
-  if (source == vicinae::log::EXTENSION) return rang::fg::magenta;
-  if (source == vicinae::log::INPUT_SERVER) return rang::fg::cyan;
-  if (source == vicinae::log::CLIPBOARD_SERVER) return rang::fg::green;
+  if (source == macrolight::log::FILE_INDEXER) return rang::fg::blue;
+  if (source == macrolight::log::EXTENSION) return rang::fg::magenta;
+  if (source == macrolight::log::INPUT_SERVER) return rang::fg::cyan;
+  if (source == macrolight::log::CLIPBOARD_SERVER) return rang::fg::green;
   return rang::fg::yellow;
 }
 
@@ -128,7 +128,7 @@ void coloredMessageHandler(QtMsgType type, const QMessageLogContext &context, co
     location = std::format("{}:{}", file.filename().string(), context.line);
   }
 
-  MessageSink::instance().write(vicinae::log::SERVER, levelStyle(type), timestamp(), msg.toStdString(),
+  MessageSink::instance().write(macrolight::log::SERVER, levelStyle(type), timestamp(), msg.toStdString(),
                                 location);
 
   if (type == QtFatalMsg) { abort(); }
@@ -136,7 +136,7 @@ void coloredMessageHandler(QtMsgType type, const QMessageLogContext &context, co
 
 } // namespace
 
-namespace vicinae::log {
+namespace macrolight::log {
 
 void installMessageHandler() { qInstallMessageHandler(coloredMessageHandler); }
 
@@ -154,4 +154,4 @@ void subprocessLine(std::string_view source, QStringView level, QStringView mess
   MessageSink::instance().write(source, levelStyle(level), timestamp(), trimmed.toString().toStdString(), {});
 }
 
-} // namespace vicinae::log
+} // namespace macrolight::log

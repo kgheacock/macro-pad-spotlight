@@ -2,7 +2,7 @@
 // The C++ process requests the extension manager to load/unload extensions, and receives
 // a notification each time an extension requests/notifies something.
 // At this layer, the manager is unaware what the payload is made of.
-// The payload is in reality another rpc message belonging to the vicinae<->extension spec.
+// The payload is in reality another rpc message belonging to the macrolight<->extension spec.
 
 enum CommandMode {
   View,
@@ -30,7 +30,7 @@ struct Capabilities {
 struct LoadOptions {
   mode: CommandMode;
   env: CommandEnv;
-  vicinae_path: string;
+  macrolight_path: string;
   entrypoint: string;
   is_raycast: bool;
   command_name: string;

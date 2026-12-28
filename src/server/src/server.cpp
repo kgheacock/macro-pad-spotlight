@@ -49,7 +49,6 @@
 #include "services/ai/ollama/ollama-ai-provider.hpp"
 #include "services/power-manager/power-manager.hpp"
 #include "services/tray-host/tray-host.hpp"
-#include "services/raycast/raycast-store.hpp"
 #include "services/script-command/script-command-service.hpp"
 #include "services/shortcut/shortcut-service.hpp"
 #include "services/news/news-service.hpp"
@@ -76,19 +75,17 @@
 #include "services/ai/tool-registry.hpp"
 #include "ui/settings/settings-controller.hpp"
 #include "ui/windows/chat-window-controller.hpp"
-#include "ui/windows/notes-window-controller.hpp"
 #include "services/tray/tray-service.hpp"
 #include "ui/windows/launcher-window.hpp"
 #include "ui/windows/onboarding-window.hpp"
 #include "utils.hpp"
-#include "vicinae.hpp"
+#include "macrolight.hpp"
 #include "generated/version.h"
 #include <filesystem>
 #include <QGuiApplication>
 #include <QPointer>
 #include <QQuickWindow>
 #include <QString>
-#include <QTranslator>
 #include <qlockfile.h>
 #include <qlogging.h>
 #include <QtQuickControls2/QQuickStyle>
@@ -125,18 +122,6 @@ private:
   ApplicationContext &m_ctx;
 };
 
-static void installTranslators(const std::optional<std::string> &language) {
-  const bool useSystem = !language || *language == "system";
-  const QLocale locale = useSystem ? QLocale::system() : QLocale(QString::fromStdString(*language));
-
-  static QTranslator appTranslator;
-  if (appTranslator.load(locale, QStringLiteral("vicinae"), QStringLiteral("_"), QStringLiteral(":/i18n"))) {
-    QCoreApplication::installTranslator(&appTranslator);
-  } else if (!useSystem) {
-    qWarning() << "No translation catalog for configured language" << QString::fromStdString(*language);
-  }
-}
-
 static void applyTextRenderingMode(const config::FontConfig &fontConfig) {
   if (fontConfig.rendering == "qt") {
     QQuickWindow::setTextRenderType(QQuickWindow::QtTextRendering);
@@ -162,8 +147,8 @@ static QFont resolveAppFont(const config::FontConfig &fontConfig) {
 }
 
 int startServer(const ServerLaunchOptions &launchOpts) {
-  vicinae::log::installMessageHandler();
-  vicinae::log::openFile(vicinae::logFilePath());
+  macrolight::log::installMessageHandler();
+  macrolight::log::openFile(macrolight::logFilePath());
 
   // Cheap single-instance probe before building any Qt state. macOS spawns
   // a fresh process on every `open` of the .app; without this guard, each
@@ -205,7 +190,7 @@ int startServer(const ServerLaunchOptions &launchOpts) {
   Omnicast::ensureDirectories();
 
 #ifdef AUTO_ENABLE_AUTOSTART
-  vicinae::macos::registerLoginItemOnce();
+  macrolight::macos::registerLoginItemOnce();
 #endif
 
   ServiceRegistry serviceRegistry;
@@ -216,8 +201,6 @@ int startServer(const ServerLaunchOptions &launchOpts) {
     auto configService = std::make_unique<config::Manager>(m_config);
     auto currentConfig = configService->value();
 
-    installTranslators(currentConfig.language);
-
     // API keys, chats and dictations live in there, and aren't encrypted unless the user asked for it.
     std::error_code permissionsError;
     std::filesystem::create_directories(Omnicast::dataDir(), permissionsError);
@@ -226,12 +209,11 @@ int startServer(const ServerLaunchOptions &launchOpts) {
     if (permissionsError)
       qWarning() << "Failed to restrict the data directory:" << permissionsError.message();
 
-    const auto vicinaeDbPath = Omnicast::dataDir() / "macrolight.db";
+    const auto macrolightDbPath = Omnicast::dataDir() / "macrolight.db";
     const auto clipboardDbPath = Omnicast::dataDir() / "clipboard.db";
-    const auto notesDirectory = Omnicast::dataDir() / "notes";
-    auto keys = db::prepareEncryption(currentConfig.encryptSensitiveData, {vicinaeDbPath, clipboardDbPath});
+    auto keys = db::prepareEncryption(currentConfig.encryptSensitiveData, {macrolightDbPath, clipboardDbPath});
 
-    auto omniDb = std::make_unique<OmniDatabase>(vicinaeDbPath, keys.database);
+    auto omniDb = std::make_unique<OmniDatabase>(macrolightDbPath, keys.database);
     auto localStorage = std::make_unique<LocalStorageService>(*omniDb);
     auto extensionManager = std::make_unique<ExtensionManager>();
     auto windowManager = std::make_unique<WindowManager>();
@@ -264,7 +246,6 @@ int startServer(const ServerLaunchOptions &launchOpts) {
     auto fileService = std::make_unique<FileService>();
     auto oauthService = std::make_unique<OAuthService>(*omniDb);
     auto extensionRegistry = std::make_unique<ExtensionRegistry>(*localStorage);
-    auto raycastStore = std::make_unique<RaycastStoreService>();
 
 #ifdef HAS_TYPESCRIPT_EXTENSIONS
     if (!launchOpts.noExtensionRuntime) {
@@ -299,7 +280,6 @@ int startServer(const ServerLaunchOptions &launchOpts) {
     registry->setFontService(std::move(fontService));
     registry->setScreenshots(std::make_unique<ScreenshotService>());
     registry->setGlyphService(std::move(glyphService));
-    registry->setRaycastStore(std::move(raycastStore));
     registry->setExtensionRegistry(std::move(extensionRegistry));
     registry->setOAuthService(std::move(oauthService));
     registry->setPowerManager(std::make_unique<PowerManager>());
@@ -328,9 +308,6 @@ int startServer(const ServerLaunchOptions &launchOpts) {
     registry->setAI(std::move(ai));
     registry->setAiBackgroundQueue(std::move(aiBackgroundQueue));
     registry->setAiCommands(std::make_unique<AiCommandStore>(Omnicast::dataDir() / "ai-commands.json"));
-    registry->setNotes(std::make_unique<Notes::Store>(
-        notesDirectory, readPreferences<Notes::Preferences>(
-                            currentConfig.providerPreferences("notes").value_or(PreferenceValues{}))));
     registry->setConversations(
         std::make_unique<AI::ConversationStore>(Omnicast::dataDir() / "conversations"));
     QObject::connect(registry->conversations(), &AI::ConversationStore::errorOccurred,
@@ -408,7 +385,6 @@ int startServer(const ServerLaunchOptions &launchOpts) {
   ctx.services = ServiceRegistry::instance();
   ctx.chat = std::make_unique<ChatWindowController>(ctx);
   ctx.aiCommands = std::make_unique<AiCommandRunner>(ctx);
-  ctx.notes = std::make_unique<NotesWindowManager>(ctx);
 
   IpcCommandServer commandServer(&ctx);
 
@@ -450,7 +426,7 @@ int startServer(const ServerLaunchOptions &launchOpts) {
 
   auto tray = createTrayService();
   if (tray) {
-    tray->setVersion(QStringLiteral(VICINAE_GIT_TAG " [" VICINAE_GIT_COMMIT_HASH "]"));
+    tray->setVersion(QStringLiteral(MACROLIGHT_GIT_TAG " [" MACROLIGHT_GIT_COMMIT_HASH "]"));
     QObject::connect(tray.get(), &TrayService::toggleRequested, [&ctx]() { ctx.navigation->toggleWindow(); });
     QObject::connect(tray.get(), &TrayService::openSettingsRequested, [&ctx](const QString &tab) {
       if (tab.isEmpty()) {

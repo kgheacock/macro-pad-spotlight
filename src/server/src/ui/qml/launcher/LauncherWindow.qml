@@ -5,7 +5,7 @@ import QtQuick.Layouts
 import QtQuick.Controls
 import QtQuick.Effects
 import QtQuick.Shapes
-import Vicinae
+import MacroLight
 
 LauncherWindowBase {
     id: root

@@ -1,6 +1,6 @@
 #include "extension-registry.hpp"
 #include "services/local-storage/local-storage-service.hpp"
-#include "vicinae.hpp"
+#include "macrolight.hpp"
 #include <QJsonArray>
 #include "services/extension-registry/extension-registry.hpp"
 #include "zip/unzip.hpp"
@@ -27,7 +27,7 @@ ExtensionRegistry::ExtensionRegistry(LocalStorageService &storage) : m_storage(s
   }
 
   // XXX: we currently do not support removing extensions by filesystem removal
-  // An extension should be removed from within Vicinae directly so that other cleanup tasks
+  // An extension should be removed from within MacroLight directly so that other cleanup tasks
   // can be performed.
   connect(m_watcher, &QFileSystemWatcher::directoryChanged, this, [this]() { m_rescanDebounce.start(); });
   connect(&m_rescanDebounce, &QTimer::timeout, this, [this]() { requestScan(); });
