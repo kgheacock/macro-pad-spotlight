@@ -246,7 +246,7 @@ bool MacAppDatabase::launchTerminalCommand(const std::vector<QString> &cmdline,
 
   fs::path const scriptPath =
       fs::path(QString::fromNSString(NSTemporaryDirectory()).toStdString()) /
-      (QString("vicinae-%1.command").arg(QString::fromNSString([[NSUUID UUID] UUIDString])).toStdString());
+      (QString("macrolight-%1.command").arg(QString::fromNSString([[NSUUID UUID] UUIDString])).toStdString());
 
   {
     std::ofstream ofs(scriptPath);

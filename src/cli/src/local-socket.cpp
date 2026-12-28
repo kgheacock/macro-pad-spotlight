@@ -1,72 +1,14 @@
 #include "local-socket.hpp"
 #include <format>
 
-#ifdef _WIN32
-#include <windows.h>
-#else
 #include <cerrno>
 #include <cstring>
 #include <sys/socket.h>
 #include <sys/un.h>
 #include <unistd.h>
-#endif
 
 namespace cli {
 
-#ifdef _WIN32
-
-std::expected<LocalSocket, std::string> LocalSocket::connect(const std::string &name) {
-  std::string pipe = "\\\\.\\pipe\\" + name;
-  HANDLE h = CreateFileA(pipe.c_str(), GENERIC_READ | GENERIC_WRITE, 0, nullptr, OPEN_EXISTING, 0, nullptr);
-
-  if (h == INVALID_HANDLE_VALUE)
-    return std::unexpected(std::format("Failed to connect to {}: error {}", pipe, GetLastError()));
-
-  return LocalSocket(h);
-}
-
-LocalSocket::~LocalSocket() {
-  if (m_handle != INVALID_HANDLE_VALUE && m_handle != nullptr) CloseHandle(m_handle);
-}
-
-LocalSocket::LocalSocket(LocalSocket &&other) noexcept : m_handle(other.m_handle) {
-  other.m_handle = INVALID_HANDLE_VALUE;
-}
-
-LocalSocket &LocalSocket::operator=(LocalSocket &&other) noexcept {
-  if (this != &other) {
-    if (m_handle != INVALID_HANDLE_VALUE && m_handle != nullptr) CloseHandle(m_handle);
-    m_handle = other.m_handle;
-    other.m_handle = INVALID_HANDLE_VALUE;
-  }
-  return *this;
-}
-
-bool LocalSocket::writeAll(const void *data, size_t n) {
-  const char *p = static_cast<const char *>(data);
-  size_t total = 0;
-  while (total < n) {
-    DWORD written = 0;
-    if (!WriteFile(m_handle, p + total, static_cast<DWORD>(n - total), &written, nullptr) || written == 0)
-      return false;
-    total += written;
-  }
-  return true;
-}
-
-bool LocalSocket::readAll(void *data, size_t n) {
-  char *p = static_cast<char *>(data);
-  size_t total = 0;
-  while (total < n) {
-    DWORD read = 0;
-    if (!ReadFile(m_handle, p + total, static_cast<DWORD>(n - total), &read, nullptr) || read == 0)
-      return false;
-    total += read;
-  }
-  return true;
-}
-
-#else
 
 std::expected<LocalSocket, std::string> LocalSocket::connect(const std::string &name) {
   int const fd = socket(AF_UNIX, SOCK_STREAM, 0);
@@ -120,6 +62,5 @@ bool LocalSocket::readAll(void *data, size_t n) {
   return true;
 }
 
-#endif
 
 } // namespace cli

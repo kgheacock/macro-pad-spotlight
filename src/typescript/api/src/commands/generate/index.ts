@@ -106,7 +106,7 @@ export default async function tool(input: Input) {
 	return { query: input.query };
 }
 
-// To ask the user before the tool runs, import \`Tool\` from "@vicinae/api" and export:
+// To ask the user before the tool runs, import \`Tool\` from "@macrolight/api" and export:
 //
 // export const confirmation: Tool.Confirmation<Input> = async (input) => ({
 // 	message: \`Run with "\${input.query}"?\`,
@@ -196,7 +196,7 @@ const generate: CommandDef = {
 		title: {
 			short: "t",
 			description:
-				"Title shown in the Vicinae UI. Prompted for, or derived from the name.",
+				"Title shown in the MacroLight UI. Prompted for, or derived from the name.",
 		},
 		description: {
 			short: "d",

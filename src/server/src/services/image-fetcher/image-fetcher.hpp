@@ -1,5 +1,5 @@
 #pragma once
-#include "vicinae.hpp"
+#include "macrolight.hpp"
 #include <qmetacontainer.h>
 #include <qnetworkaccessmanager.h>
 #include <qnetworkdiskcache.h>

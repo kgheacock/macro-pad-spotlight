@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Shapes
-import Vicinae
+import MacroLight
 
 Shape {
     id: root

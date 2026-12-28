@@ -1,7 +1,7 @@
 pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Layouts
-import Vicinae
+import MacroLight
 
 /// Displays key-value metadata rows with labels left-aligned and values right-aligned.
 /// Each entry in `model` is an object with a `type` field:

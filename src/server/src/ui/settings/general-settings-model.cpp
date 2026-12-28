@@ -7,9 +7,6 @@
 #include "theme/theme-file.hpp"
 #include "favicon/favicon-service.hpp"
 #include "services/font-service/font-service.hpp"
-#ifdef Q_OS_LINUX
-#include "internal/icon-theme-db/icon-theme-db.hpp"
-#endif
 #include <array>
 #include <QDirIterator>
 #include <QGuiApplication>
@@ -21,7 +18,6 @@ GeneralSettingsModel::GeneralSettingsModel(QObject *parent) : QObject(parent) {
   m_fontModel.setSections(fontItems());
   m_faviconServiceModel.setSections(faviconServiceItems());
   m_keybindingSchemeModel.setSections(keybindingSchemeItems());
-  m_languageModel.setSections(languageItems());
   m_popToRootModel.setSections(popToRootItems());
   refreshDynamicModels();
 
@@ -80,11 +76,6 @@ void GeneralSettingsModel::setWrapNavigation(bool v) { cfgManager().mergeWithUse
 bool GeneralSettingsModel::encryptSensitiveData() const { return cfg().encryptSensitiveData; }
 void GeneralSettingsModel::setEncryptSensitiveData(bool v) {
   cfgManager().mergeWithUser({.encryptSensitiveData = v});
-}
-
-bool GeneralSettingsModel::telemetrySystemInfo() const { return cfg().telemetry.systemInfo; }
-void GeneralSettingsModel::setTelemetrySystemInfo(bool v) {
-  cfgManager().mergeWithUser({.telemetry = config::Partial<config::TelemetryConfig>{.systemInfo = v}});
 }
 
 bool GeneralSettingsModel::layerShellEnabled() const { return cfg().launcherWindow.layerShell.enabled; }
@@ -201,9 +192,7 @@ static QVariantList wrapSection(const QString &title, const QVariantList &items)
 
 QVariantList GeneralSettingsModel::windowMaterialItems() const {
   QVariantList items;
-#ifdef Q_OS_MACOS
   items.append(makeDropdownItem(QStringLiteral("auto"), tr("Automatic")));
-#endif
   items.append(makeDropdownItem(QStringLiteral("none"), tr("None")));
   items.append(makeDropdownItem(QStringLiteral("blur"), tr("Blurred")));
   if (platform::supports(platform::Capability::LiquidGlass))
@@ -212,10 +201,8 @@ QVariantList GeneralSettingsModel::windowMaterialItems() const {
 }
 
 QVariant GeneralSettingsModel::currentWindowMaterial() const {
-#ifdef Q_OS_MACOS
   if (cfg().launcherWindow.material == "auto")
     return makeDropdownItem(QStringLiteral("auto"), tr("Automatic"));
-#endif
   auto id = QString::fromStdString(
       cfg().launcherWindow.resolvedMaterial(platform::supports(platform::Capability::LiquidGlass),
                                             platform::supports(platform::Capability::WindowMaterial)));
@@ -232,7 +219,7 @@ QVariantList GeneralSettingsModel::themeItems() const {
   QVariantList items;
   for (const auto &theme : ThemeService::instance().themes()) {
     auto iconUrl = theme->icon() ? ImageURL::local(QString::fromStdString(theme->icon()->string()))
-                                 : ImageURL::builtin(BuiltinIcon::Vicinae);
+                                 : ImageURL::builtin(BuiltinIcon::MacroLight);
     items.append(makeDropdownItem(theme->id(), theme->name(), qml::imageSourceFor(iconUrl)));
   }
   return wrapSection(tr("Themes"), items);
@@ -243,7 +230,7 @@ QVariant GeneralSettingsModel::currentTheme() const {
   auto *theme = ThemeService::instance().findTheme(id);
   if (!theme) return makeDropdownItem(id, id);
   auto iconUrl = theme->icon() ? ImageURL::local(QString::fromStdString(theme->icon()->string()))
-                               : ImageURL::builtin(BuiltinIcon::Vicinae);
+                               : ImageURL::builtin(BuiltinIcon::MacroLight);
   return makeDropdownItem(id, theme->name(), qml::imageSourceFor(iconUrl));
 }
 
@@ -263,12 +250,6 @@ QVariant GeneralSettingsModel::currentFont() const {
 
 QVariantList GeneralSettingsModel::iconThemeItems() const {
   QVariantList items;
-#ifdef Q_OS_LINUX
-  IconThemeDatabase const db;
-  for (const auto &theme : db.themes()) {
-    items.append(makeDropdownItem(theme.name, theme.name));
-  }
-#endif
   return wrapSection(tr("Icon Themes"), items);
 }
 
@@ -329,49 +310,6 @@ void GeneralSettingsModel::selectFaviconService(const QString &id) {
 
 void GeneralSettingsModel::selectKeybindingScheme(const QString &id) {
   cfgManager().mergeWithUser({.keybinding = id.toStdString()});
-}
-
-static QString languageDisplayName(const QString &code) {
-  QString name = QLocale(code).nativeLanguageName();
-  if (name.isEmpty()) return code;
-  name[0] = name.at(0).toUpper();
-  return name;
-}
-
-QVariantList GeneralSettingsModel::languageItems() const {
-  QStringList codes;
-  QDirIterator it(QStringLiteral(":/i18n"), {QStringLiteral("vicinae_*.qm")});
-  while (it.hasNext()) {
-    it.next();
-    codes.append(it.fileInfo().baseName().sliced(QStringLiteral("vicinae_").size()));
-  }
-  codes.sort();
-
-  QVariantList items;
-  items.append(makeDropdownItem(QStringLiteral("system"), tr("System default")));
-  for (const auto &code : codes) {
-    items.append(makeDropdownItem(code, languageDisplayName(code)));
-  }
-  return wrapSection(tr("Languages"), items);
-}
-
-QVariant GeneralSettingsModel::currentLanguage() const {
-  const auto &language = cfg().language;
-  if (!language || *language == "system") {
-    return makeDropdownItem(QStringLiteral("system"), tr("System default"));
-  }
-  auto code = QString::fromStdString(*language);
-  return makeDropdownItem(code, languageDisplayName(code));
-}
-
-void GeneralSettingsModel::selectLanguage(const QString &id) {
-  cfgManager().updateUser([&](config::Partial<config::ConfigValue> &value) {
-    if (id == QStringLiteral("system")) {
-      value.language = "system";
-    } else {
-      value.language = id.toStdString();
-    }
-  });
 }
 
 static constexpr auto POP_TO_ROOT_TIMEOUTS = std::to_array({5, 15, 30, 60, 90});

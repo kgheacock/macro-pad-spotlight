@@ -1,6 +1,6 @@
 pragma ComponentBehavior: Bound
 import QtQuick
-import Vicinae
+import MacroLight
 
 OnboardingWindow {
     backgroundColor: MaterialColorsMacOS.tint(Theme.background, 0.9)

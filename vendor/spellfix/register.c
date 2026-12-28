@@ -11,7 +11,7 @@
 #include "spellfix.c"
 
 /* Matches the sqlite3_auto_extension entry signature. */
-int vicinaeSpellfixInit(sqlite3 *db, char **pzErrMsg, const void *pApiUnused) {
+int macrolightSpellfixInit(sqlite3 *db, char **pzErrMsg, const void *pApiUnused) {
   (void)pApiUnused;
   return sqlite3_spellfix_init(db, pzErrMsg, 0);
 }

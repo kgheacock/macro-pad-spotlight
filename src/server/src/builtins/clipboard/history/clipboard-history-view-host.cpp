@@ -6,7 +6,7 @@
 #include "services/clipboard/clipboard-service.hpp"
 #include "services/paste/paste-service.hpp"
 #include "utils/utils.hpp"
-#include "vicinae.hpp"
+#include "macrolight.hpp"
 #include <QCoreApplication>
 #include <QDateTime>
 #include <QDir>
@@ -238,7 +238,7 @@ void ClipboardHistoryViewHost::loadDetail(const ClipboardHistoryEntry &entry) {
     case ClipboardService::OfferDecryptionError::DecryptionFailed:
       m_detailErrorTitle = tr("Decryption failed");
       m_detailErrorDescription =
-          tr("Vicinae could not decrypt the data for this selection. It was most likely encrypted "
+          tr("MacroLight could not decrypt the data for this selection. It was most likely encrypted "
              "with a different key and cannot be recovered. You can remove this entry from the "
              "history.");
       break;

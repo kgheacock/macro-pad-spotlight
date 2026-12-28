@@ -1,6 +1,4 @@
-#include "builtins/notes/notes-extension.hpp"
 #include "command/command-database.hpp"
-#include "builtins/browser/browser-extension.hpp"
 #include "builtins/clipboard/clipboard-extension.hpp"
 #include "builtins/calculator/calculator-extension.hpp"
 #include "builtins/file/file-extension.hpp"
@@ -14,9 +12,8 @@
 #include "builtins/snippet/snippet-extension.hpp"
 #include "builtins/theme/theme-extension.hpp"
 #include "builtins/developer/developer-extension.hpp"
-#include "builtins/raycast/raycast-compat-extension.hpp"
 #include "builtins/wm/wm-extension.hpp"
-#include "builtins/vicinae/vicinae-extension.hpp"
+#include "builtins/macrolight/macrolight-extension.hpp"
 #include "builtins/system/system-extension.hpp"
 #include "builtins/ai/ai-extension.hpp"
 #include "builtins/dictation/dictation-extension.hpp"
@@ -39,12 +36,8 @@ CommandDatabase::CommandDatabase(const ServiceRegistry &services) {
   registerRepository<ClipboardExtension>();
   registerRepository<FileExtension>();
   registerRepository<PowerManagementExtension>();
-  registerRepository<BrowserExtension>();
 
-#ifdef HAS_TYPESCRIPT_EXTENSIONS
-  registerRepository<RaycastCompatExtension>();
-#endif
-  registerRepository<VicinaeExtension>();
+  registerRepository<MacroLightExtension>();
   registerRepository<CalculatorExtension>();
   registerRepository<ShortcutExtension>();
 
@@ -52,7 +45,6 @@ CommandDatabase::CommandDatabase(const ServiceRegistry &services) {
 
   registerRepository<ThemeExtension>();
   registerRepository<FontExtension>();
-  registerRepository<NotesExtension>();
   if (services.screenshots()->isAvailable()) registerRepository<ScreenshotsExtension>();
   registerRepository<DeveloperExtension>();
 
@@ -67,7 +59,5 @@ CommandDatabase::CommandDatabase(const ServiceRegistry &services) {
 
   registerRepository<MediaExtension>();
 
-#ifdef Q_OS_UNIX
   registerRepository<SystemExtension>();
-#endif
 }

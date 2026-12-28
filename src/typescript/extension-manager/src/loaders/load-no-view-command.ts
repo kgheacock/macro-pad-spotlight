@@ -1,4 +1,4 @@
-import { environment, type LaunchProps } from "@vicinae/api";
+import { environment, type LaunchProps } from "@macrolight/api";
 import type { LaunchEventData } from "../proto/extension-manager";
 import { pathToFileURL } from "node:url";
 

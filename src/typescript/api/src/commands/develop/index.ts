@@ -19,7 +19,7 @@ import {
 	extensionDataDir,
 	extensionInternalSupportDir,
 } from "../../utils/utils.js";
-import { VicinaeClient } from "../../utils/vicinae.js";
+import { MacroLightClient } from "../../utils/macrolight.js";
 
 const develop: CommandDef = {
 	description: "Start an extension development session",
@@ -57,7 +57,7 @@ const develop: CommandDef = {
 		};
 
 		let manifest = parseManifest();
-		const vicinae = new VicinaeClient();
+		const macrolight = new MacroLightClient();
 
 		logger.logInfo("Generating extension types...");
 		updateExtensionTypes(manifest, target);
@@ -129,10 +129,10 @@ const develop: CommandDef = {
 		};
 
 		try {
-			await vicinae.ping();
+			await macrolight.ping();
 		} catch (error) {
 			console.error(
-				`Failed to ping vicinae\n`,
+				`Failed to ping MacroLight\n`,
 				error instanceof Error ? error.message : error,
 			);
 			return;
@@ -144,7 +144,7 @@ const develop: CommandDef = {
 				await build(extensionDir);
 				const time = performance.now() - start;
 				logger.logReady(`Extension built in ${Math.round(time)}ms 🚀`);
-				await vicinae.refreshDevSession(id).catch((error: unknown) => {
+				await macrolight.refreshDevSession(id).catch((error: unknown) => {
 					logger.logError(
 						`Failed to refresh dev session: ${error instanceof Error ? error.message : error}`,
 					);
@@ -195,14 +195,14 @@ const develop: CommandDef = {
 
 		process.on("SIGINT", async () => {
 			logger.logInfo("Shutting down...");
-			await vicinae.stopDevSession(id).catch(() => {});
+			await macrolight.stopDevSession(id).catch(() => {});
 			process.exit(0);
 		});
 
 		try {
-			await vicinae.startDevSession(id);
+			await macrolight.startDevSession(id);
 		} catch (error) {
-			console.error(`Failed to invoke vicinae`, error);
+			console.error(`Failed to invoke macrolight`, error);
 			return;
 		}
 

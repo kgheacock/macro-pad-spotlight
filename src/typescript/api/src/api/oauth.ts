@@ -328,7 +328,7 @@ export class PKCEClient {
 				flavor: "release",
 				id: randomUUID(),
 				providerName: this.providerName,
-				scheme: "vicinae",
+				scheme: "macrolight",
 			}),
 		).toString("base64url");
 		const redirectURI = this.getRedirectURI();

@@ -1,7 +1,7 @@
 #pragma once
 #include "ui/views/intro-view-host.hpp"
 #include "command/single-view-command-context.hpp"
-#include "vicinae.hpp"
+#include "macrolight.hpp"
 #include <QCoreApplication>
 
 class MarkdownShowcaseView : public IntroViewHost {
@@ -23,7 +23,7 @@ private:
 
 ##### Heading 5
 
-This is a regular paragraph with **bold text**, *italic text*, and ***bold italic***. Here is some `inline code` and a [link to Vicinae](https://vicinae.com). You can also use ~~strikethrough~~ text.
+This is a regular paragraph with **bold text**, *italic text*, and ***bold italic***. Here is some `inline code` and a [link to MacroLight](https://example.com). You can also use ~~strikethrough~~ text.
 
 Here is a paragraph with a soft
 line break (soft break) and a hard line break below:
@@ -107,7 +107,7 @@ done
 
 ```json
 {
-  "name": "vicinae",
+  "name": "macrolight",
   "version": "1.0.0",
   "features": ["search", "clipboard", "extensions"],
   "config": { "theme": "dark", "fontSize": 14, "enabled": true }
@@ -176,8 +176,6 @@ Just some preformatted text.
 ## Images
 
 [![Pikachu](https://archives.bulbagarden.net/media/upload/thumb/4/4a/0025Pikachu.png/600px-0025Pikachu.png)](https://bulbapedia.bulbagarden.net/wiki/Pikachu)
-
-![HTTP GIF](https://docs.vicinae.com/scripts/full-output-demo.gif)
 
 ---
 

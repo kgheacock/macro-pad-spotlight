@@ -13,13 +13,13 @@
 struct IndexerFileResult {
   std::filesystem::path path;
   double rank;
-  vicinae::FileCategory category = vicinae::FileCategory::Other;
+  macrolight::FileCategory category = macrolight::FileCategory::Other;
   std::optional<std::string> mimeType;
 };
 
 struct IndexerQueryParams {
   int limit = 100;
-  std::optional<vicinae::FileCategory> category;
+  std::optional<macrolight::FileCategory> category;
 };
 
 class AbstractFileIndexer : public QObject {

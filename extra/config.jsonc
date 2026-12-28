@@ -1,5 +1,4 @@
 {
-	"$schema": "https://vicinae.com/schemas/config.json",
 
 	// A list of paths pointed to separate configuration files to source during loading.
 	// Note that values defined in the main configuration file always take precedence over imported
@@ -10,24 +9,15 @@
 		// "./providers.json"
 	],
 
-	// Choose what telemetry to sent to the vicinae central server
-	// We never send personally identifiable information
-	// More details available at https://docs.vicinae.com/telemetry
-	"telemetry": {
-		// Sends system information such as desktop environment, vicinae version, etc...
-		// Only sent once at startup every 24 hours
-		"system_info": true
-	},
-
 	// Input monitoring/injection binary required to handle "paste to active window" actions and snippet expansion.
-	// If disabled, Vicinae will automatically fallback on copy instead of paste, and keyword expansion for snippets will no longer work.
+	// If disabled, MacroLight will automatically fallback on copy instead of paste, and keyword expansion for snippets will no longer work.
 	// Note that conceptually, the input server is not uniquely related to snippets, so disabling snippets will not shutdown the input server process:
 	// only this key can.
 	"input_server": {
 		"enabled": true
 	},
 
-	// Whether to show the Vicinae icon in the system tray.
+	// Whether to show the MacroLight icon in the system tray.
 	"tray": {
 		"enabled": true
 	},
@@ -40,14 +30,14 @@
 	// Whether root search should also search files directly.
 	// File search is performed asynchrounously: files may take an instant to appear after a query is entered.
 	// Turning this on results in an increase in CPU usage when searching.
-	// Note that vicinae has a built-in file search command that can be used to perform file search in isolation, accompanied with
+	// Note that MacroLight has a built-in file search command that can be used to perform file search in isolation, accompanied with
 	// rich content preview. This should be more than enough for most users.
 	"search_files_in_root": false,
 
 	// activate list and grid items with only one click
 	"activate_on_single_click": false,
 
-	// What vicinae should do when the "escape" key is pressed
+	// What MacroLight should do when the "escape" key is pressed
 	// Supports "navigate_back" or "close_window"
 	"escape_key_behavior": "navigate_back",
 
@@ -81,33 +71,33 @@
 		// Text rendering backend used by Qt Quick text.
 		// "native": uses the platform rasterizer (CoreText/DirectWrite/fontconfig), matching how other apps on the system render text
 		// "qt": uses Qt distance-field rendering (typically better performance for heavy scaling/animation)
-		// NOTE: if unspecified, Vicinae picks the best backend for the current platform:
+		// NOTE: if unspecified, MacroLight picks the best backend for the current platform:
 		// "native" on macOS and Windows, "qt" on Linux (native rendering degrades under fractional scaling).
 		// "rendering": "qt",
 
-		// The font family to use for the general vicinae UI.
+		// The font family to use for the general MacroLight UI.
 		// "auto" (recommended): uses the bundled Inter font
 		// "system": uses the system/platform default font
 		// Or specify any font family name (e.g. "Fira Sans")
 		"normal": {
 			"family": "auto"
 			// The point size of the font (unlike pixel size, the point size scales with resolution)
-			// NOTE: if unspecified, Vicinae will pick the best point size for the current platform (there is no one size fits all)
+			// NOTE: if unspecified, MacroLight will pick the best point size for the current platform (there is no one size fits all)
 			// Therefore, it is recommended to leave this unset unless you really want a custom font size.
 			// "size": 10.5
 		}
 	},
 
-	// The general vicinae theme as well as the system icon theme (used for applications and file icons) can be customized
+	// The general MacroLight theme as well as the system icon theme (used for applications and file icons) can be customized
 	// according to the system appearance.
-	// When editing the current theme through the vicinae GUI, it will modify the value that maps to the current system appearance.
+	// When editing the current theme through the MacroLight GUI, it will modify the value that maps to the current system appearance.
 	"theme": {
 		"light": {
-			"name": "vicinae-light",
+			"name": "macrolight-light",
 			"icon_theme": "auto"
 		},
 		"dark": {
-			"name": "vicinae-dark",
+			"name": "macrolight-dark",
 			"icon_theme": "auto"
 		}
 	},
@@ -144,7 +134,7 @@
 			"interval": 60
 		},
 
-		// Client-side decorations are Linux-only: vicinae draws its own border and shadow instead of
+		// Client-side decorations are Linux-only: MacroLight draws its own border and shadow instead of
 		// letting the compositor decorate the window. You can turn them off to let your compositor draw
 		// the rounded borders and such. This usually gives better results, but is more complicated to
 		// setup, if at all possible.
@@ -161,13 +151,13 @@
 			"shadow_size": 12
 		},
 
-		// In compact mode, vicinae only shows a search bar in the root search if no query is entered, only expanding to its full size when searching.
-		// WARNING: on Linux, compact mode works best when vicinae is rendered as a layer surface (the default if available), as opposed to a regular floating window.
+		// In compact mode, MacroLight only shows a search bar in the root search if no query is entered, only expanding to its full size when searching.
+		// WARNING: on Linux, compact mode works best when MacroLight is rendered as a layer surface (the default if available), as opposed to a regular floating window.
 		"compact_mode": {
 			"enabled": false
 		},
 
-		// The vicinae UI is designed to work best at the default size. If you change this it is highly recommended
+		// The MacroLight UI is designed to work best at the default size. If you change this it is highly recommended
 		// that you preserve a similar aspect ratio.
 		"size": {
 			"width": 770,
@@ -175,7 +165,7 @@
 		},
 
 		// EXPERIMENTAL - X11 ONLY!
-		// The name of the screen (as provided by a tool like xrandr) on which the vicinae window
+		// The name of the screen (as provided by a tool like xrandr) on which the MacroLight window
 		// needs to be shown.
 		// e.g "eDP1", "DP-1"
 		"screen": "auto",
@@ -191,12 +181,12 @@
 
 			// either 'overlay' or 'top'.
 			// Other layers are not supported as they are unsuitable for a launcher.
-			// 'top' is recommended as using 'overlay' will make the vicinae window appear on top of IME popovers in some scenarios.
+			// 'top' is recommended as using 'overlay' will make the MacroLight window appear on top of IME popovers in some scenarios.
 			"layer": "top" 
 		}
 	},
 	
-	// Shortcuts that work system-wide, even when the vicinae window is closed.
+	// Shortcuts that work system-wide, even when the MacroLight window is closed.
 	"global_shortcuts": {
 		// The shortcut used to toggle the launcher window.
 		// Defaults to "alt+space" on macOS and Windows, "super+control+space" elsewhere.
@@ -254,7 +244,7 @@
 		"files:search"
 	],
 
-	// Every item that can be activated from the vicinae root search is referred as an entrypoint, or sometimes, in the case of extensions, as a "command".
+	// Every item that can be activated from the MacroLight root search is referred as an entrypoint, or sometimes, in the case of extensions, as a "command".
 	// Entrypoints are always grouped under a provider.
 	// e,g applications entrypoints are all grouped under the "applications" provider
 	//

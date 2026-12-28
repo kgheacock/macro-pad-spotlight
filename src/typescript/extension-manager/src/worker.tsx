@@ -7,7 +7,7 @@ import {
 	LaunchType,
 	Wallpaper,
 	WindowManagement,
-} from "@vicinae/api";
+} from "@macrolight/api";
 import { callbackManager } from "./callback";
 import { globalState } from "./globals";
 import loadNoView from "./loaders/load-no-view-command";
@@ -103,7 +103,7 @@ const loadEnviron = (
 		appearance: "dark",
 		canAccess: (api: unknown) => {
 			if (api === WindowManagement) return data.capabilities.windowManagement;
-			if (api === BrowserExtension) return data.capabilities.browserExtension;
+			if (api === BrowserExtension) return false;
 			if (api === Wallpaper) return data.capabilities.wallpaper;
 			if (api === FileSearch) return data.capabilities.fileSearch;
 			if (api === AI) return true;
@@ -119,9 +119,9 @@ const loadEnviron = (
 		launchType: mapLaunchType(data.launch_type),
 		extensionName: data.extension_name,
 		ownerOrAuthorName: data.owner_or_author_name,
-		vicinaeVersion: {
-			tag: process.env.VICINAE_VERSION ?? "unknown",
-			commit: process.env.VICINAE_COMMIT ?? "unknown",
+		macrolightVersion: {
+			tag: process.env.MACROLIGHT_VERSION ?? "unknown",
+			commit: process.env.MACROLIGHT_COMMIT ?? "unknown",
 		},
 		isRaycast: data.is_raycast,
 	});

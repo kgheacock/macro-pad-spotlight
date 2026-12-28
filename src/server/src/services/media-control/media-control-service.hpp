@@ -4,15 +4,7 @@
 #include <utility>
 #include "services/audio-control/audio-control-service.hpp"
 #include "services/media-control/abstract-media-control.hpp"
-#ifdef Q_OS_LINUX
-#include "services/media-control/mpris/mpris-media-control.hpp"
-#elif defined(Q_OS_WIN)
-#include "services/media-control/windows/windows-media-control.hpp"
-#elif defined(Q_OS_MACOS)
 #include "services/media-control/macos/mediaremote-media-control.hpp"
-#else
-#include "services/media-control/dummy-media-control.hpp"
-#endif
 
 class MediaControlService {
 public:
@@ -70,15 +62,7 @@ public:
   AbstractMediaControl *provider() const { return m_backend.get(); }
 
   explicit MediaControlService(AudioControlService &audio) : m_audio(audio) {
-#ifdef Q_OS_LINUX
-    m_backend = std::make_unique<MprisMediaControl>();
-#elifdef Q_OS_WIN
-    m_backend = std::make_unique<WindowsMediaControl>();
-#elifdef Q_OS_MACOS
     m_backend = std::make_unique<MediaRemoteMediaControl>();
-#else
-    m_backend = std::make_unique<DummyMediaControl>();
-#endif
   }
 
   bool available() const { return m_backend->id() != "dummy" && m_backend->operational(); }

@@ -1,7 +1,7 @@
 pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Layouts
-import Vicinae
+import MacroLight
 
 // Grouped "inset card" container for settings rows.
 SourceBlendRect {

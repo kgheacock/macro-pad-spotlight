@@ -1,6 +1,6 @@
 pragma Singleton
 import QtQuick
-import Vicinae
+import MacroLight
 
 QtObject {
     function tint(color: color, opacity: real): color {

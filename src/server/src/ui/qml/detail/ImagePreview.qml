@@ -1,6 +1,6 @@
 pragma ComponentBehavior: Bound
 import QtQuick
-import Vicinae
+import MacroLight
 
 Item {
     property alias source: image.source

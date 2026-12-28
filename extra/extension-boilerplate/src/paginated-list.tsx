@@ -1,4 +1,4 @@
-import { List } from "@vicinae/api";
+import { List } from "@macrolight/api";
 import { useEffect, useState } from "react";
 
 const PAGE_SIZE = 30;

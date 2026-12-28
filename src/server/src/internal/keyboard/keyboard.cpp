@@ -151,9 +151,6 @@ static const std::unordered_map<QString, Qt::KeyboardModifier> modifierMap = {
 
 namespace Keyboard {
 
-#ifndef Q_OS_MACOS
-Qt::Key normalizeToLatin(Qt::Key key) { return key; }
-#endif
 
 namespace {
 std::unique_ptr<LayoutResolver> g_layoutResolver;
@@ -269,7 +266,6 @@ struct DisplayTokenSpec {
 };
 
 DisplayTokenSpec modifierToken(Qt::KeyboardModifier modifier) {
-#ifdef Q_OS_MACOS
   // Qt swaps Ctrl/Meta on macOS: ControlModifier == Cmd, MetaModifier == Ctrl.
   switch (modifier) {
   case Qt::ControlModifier:
@@ -283,24 +279,6 @@ DisplayTokenSpec modifierToken(Qt::KeyboardModifier modifier) {
   default:
     return {};
   }
-#else
-  switch (modifier) {
-  case Qt::MetaModifier:
-#ifdef Q_OS_WIN
-    return {.icon = BuiltinIcon::Windows11, .label = QStringLiteral("Win")};
-#else
-    return {.text = QStringLiteral("◈"), .label = QStringLiteral("Super")};
-#endif
-  case Qt::ControlModifier:
-    return {.text = QStringLiteral("Ctrl"), .label = QStringLiteral("Ctrl")};
-  case Qt::AltModifier:
-    return {.text = QStringLiteral("Alt"), .label = QStringLiteral("Alt")};
-  case Qt::ShiftModifier:
-    return {.icon = BuiltinIcon::KeyboardShift, .label = QStringLiteral("Shift")};
-  default:
-    return {};
-  }
-#endif
 }
 
 std::optional<DisplayTokenSpec> keyToken(Qt::Key key) {

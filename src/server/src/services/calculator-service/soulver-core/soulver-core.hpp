@@ -33,10 +33,4 @@ private:
   std::expected<SoulverResult, QString> calculate(const QString &expression) const;
   ABI m_abi;
 
-#ifndef Q_OS_MACOS
-  void loadABI();
-  std::vector<std::filesystem::path> availableResourcePaths() const;
-
-  void *m_dlHandle = nullptr;
-#endif
 };

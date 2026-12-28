@@ -1,7 +1,7 @@
 pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Layouts
-import Vicinae
+import MacroLight
 
 Window {
     id: root
@@ -72,7 +72,7 @@ Window {
     visible: true
     color: "transparent"
     flags: Qt.Window
-    title: qsTr("Welcome to Vicinae")
+    title: qsTr("Welcome to MacroLight")
 
     WindowMaterial.enabled: Config.blurEnabled
     WindowMaterial.radius: 10
@@ -104,7 +104,7 @@ Window {
                         spacing: 8
 
                         ViciImage {
-                            source: Img.icon(BuiltinIcon.Vicinae)
+                            source: Img.icon(BuiltinIcon.MacroLight)
                             Layout.preferredWidth: 72
                             Layout.preferredHeight: 72
                             Layout.alignment: Qt.AlignHCenter
@@ -112,7 +112,7 @@ Window {
                         }
 
                         Text {
-                            text: qsTr("Welcome to Vicinae")
+                            text: qsTr("Welcome to MacroLight")
                             color: Theme.foreground
                             font.pointSize: Theme.regularFontSize + 6
                             font.weight: Font.DemiBold
@@ -150,7 +150,7 @@ Window {
                             }
 
                             Text {
-                                text: qsTr("Vicinae needs additional permissions in order to make the best of your Mac.")
+                                text: qsTr("MacroLight needs additional permissions in order to make the best of your Mac.")
                                 color: Theme.textMuted
                                 font.pointSize: Theme.regularFontSize
                                 wrapMode: Text.Wrap
@@ -242,7 +242,7 @@ Window {
 
                             SettingsRow {
                                 label: qsTr("Global hotkey")
-                                description: root.shortcutsAvailable ? qsTr("Opens the launcher from anywhere.") : qsTr("Bind a key to \"vicinae toggle\"")
+                                description: root.shortcutsAvailable ? qsTr("Opens the launcher from anywhere.") : qsTr("Bind a key to \"macrolight toggle\"")
                                 showSeparator: Onboarding.loginItemSupported
 
                                 ShortcutField {
@@ -255,21 +255,12 @@ Window {
                                     shortcut: Onboarding.generalModel.toggleShortcut
                                     onAccepted: shortcut => Onboarding.generalModel.toggleShortcut = shortcut
                                 }
-
-                                ViciButton {
-                                    visible: !root.shortcutsAvailable
-                                    anchors.right: parent.right
-                                    anchors.verticalCenter: parent.verticalCenter
-                                    text: qsTr("Open Docs")
-                                    variant: "secondary"
-                                    onClicked: Onboarding.openUrl("https://docs.vicinae.com/faq#how-to-set-a-keyboard-shortcut-to-open-vicinae")
-                                }
                             }
 
                             SettingsRow {
                                 visible: Onboarding.loginItemSupported
                                 label: qsTr("Launch at login")
-                                description: qsTr("Starts Vicinae in the background at login.")
+                                description: qsTr("Starts MacroLight in the background at login.")
                                 showSeparator: false
 
                                 SettingsToggle {
@@ -297,7 +288,7 @@ Window {
                         }
 
                         Text {
-                            text: root.shortcutsAvailable ? qsTr("Vicinae is running. Open the launcher with:") : qsTr("Vicinae is running. Bind a key to \"vicinae toggle\" to open it from anywhere.")
+                            text: root.shortcutsAvailable ? qsTr("MacroLight is running. Open the launcher with:") : qsTr("MacroLight is running. Bind a key to \"macrolight toggle\" to open it from anywhere.")
                             color: Theme.textMuted
                             font.pointSize: Theme.regularFontSize
                             wrapMode: Text.Wrap
@@ -314,7 +305,7 @@ Window {
                         }
 
                         Text {
-                            text: qsTr("Vicinae is open source software.")
+                            text: qsTr("MacroLight is open source software.")
                             color: Theme.textMuted
                             font.pointSize: Theme.smallerFontSize
                             wrapMode: Text.Wrap
@@ -330,13 +321,7 @@ Window {
                             ViciButton {
                                 text: "GitHub"
                                 variant: "secondary"
-                                onClicked: Onboarding.openUrl("https://github.com/vicinaehq/vicinae")
-                            }
-
-                            ViciButton {
-                                text: qsTr("Sponsor")
-                                variant: "secondary"
-                                onClicked: Onboarding.openUrl("https://github.com/sponsors/vicinaehq")
+                                onClicked: Onboarding.openUrl("https://github.com/kgheacock/macro-pad-spotlight")
                             }
                         }
                     }

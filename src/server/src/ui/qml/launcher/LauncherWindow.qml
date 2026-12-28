@@ -5,7 +5,7 @@ import QtQuick.Layouts
 import QtQuick.Controls
 import QtQuick.Effects
 import QtQuick.Shapes
-import Vicinae
+import MacroLight
 
 LauncherWindowBase {
     id: root
@@ -49,7 +49,7 @@ LauncherWindowBase {
     maximumWidth: root._w + 2 * shadowPadding
     minimumHeight: expandedHeight
     maximumHeight: expandedHeight
-    title: qsTr("Vicinae Launcher")
+    title: qsTr("MacroLight Launcher")
     flags: Qt.FramelessWindowHint | Qt.WindowStaysOnTopHint
     color: "transparent"
     visible: false

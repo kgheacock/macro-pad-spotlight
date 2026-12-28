@@ -14,9 +14,9 @@ class PasteService : public QObject {
 
 public:
   enum class Target : std::uint8_t {
-    // A Vicinae window is giving up focus, paste where it lands.
+    // A MacroLight window is giving up focus, paste where it lands.
     FocusHandoff,
-    // Paste into whatever has focus now, Vicinae windows included.
+    // Paste into whatever has focus now, MacroLight windows included.
     CurrentFocus,
   };
 
@@ -26,7 +26,7 @@ public:
   bool pasteContent(const Clipboard::Content &content, const Clipboard::CopyOptions options = {},
                     Target target = Target::FocusHandoff);
   // Set on our own windows that are valid paste targets, unlike the launcher.
-  static constexpr auto PASTE_TARGET_PROPERTY = "vicinaePasteTarget";
+  static constexpr auto PASTE_TARGET_PROPERTY = "macrolightPasteTarget";
 
   bool supportsPaste() const;
 

@@ -6,13 +6,8 @@
 #include <array>
 #include <utility>
 
-#ifdef Q_OS_MACOS
 bool macosLiquidGlassAvailable();
-#endif
 
-#ifdef Q_OS_WIN
-bool windowsAcrylicSupported();
-#endif
 
 namespace platform {
 
@@ -38,45 +33,18 @@ bool supports(Capability cap) {
   }
   case Capability::InputServer:
   case Capability::IconThemeSelection:
-#ifdef Q_OS_LINUX
-    return true;
-#else
     return false;
-#endif
   case Capability::ClientSideDecorations:
-#if defined(Q_OS_MACOS) || defined(Q_OS_WIN)
     return false;
-#else
-    return true;
-#endif
   case Capability::LiquidGlass:
-#ifdef Q_OS_MACOS
     return macosLiquidGlassAvailable();
-#else
-    return false;
-#endif
   case Capability::NativePanels:
-#ifdef Q_OS_MACOS
     return true;
-#else
-    return false;
-#endif
   case Capability::WindowMaterial: {
-#if defined(Q_OS_MACOS)
     return true;
-#elif defined(Q_OS_WIN)
-    return windowsAcrylicSupported();
-#else
-    auto *mgr = ServiceRegistry::instance()->windowMaterialManager();
-    return mgr && mgr->isSupported();
-#endif
   }
   case Capability::CustomWindowRounding:
-#ifdef Q_OS_WIN
-    return !windowsAcrylicSupported();
-#else
     return true;
-#endif
   }
 
   return false;
@@ -91,16 +59,8 @@ bool supports(std::string_view name) {
 }
 
 bool preferItemPopup(std::string_view surface) {
-#if defined(Q_OS_LINUX)
-  // native menus need a platform theme providing them, otherwise Qt falls back to an unstyled popup window
-  return surface == "popover" || surface == "dialog" || surface == "menu" || surface == "modelSelector";
-#elif defined(Q_OS_WIN)
-  // native popup windows misplace and flicker on Windows (QTBUG-120051)
-  return surface != "menu";
-#else
   (void)surface;
   return false;
-#endif
 }
 
 } // namespace platform

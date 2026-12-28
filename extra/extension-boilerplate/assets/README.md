@@ -1,6 +1,6 @@
-# Vicinae Extension
+# MacroLight Extension
 
-Congratulations on generating your new Vicinae extension!
+Congratulations on generating your new MacroLight extension!
 
 You can install the required dependencies and run your extension in development mode like so:
 

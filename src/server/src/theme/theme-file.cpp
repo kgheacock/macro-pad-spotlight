@@ -64,10 +64,10 @@ QColor ThemeFile::resolve(SemanticColor color) const {
 
 QString ThemeFile::resolveAsString(SemanticColor color) const { return Utils::rgbaFromColor(resolve(color)); }
 
-ThemeFile ThemeFile::vicinaeDark() {
+ThemeFile ThemeFile::macrolightDark() {
   InitData data;
-  data.id = "vicinae-dark";
-  data.name = "Vicinae Inkwell";
+  data.id = "macrolight-dark";
+  data.name = "MacroLight Inkwell";
   data.variant = ThemeVariant::Dark;
   data.description = "Cool ink grounds, warm sand accents";
   data.semantics = {
@@ -115,11 +115,11 @@ ThemeFile ThemeFile::vicinaeDark() {
   return ThemeFile(data);
 }
 
-ThemeFile ThemeFile::vicinaeLight() {
+ThemeFile ThemeFile::macrolightLight() {
   InitData data;
-  data.id = "vicinae-light";
+  data.id = "macrolight-light";
   data.variant = ThemeVariant::Light;
-  data.name = "Vicinae Sandstone";
+  data.name = "MacroLight Sandstone";
   data.description = "Warm cream grounds, deepened sand accents";
   data.semantics = {
       {SemanticColor::Background, QColor("#faf8f4")},

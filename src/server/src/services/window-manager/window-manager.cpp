@@ -6,46 +6,16 @@
 #include <ranges>
 #include "dummy-window-manager.hpp"
 #include "services/window-manager/abstract-window-manager.hpp"
-#include "vicinae.hpp"
-#ifdef Q_OS_LINUX
-#include "hyprland/hyprland.hpp"
-#include "gnome/gnome-window-manager.hpp"
-#include "services/window-manager/kde/kde-window-manager.hpp"
-#include "niri/niri.hpp"
-#include "mango/mango.hpp"
-#include "x11/x11-window-manager.hpp"
-#include "wayland/wayland.hpp"
-#endif
-#ifdef Q_OS_MACOS
+#include "macrolight.hpp"
 #include "macos/macos-window-manager.hpp"
-#endif
-#ifdef Q_OS_WIN
-#include "windows/windows-window-manager.hpp"
-#endif
 
 std::vector<std::unique_ptr<AbstractWindowManager>> WindowManager::createCandidates() {
   // XXX - For all new window managers, it is needed to add it to this vector
   std::vector<std::unique_ptr<AbstractWindowManager>> candidates;
 
-#ifdef Q_OS_LINUX
-  candidates.emplace_back(std::make_unique<HyprlandWindowManager>());
-  candidates.emplace_back(std::make_unique<GnomeWindowManager>());
-  candidates.emplace_back(std::make_unique<KDE::WindowManager>());
-  candidates.emplace_back(std::make_unique<X11WindowManager>());
-  candidates.emplace_back(std::make_unique<Niri::WindowManager>());
-  candidates.emplace_back(std::make_unique<Mango::WindowManager>());
 
-  // this implementation is good enough for most standalone wayland compositors
-  candidates.emplace_back(std::make_unique<WaylandWindowManager>());
-#endif
-
-#ifdef Q_OS_MACOS
   candidates.emplace_back(std::make_unique<MacosWindowManager>());
-#endif
 
-#ifdef Q_OS_WIN
-  candidates.emplace_back(std::make_unique<Win::WindowManager>());
-#endif
 
   return candidates;
 }

@@ -1,4 +1,4 @@
-import { AI, List, Action, ActionPanel, showToast, Toast } from "@vicinae/api";
+import { AI, List, Action, ActionPanel, showToast, Toast } from "@macrolight/api";
 import { useEffect, useRef, useState } from "react";
 
 const DEFAULT_PROMPT = "Give me a fun fact about bananas";

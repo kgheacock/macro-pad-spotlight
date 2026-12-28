@@ -2,7 +2,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
-import Vicinae
+import MacroLight
 
 Flickable {
     id: root
@@ -135,7 +135,7 @@ Flickable {
 
             SettingsRow {
                 label: qsTr("Tray icon")
-                description: qsTr("Show the Vicinae icon in the system tray. You may need to restart Vicinae.")
+                description: qsTr("Show the MacroLight icon in the system tray. You may need to restart MacroLight.")
                 SettingsToggle {
                     checked: root.model.trayEnabled
                     onToggled: checked => root.model.trayEnabled = checked

@@ -205,13 +205,13 @@ image loading and revisiting, fast direction changes, and typing after selection
 Exercise streaming and the actual jump button in Quick AI itself. These are the
 scenarios for future end-to-end automation; today they are exercised through the UI.
 
-The focused `vicinae-document-tests` executable retains only internal invariants
+The focused `macrolight-document-tests` executable retains only internal invariants
 that screen-level checks cannot reliably inspect: Qt model notifications and
 persistent indexes, grapheme boundaries on every published stream update, and
 image dimensions after decoded-cache eviction. It creates no QML views or mock
 renderers. The Unicode check waits for completion without asserting frame timing.
 
 ```sh
-cmake --build build --target vicinae-document-tests
-QT_QPA_PLATFORM=offscreen build/bin/vicinae-document-tests
+cmake --build build --target macrolight-document-tests
+QT_QPA_PLATFORM=offscreen build/bin/macrolight-document-tests
 ```

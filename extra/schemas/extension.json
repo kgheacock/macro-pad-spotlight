@@ -1,5 +1,5 @@
 {
-  "$id": "https://raw.githubusercontent.com/vicinaehq/vicinae/refs/heads/main/extra/schemas/extension.json",
+  "$id": "https://raw.githubusercontent.com/kgheacock/macro-pad-spotlight/main/extra/schemas/extension.json",
   "type": "object",
   "$defs": {
     "keywords": {
@@ -13,7 +13,7 @@
       "title": "Searchable terms",
       "maxItems": 12,
       "minItems": 0,
-      "description": "String values helping Vicinae display the extension's entry point when such terms are searched for.",
+      "description": "String values helping MacroLight display the extension's entry point when such terms are searched for.",
       "uniqueItems": true
     },
     "arguments": {
@@ -78,7 +78,7 @@
             "pattern": "^[^\\s]+(?: [^\\s]+)*$",
             "maxLength": 255,
             "minLength": 1,
-            "description": "The placeholder will be shown in the Vicinae search bar argument field."
+            "description": "The placeholder will be shown in the MacroLight search bar argument field."
           },
           "type": {
             "enum": ["text", "password", "dropdown"],
@@ -350,7 +350,7 @@
               "uniqueItems": true
             }
           },
-          "description": "Keyboard shortcut used to refresh/reload a command while the Vicinae window is focused.",
+          "description": "Keyboard shortcut used to refresh/reload a command while the MacroLight window is focused.",
           "additionalProperties": false
         }
       },
@@ -412,14 +412,14 @@
             "type": "string",
             "title": "The command's icon",
             "pattern": "^[^\\s]+(?:[ ]*[^\\s]+)*$",
-            "description": "A 512x512 icon representing the command. It will be displayed in Preferences and Vicinae root search. If a command doesn't have an icon, it will 'inherit' the extension's icon. Please note that light and dark themes are supported; just append '@dark' or '@light' to the icons name and the correct icon will be picked at run-time. For example, write for this property 'icon.png' and have in the assets folder the 'icon@light.png' and 'icon@dark.png' assets.",
+            "description": "A 512x512 icon representing the command. It will be displayed in Preferences and MacroLight root search. If a command doesn't have an icon, it will 'inherit' the extension's icon. Please note that light and dark themes are supported; just append '@dark' or '@light' to the icons name and the correct icon will be picked at run-time. For example, write for this property 'icon.png' and have in the assets folder the 'icon@light.png' and 'icon@dark.png' assets.",
             "contentMediaType": "image/png"
           },
           "mode": {
             "enum": ["view", "no-view", "menu-bar"],
             "type": "string",
             "title": "The type of run-time command",
-            "description": "A value of 'view' indicates that the command will show a main view when performed. 'no-view' means that the command does not push a view to the main navigation stack in Vicinae. The latter is handy for directly opening URL or other API functionality that doesn't require a user interface. 'menu-bar' renders an extra item in the macOS system menu bar at the top of the screen."
+            "description": "A value of 'view' indicates that the command will show a main view when performed. 'no-view' means that the command does not push a view to the main navigation stack in MacroLight. The latter is handy for directly opening URL or other API functionality that doesn't require a user interface. 'menu-bar' renders an extra item in the macOS system menu bar at the top of the screen."
           },
           "name": {
             "type": "string",
@@ -435,7 +435,7 @@
             "pattern": "^[^\\s]+(?: [^\\s]+)*$",
             "maxLength": 255,
             "minLength": 2,
-            "description": "The command title will be displayed in the Store, Preferences, and in Vicinae's root search."
+            "description": "The command title will be displayed in the Store, Preferences, and in MacroLight's root search."
           },
           "keywords": {
             "$ref": "#/$defs/keywords"
@@ -464,7 +464,7 @@
           },
           "preferences": {
             "$ref": "#/$defs/preferences",
-            "description": "Commands can optionally contribute preferences that are shown in Vicinae Preferences > Extensions when selecting the command. You can use preferences for configuration values and passwords or personal access tokens. Commands automatically \"inherit\" extension preferences and can also override entries with the same `name`."
+            "description": "Commands can optionally contribute preferences that are shown in MacroLight Preferences > Extensions when selecting the command. You can use preferences for configuration values and passwords or personal access tokens. Commands automatically \"inherit\" extension preferences and can also override entries with the same `name`."
           },
           "arguments": {
             "$ref": "#/$defs/arguments",
@@ -494,7 +494,7 @@
             "type": "string",
             "title": "The tool's icon",
             "pattern": "^[^\\s]+(?:[ ]*[^\\s]+)*$",
-            "description": "A 512x512 icon representing the tool. It will be displayed in various places across Vicinae. If a tool doesn't have an icon, it will 'inherit' the extension's icon. Please note that light and dark themes are supported; just append '@dark' or '@light' to the icons name and the correct icon will be picked at run-time. For example, write for this property 'icon.png' and have in the assets folder the 'icon@light.png' and 'icon@dark.png' assets.",
+            "description": "A 512x512 icon representing the tool. It will be displayed in various places across MacroLight. If a tool doesn't have an icon, it will 'inherit' the extension's icon. Please note that light and dark themes are supported; just append '@dark' or '@light' to the icons name and the correct icon will be picked at run-time. For example, write for this property 'icon.png' and have in the assets folder the 'icon@light.png' and 'icon@dark.png' assets.",
             "contentMediaType": "image/png"
           },
           "name": {
@@ -511,7 +511,7 @@
             "pattern": "^[^\\s]+(?: [^\\s]+)*$",
             "maxLength": 255,
             "minLength": 2,
-            "description": "The tool title will be displayed in the Store, Preferences, and any other places the tool might be referenced in the Vicinae UI."
+            "description": "The tool title will be displayed in the Store, Preferences, and any other places the tool might be referenced in the MacroLight UI."
           },
           "keywords": {
             "$ref": "#/$defs/keywords"
@@ -535,7 +535,7 @@
           },
           "preferences": {
             "$ref": "#/$defs/preferences",
-            "description": "Tools can optionally contribute preferences that are shown in Vicinae Preferences > Extensions when selecting the AI Extension item. You can use preferences for configuration values and passwords or personal access tokens. Tools automatically \"inherit\" extension preferences and can also override entries with the same `name`."
+            "description": "Tools can optionally contribute preferences that are shown in MacroLight Preferences > Extensions when selecting the AI Extension item. You can use preferences for configuration values and passwords or personal access tokens. Tools automatically \"inherit\" extension preferences and can also override entries with the same `name`."
           }
         },
         "additionalProperties": true
@@ -566,7 +566,7 @@
               },
               "usedAsExample": {
                 "type": "boolean",
-                "description": "Whether the eval can be used as an example in Vicinae (default `true`)"
+                "description": "Whether the eval can be used as an example in MacroLight (default `true`)"
               }
             },
             "required": ["input"]
@@ -588,7 +588,7 @@
     },
     "preferences": {
       "$ref": "#/$defs/preferences",
-      "description": "Extensions can contribute preferences that are shown in Vicinae Preferences > Extensions. You can use preferences for configuration values and passwords or personal access tokens."
+      "description": "Extensions can contribute preferences that are shown in MacroLight Preferences > Extensions. You can use preferences for configuration values and passwords or personal access tokens."
     },
     "categories": {
       "type": "array",
@@ -625,12 +625,12 @@
     "dependencies": {
       "type": "object",
       "title": "The extension's source dependencies",
-      "required": ["@vicinae/api"],
+      "required": ["@macrolight/api"],
       "properties": {
-        "@vicinae/api": {
+        "@macrolight/api": {
           "type": "string",
-          "title": "Vicinae API dependency",
-          "description": "The Vicinae API version used by this extension."
+          "title": "MacroLight API dependency",
+          "description": "The MacroLight API version used by this extension."
         }
       },
       "description": "Source dependencies following the npm package.json dependency format."

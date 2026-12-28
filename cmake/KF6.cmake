@@ -49,6 +49,15 @@ function(import_kf6)
 	)
 	FetchContent_MakeAvailable(KF6)
 
+	# Xcode needs targets that share a custom command output to depend on one another
+	if (CMAKE_GENERATOR STREQUAL "Xcode")
+		FetchContent_GetProperties(KF6 SOURCE_DIR kf6_source_dir)
+		get_property(data_targets DIRECTORY "${kf6_source_dir}/data" PROPERTY BUILDSYSTEM_TARGETS)
+		list(FILTER data_targets INCLUDE REGEX "\\.xml$")
+		add_dependencies(katesyntax ${data_targets})
+		add_dependencies(SyntaxHighlightingData katesyntax)
+	endif()
+
 	# kf6 does not create the alias by itself
 	if (NOT TARGET KF6::SyntaxHighlighting)
 		add_library(KF6::SyntaxHighlighting ALIAS KF6SyntaxHighlighting)

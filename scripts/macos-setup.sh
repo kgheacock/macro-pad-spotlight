@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Install Vicinae build + deploy dependencies.
+# Install MacroLight build + deploy dependencies.
 # Qt comes from the official binaries (via aqtinstall) rather than homebrew
 set -euo pipefail
 

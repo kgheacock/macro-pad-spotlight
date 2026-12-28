@@ -1,9 +1,9 @@
 set(CMAKE_AUTOMOC ON)
 set(CMAKE_AUTORCC ON)
 set(LIBS)
-set(TARGET vicinae-server)
+set(TARGET macrolight-server)
 
-find_package(Qt6 REQUIRED COMPONENTS Core Network Svg Concurrent Quick Qml GuiPrivate QuickDialogs2 QuickControls2 ShaderTools LinguistTools Multimedia)
+find_package(Qt6 REQUIRED COMPONENTS Core Network Svg Concurrent Quick Qml GuiPrivate QuickDialogs2 QuickControls2 ShaderTools Multimedia)
 
 if (USE_SYSTEM_KF6)
 	find_package(KF6SyntaxHighlighting REQUIRED)
@@ -24,7 +24,7 @@ endif()
 
 list(APPEND LIBS
 	Qt6::Network Qt6::Svg Qt6::Concurrent Qt6::Quick Qt6::Qml
-	Qt6::GuiPrivate # for deeper integration with wayland protocols, we need wl_surface
+	Qt6::GuiPrivate
 	Qt6::QuickDialogs2 Qt6::QuickControls2 Qt6::Multimedia
 	${CMARK_LIBRARY} ${CMARK_EXT_LIBRARY}
 	JKQTMathText6
@@ -32,16 +32,16 @@ list(APPEND LIBS
 	qt6keychain
 	pugixml
 	glaze::glaze
-	vicinae::scriptcommand
-	vicinae::glyph
-	vicinae::common
-	vicinae::fuzzy
-	vicinae::crypto
+	macrolight::scriptcommand
+	macrolight::glyph
+	macrolight::common
+	macrolight::fuzzy
+	macrolight::crypto
 	sqlcipher
 	numen::numen
 )
 
-function(vicinae_fetch_inference_engines)
+function(macrolight_fetch_inference_engines)
 	include(FetchContent)
 
 	set(BUILD_SHARED_LIBS OFF)
@@ -79,61 +79,33 @@ endfunction()
 if (LOCAL_AI)
 	add_compile_definitions(LOCAL_AI)
 	if (NOT SYSTEM_INFERENCE_ENGINES)
-		vicinae_fetch_inference_engines()
+		macrolight_fetch_inference_engines()
 	endif()
 endif()
 
+list(APPEND LIBS KF6::SyntaxHighlighting)
 
-add_subdirectory(${CMAKE_SOURCE_DIR}/src/lib/markdown-editor ${CMAKE_BINARY_DIR}/src/lib/markdown-editor)
-list(APPEND LIBS KF6::SyntaxHighlighting vicinae::editor vicinae-editorplugin)
+list(APPEND LIBS macrolight::xdgpp)
 
-if (NOT WIN32)
-	list(APPEND LIBS vicinae::xdgpp)
+if (BUNDLE_SOULVER_CORE)
+	list(APPEND LIBS macrolight::soulver)
 endif()
-
-if (UNIX AND NOT APPLE)
-	find_package(Qt6 REQUIRED COMPONENTS DBus WaylandClient)
-	list(APPEND LIBS wayland-client Qt6::DBus Qt6::WaylandClient)
-endif()
-
-if (APPLE AND BUNDLE_SOULVER_CORE)
-	list(APPEND LIBS vicinae::soulver)
-endif()
-
 
 set(ASSET_PATH ${CMAKE_CURRENT_SOURCE_DIR}/assets)
 set(EXTRA_PATH ${CMAKE_SOURCE_DIR}/extra)
 
-if (UNIX AND NOT APPLE)
-	set(DEFAULT_FONT_RESOURCES
-"  	<file alias=\"Outfit-Variable.ttf\">${ASSET_PATH}/fonts/Outfit-Variable.ttf</file>
-  	<file alias=\"GeistMono-Variable.ttf\">${ASSET_PATH}/fonts/GeistMono-Variable.ttf</file>
-")
-endif()
-
 configure_file(resources-core.qrc.in resources-core.qrc)
 configure_file(resources-extensions.qrc.in resources-extensions.qrc)
 
-if ((CMAKE_BUILD_TYPE MATCHES "Debug" OR VICINAE_DEV_MODE) AND NOT WIN32)
+if ((CMAKE_BUILD_TYPE MATCHES "Debug" OR MACROLIGHT_DEV_MODE))
 	add_compile_definitions(LOCAL_THEME_DIR="${THEME_DIR}")
 endif()
 
-if (VICINAE_DEV_MODE)
-	add_compile_definitions(VICINAE_QML_SOURCE_DIR="${CMAKE_CURRENT_SOURCE_DIR}/src/ui/qml")
+if (MACROLIGHT_DEV_MODE)
+	add_compile_definitions(MACROLIGHT_QML_SOURCE_DIR="${CMAKE_CURRENT_SOURCE_DIR}/src/ui/qml")
 endif()
 
-if (WAYLAND_LAYER_SHELL)
-	message(STATUS "Compiling with wayland layer shell support (for wlroots-like compositors)")
-	if (USE_SYSTEM_LAYER_SHELL)
-		find_package(LayerShellQt REQUIRED)
-		list(APPEND LIBS LayerShellQt::Interface)
-	else()
-		list(APPEND LIBS LayerShellQtInterface)
-	endif()
-	add_compile_definitions(WAYLAND_LAYER_SHELL)
-endif()
-
-if(CMAKE_BUILD_TYPE STREQUAL "Debug" OR VICINAE_DEV_MODE)
+if(CMAKE_BUILD_TYPE STREQUAL "Debug" OR MACROLIGHT_DEV_MODE)
 	add_compile_definitions(QT_MESSAGELOGCONTEXT)
 else()
 	add_compile_definitions(QT_NO_DEBUG_OUTPUT)
@@ -165,7 +137,6 @@ set(SRCS
 
 	src/utils/placeholder.cpp
 
-
 	src/services/font-service/font-service.hpp
 	src/services/font-service/font-service.cpp
 	src/services/screenshots/screenshot.hpp
@@ -194,7 +165,6 @@ set(SRCS
 	src/favicon/twenty-favicon-request.cpp
 	src/favicon/dummy-favicon-request.hpp
 	src/favicon/dummy-favicon-request.cpp
-
 
 	src/actions/command-actions.cpp
 
@@ -238,7 +208,6 @@ set(SRCS
 	
 	src/service-registry.cpp
 
-
 	src/services/clipboard/clipboard-server.hpp
 	src/services/clipboard/clipboard-content.hpp
 	src/services/clipboard/clipboard-mime.hpp
@@ -247,7 +216,6 @@ set(SRCS
 	src/services/clipboard/clipboard-db.cpp
 	src/services/clipboard/qt/qt-clipboard-server.hpp
 	src/services/clipboard/qt/qt-clipboard-server.cpp
-	src/services/clipboard/x11/x11-clipboard-server.hpp
 	src/services/clipboard/dummy/dummy-clipboard-server.hpp
 	src/services/clipboard/dummy/dummy-clipboard-server.cpp
 	src/services/clipboard/clipboard-server-factory.hpp
@@ -302,8 +270,6 @@ set(SRCS
 	src/extension/extension-command.hpp
 	src/extension/extension-command.cpp
 
-
-
 	src/ui/image/omni-painter.hpp
 	src/ui/image/omni-painter.cpp
 
@@ -318,10 +284,7 @@ set(SRCS
 
 		src/ui/image/url.hpp
 
-
-
 	src/services/builtin-icon/builtin-icon.cpp
-
 
 	src/extension/model/accessory-model.cpp
 	src/extension/model/model-deser.cpp
@@ -329,30 +292,19 @@ set(SRCS
 
 	src/services/image-fetcher/image-fetcher.hpp
 
-
 	src/command/command.hpp
 	
 
-	src/vicinae.hpp
-	src/vicinae.cpp
-
+	src/macrolight.hpp
+	src/macrolight.cpp
 
 	${EXTRA_PATH}/extension-boilerplate/boilerplate.qrc
 
 	./icons/icons.qrc
 
-	./database/vicinae/migrations.qrc
+	./database/macrolight/migrations.qrc
 	./database/clipboard/migrations.qrc
 	./database/conversations/migrations.qrc
-	src/services/notes/notes-preferences.hpp
-	src/services/notes/notes-store.hpp
-	src/services/notes/notes-store.cpp
-	src/services/notes/notes-attachments.hpp
-	src/services/notes/notes-attachments.cpp
-	src/services/notes/notes-front-matter.hpp
-	src/services/notes/notes-front-matter.cpp
-	src/ui/windows/notes-window-controller.cpp
-
 
 	src/internal/keyboard/keybind-manager.hpp
 	src/internal/keyboard/keybind-manager.cpp
@@ -368,7 +320,6 @@ set(SRCS
 
 	src/builtins/clipboard/history/clipboard-history-controller.hpp
 	src/builtins/clipboard/history/clipboard-history-controller.cpp
-	src/builtins/browser/browser-extension.cpp
 
 	src/builtins/wm/wm-extension.hpp
 	src/builtins/wm/wm-extension.cpp
@@ -379,8 +330,8 @@ set(SRCS
 
 	src/builtins/snippet/snippet-extension.cpp
 
-	src/builtins/vicinae/refresh-apps-command.hpp
-	src/builtins/vicinae/refresh-apps-command.cpp
+	src/builtins/macrolight/refresh-apps-command.hpp
+	src/builtins/macrolight/refresh-apps-command.cpp
 	src/builtins/power-management/power-management-extension.cpp
 
 	src/builtins/system/browse-apps-model.hpp
@@ -388,26 +339,14 @@ set(SRCS
 	src/builtins/system/browse-apps-preferences.hpp
 	src/builtins/system/browse-apps-view-host.hpp
 	src/builtins/system/browse-apps-view-host.cpp
-	src/builtins/browser/browser-tabs-model.hpp
-	src/builtins/browser/browser-tabs-model.cpp
-	src/builtins/browser/browser-tabs-view-host.hpp
-	src/builtins/browser/browser-tabs-view-host.cpp
-	src/builtins/browser/browser-bookmarks-model.hpp
-	src/builtins/browser/browser-bookmarks-model.cpp
-	src/builtins/browser/browser-bookmarks-view-host.hpp
-	src/builtins/browser/browser-bookmarks-view-host.cpp
-	src/builtins/browser/browser-history-model.hpp
-	src/builtins/browser/browser-history-model.cpp
-	src/builtins/browser/browser-history-view-host.hpp
-	src/builtins/browser/browser-history-view-host.cpp
-	src/builtins/vicinae/builtin-icons-model.hpp
-	src/builtins/vicinae/builtin-icons-model.cpp
-	src/builtins/vicinae/builtin-icons-view-host.hpp
-	src/builtins/vicinae/builtin-icons-view-host.cpp
-	src/builtins/vicinae/manage-fallback-model.hpp
-	src/builtins/vicinae/manage-fallback-model.cpp
-	src/builtins/vicinae/manage-fallback-view-host.hpp
-	src/builtins/vicinae/manage-fallback-view-host.cpp
+	src/builtins/macrolight/builtin-icons-model.hpp
+	src/builtins/macrolight/builtin-icons-model.cpp
+	src/builtins/macrolight/builtin-icons-view-host.hpp
+	src/builtins/macrolight/builtin-icons-view-host.cpp
+	src/builtins/macrolight/manage-fallback-model.hpp
+	src/builtins/macrolight/manage-fallback-model.cpp
+	src/builtins/macrolight/manage-fallback-view-host.hpp
+	src/builtins/macrolight/manage-fallback-view-host.cpp
 	src/builtins/ai/ai.hpp
 	src/builtins/ai/ai-extension.hpp
 	src/builtins/ai/conversation-history-view-host.hpp
@@ -462,7 +401,6 @@ set(SRCS
 
 	src/server.cpp
 
-
 	src/utils/utils.cpp
 	src/utils/capabilities.hpp
 	src/utils/capabilities.cpp
@@ -502,13 +440,9 @@ set(SRCS
 	src/services/glyph-service/glyph-service.hpp
 	src/services/glyph-service/glyph-service.cpp
 
-
-
 	src/services/calculator-service/calculator-service.hpp
 	src/services/calculator-service/calculator-service.cpp
 
-	src/services/calculator-service/numen/numen-currency-provider.hpp
-	src/services/calculator-service/numen/numen-currency-provider.cpp
 	src/services/calculator-service/numen/numen-calculator-backend.hpp
 	src/services/calculator-service/numen/numen-calculator-backend.cpp
 
@@ -531,8 +465,6 @@ set(SRCS
 	src/extension/views/oauth-overlay-host.hpp
 	src/extension/views/oauth-overlay-host.cpp
 
-
-
 	src/utils/migration-manager/migration-manager.hpp
 	src/utils/migration-manager/migration-manager.cpp
 
@@ -549,8 +481,6 @@ set(SRCS
 
 	src/ipc/ipc-command-server.hpp
 	src/ipc/ipc-command-server.cpp
-	src/ipc/browser-peer.hpp
-	src/ipc/browser-peer.cpp
 	src/ipc/ipc-command-handler.hpp
 	src/ipc/ipc-command-handler.cpp
 
@@ -564,13 +494,11 @@ set(SRCS
 	src/extension/api/wallpaper-service.hpp
 	src/extension/api/ai-service.hpp
 
-	src/builtins/vicinae/vicinae-extension.cpp
-	src/builtins/vicinae/config-tools.cpp
-	src/builtins/vicinae/theme-tools.cpp
+	src/builtins/macrolight/macrolight-extension.cpp
+	src/builtins/macrolight/config-tools.cpp
+	src/builtins/macrolight/theme-tools.cpp
 	src/builtins/clipboard/clipboard-tools.cpp
 	src/builtins/file/file-tools.cpp
-	src/builtins/notes/notes-tools.cpp
-	src/builtins/notes/notes-view-host.hpp
 	src/builtins/system/open-tool.cpp
 
 	src/builtins/file/search-files-model.hpp
@@ -578,11 +506,8 @@ set(SRCS
 	src/builtins/file/search-files-view-host.hpp
 	src/builtins/file/search-files-view-host.cpp
 
-	src/services/raycast/raycast-store.cpp
-	src/services/extension-store/vicinae-store.cpp
 
 	src/ui/windows/overlay-controller.hpp
-
 
 	src/internal/zip/unzip.cpp
 	src/internal/data-uri/data-uri.cpp
@@ -608,7 +533,6 @@ set(SRCS
 	src/services/paste/paste-service.cpp
 	src/services/selection/abstract-selection-service.hpp
 	src/services/selection/dummy-selection-service.hpp
-	src/services/browser-extension-service.hpp
 
 	src/internal/program-db/program-db.hpp
 	src/internal/program-db/program-db.cpp
@@ -626,12 +550,11 @@ set(SRCS
 	src/services/tray-host/dummy-tray-host.hpp
 	src/services/tray-host/tray-host.hpp
 	src/services/tray-host/tray-host.cpp
-	src/builtins/vicinae/search-tray-view-host.hpp
-	src/builtins/vicinae/search-tray-command.hpp
+	src/builtins/macrolight/search-tray-view-host.hpp
+	src/builtins/macrolight/search-tray-command.hpp
 
 	src/services/desktop-notification/dummy-desktop-notification-client.hpp
 
-	src/services/audio-control/pactl/pactl-audio-control.cpp
 	src/services/audio-control/dummy-audio-control.hpp
 
 	src/services/media-control/abstract-media-control.hpp
@@ -641,10 +564,10 @@ set(SRCS
 	src/config/config.hpp
 	src/config/config.cpp
 
-	src/builtins/vicinae/local-storage-model.hpp
-	src/builtins/vicinae/local-storage-model.cpp
-	src/builtins/vicinae/local-storage-view-host.hpp
-	src/builtins/vicinae/local-storage-view-host.cpp
+	src/builtins/macrolight/local-storage-model.hpp
+	src/builtins/macrolight/local-storage-model.cpp
+	src/builtins/macrolight/local-storage-view-host.hpp
+	src/builtins/macrolight/local-storage-view-host.cpp
 
 	src/ui/views/dmenu-model.hpp
 	src/ui/views/dmenu-model.cpp
@@ -654,8 +577,6 @@ set(SRCS
 	src/services/news/news-service.hpp
 	src/services/news/news-service.cpp
 
-	src/services/telemetry/telemetry-service.hpp
-	src/services/telemetry/telemetry-service.cpp
 
 	src/services/update/semver.hpp
 	src/services/update/github-release.hpp
@@ -771,10 +692,10 @@ set(SRCS
 	src/ui/views/grid-source.hpp
 	src/ui/views/section-grid-model.hpp
 	src/ui/views/section-grid-model.cpp
-	src/builtins/vicinae/emoji-preferences.hpp
-	src/builtins/vicinae/emoji-grid-model.hpp
-	src/builtins/vicinae/emoji-grid-model.cpp
-	src/builtins/vicinae/emoji-grid-view-host.hpp
+	src/builtins/macrolight/emoji-preferences.hpp
+	src/builtins/macrolight/emoji-grid-model.hpp
+	src/builtins/macrolight/emoji-grid-model.cpp
+	src/builtins/macrolight/emoji-grid-view-host.hpp
 	src/ui/views/view-utils.cpp
 	src/extension/views/extension-view-host.hpp
 	src/extension/views/extension-view-host.cpp
@@ -820,14 +741,14 @@ set(SRCS
 	src/ui/settings/shortcut-conflict.cpp
 	src/builtins/developer/create-extension-view-host.hpp
 	src/builtins/developer/create-extension-view-host.cpp
-	src/builtins/vicinae/installed-extensions-model.hpp
-	src/builtins/vicinae/installed-extensions-model.cpp
-	src/builtins/vicinae/installed-extensions-view-host.hpp
-	src/builtins/vicinae/installed-extensions-view-host.cpp
-	src/builtins/vicinae/oauth-token-store-model.hpp
-	src/builtins/vicinae/oauth-token-store-model.cpp
-	src/builtins/vicinae/oauth-token-store-view-host.hpp
-	src/builtins/vicinae/oauth-token-store-view-host.cpp
+	src/builtins/macrolight/installed-extensions-model.hpp
+	src/builtins/macrolight/installed-extensions-model.cpp
+	src/builtins/macrolight/installed-extensions-view-host.hpp
+	src/builtins/macrolight/installed-extensions-view-host.cpp
+	src/builtins/macrolight/oauth-token-store-model.hpp
+	src/builtins/macrolight/oauth-token-store-model.cpp
+	src/builtins/macrolight/oauth-token-store-view-host.hpp
+	src/builtins/macrolight/oauth-token-store-view-host.cpp
 	src/builtins/wm/switch-windows-model.hpp
 	src/builtins/wm/switch-windows-model.cpp
 	src/builtins/wm/switch-windows-view-host.hpp
@@ -843,18 +764,6 @@ set(SRCS
 	src/builtins/snippet/manage-snippets-model.cpp
 	src/builtins/snippet/manage-snippets-view-host.hpp
 	src/builtins/snippet/manage-snippets-view-host.cpp
-	src/builtins/raycast/raycast-store-model.hpp
-	src/builtins/raycast/raycast-store-model.cpp
-	src/builtins/raycast/raycast-store-view-host.hpp
-	src/builtins/raycast/raycast-store-view-host.cpp
-	src/builtins/vicinae/vicinae-store-model.hpp
-	src/builtins/vicinae/vicinae-store-model.cpp
-	src/builtins/vicinae/vicinae-store-view-host.hpp
-	src/builtins/vicinae/vicinae-store-view-host.cpp
-	src/builtins/raycast/raycast-store-detail-host.hpp
-	src/builtins/raycast/raycast-store-detail-host.cpp
-	src/builtins/vicinae/vicinae-store-detail-host.hpp
-	src/builtins/vicinae/vicinae-store-detail-host.cpp
 	src/ui/quick/math-renderer.hpp
 	src/ui/quick/math-renderer.cpp
 	src/ui/quick/markdown-math.hpp
@@ -926,196 +835,114 @@ set(SRCS
 
 )
 
-if ((UNIX AND NOT APPLE) OR (APPLE AND BUNDLE_SOULVER_CORE))
+if (BUNDLE_SOULVER_CORE)
 	list(APPEND SRCS
 		src/services/calculator-service/soulver-core/soulver-core.cpp
 	)
 endif()
 
-if (APPLE AND BUNDLE_SOULVER_CORE)
+if (BUNDLE_SOULVER_CORE)
 	add_compile_definitions(BUNDLE_SOULVER_CORE)
 endif()
 
-if (APPLE)
-	list(APPEND SRCS
-		src/services/media-control/macos/mediaremote-media-control.hpp
-		src/services/media-control/macos/mediaremote-media-control.mm
-		src/ui/image/mac-file-icon-loader.hpp
-		src/ui/image/mac-file-icon-loader.mm
-		src/ui/image/mac-file-thumbnail-loader.hpp
-		src/ui/image/mac-file-thumbnail-loader.mm
-		src/services/app-service/macos/mac-app.hpp
-		src/services/app-service/macos/mac-app.mm
-		src/services/app-service/macos/mac-app-database.hpp
-		src/services/app-service/macos/mac-app-database.mm
-		src/services/app-runtime/macos/mac-app-runtime.hpp
-		src/services/app-runtime/macos/mac-app-runtime.mm
-		src/services/clipboard/macos/macos-clipboard-server.hpp
-		src/services/clipboard/macos/macos-clipboard-server.mm
-		src/root-search/macos-settings/macos-settings-root-provider.hpp
-		src/root-search/macos-settings/macos-settings-root-provider.mm
-		src/root-search/apple-shortcuts/apple-shortcut-root-provider.hpp
-		src/root-search/apple-shortcuts/apple-shortcut-root-provider.cpp
-		src/services/apple-shortcuts/apple-shortcuts.hpp
-		src/services/apple-shortcuts/apple-shortcuts.mm
-		src/services/global-shortcuts/macos-global-shortcut-backend.hpp
-		src/services/global-shortcuts/macos-global-shortcut-backend.cpp
-		src/internal/keyboard/keyboard-macos.hpp
-		src/internal/keyboard/keyboard-macos.cpp
-		src/services/files-service/macos/spotlight-file-indexer.hpp
-		src/services/screenshots/macos/macos-screenshot-provider.hpp
-		src/services/screenshots/macos/macos-screenshot-provider.mm
-		src/services/files-service/macos/spotlight-file-indexer.mm
-		src/services/files-service/macos/spotlight-recent-files-provider.hpp
-		src/services/files-service/macos/spotlight-recent-files-provider.mm
-		src/services/tray/macos/tray-service-macos.hpp
-		src/services/tray/macos/tray-service-macos.mm
-		src/services/paste/macos-paste-service.hpp
-		src/services/paste/macos-paste-service.mm
-		src/services/selection/macos-selection-service.hpp
-		src/services/selection/macos-selection-service.mm
-		src/services/power-manager/macos/macos-power-manager.hpp
-		src/services/power-manager/macos/macos-power-manager.mm
-		src/services/audio-control/macos/coreaudio-audio-control.hpp
-		src/services/audio-control/macos/coreaudio-audio-control.cpp
-		src/services/window-manager/macos/macos-window.hpp
-		src/services/window-manager/macos/macos-window.mm
-		src/services/window-manager/macos/macos-window-manager.hpp
-		src/services/window-manager/macos/macos-window-manager.mm
-		src/services/wallpaper/macos/mac-wallpaper-backend.hpp
-		src/services/wallpaper/macos/mac-wallpaper-backend.mm
-		src/services/snippet/macos-snippet-server.hpp
-		src/services/snippet/macos-snippet-server.mm
-		src/services/update/macos-update-installer.hpp
-		src/services/update/macos-update-installer.mm
-		src/services/permissions/macos-permission-service.mm
-		src/services/autostart/macos-login-item.hpp
-		src/services/autostart/macos-login-item.mm
-		src/services/desktop-notification/macos/macos-notification-client.hpp
-		src/services/desktop-notification/macos/macos-notification-client.mm
-		src/services/file-chooser/macos/mac-file-chooser.hpp
-		src/services/file-chooser/macos/mac-file-chooser.mm
-		src/services/menu-bar/macos-menu-bar.hpp
-		src/services/menu-bar/macos-menu-bar.mm
-		src/app-platform.hpp
-		src/app-platform-macos.mm
-		src/builtins/vicinae/menu-bar-search-view-host.hpp
-		src/builtins/vicinae/search-menu-bar-command.hpp
-	)
-	set_source_files_properties(
-		src/services/screenshots/macos/macos-screenshot-provider.mm
-		src/ui/image/mac-file-icon-loader.mm
-		src/ui/image/mac-file-thumbnail-loader.mm
-		src/services/wallpaper/macos/mac-wallpaper-backend.mm
-		src/services/app-service/macos/mac-app.mm
-		src/services/app-service/macos/mac-app-database.mm
-		src/services/app-runtime/macos/mac-app-runtime.mm
-		src/services/clipboard/macos/macos-clipboard-server.mm
-		src/root-search/macos-settings/macos-settings-root-provider.mm
-		src/services/apple-shortcuts/apple-shortcuts.mm
-		src/services/files-service/macos/spotlight-file-indexer.mm
-		src/services/files-service/macos/spotlight-recent-files-provider.mm
-		src/services/tray/macos/tray-service-macos.mm
-		src/services/paste/macos-paste-service.mm
-		src/services/selection/macos-selection-service.mm
-		src/services/power-manager/macos/macos-power-manager.mm
-		src/services/window-manager/macos/macos-window.mm
-		src/services/window-manager/macos/macos-window-manager.mm
-		src/services/snippet/macos-snippet-server.mm
-		src/services/update/macos-update-installer.mm
-		src/services/permissions/macos-permission-service.mm
-		src/services/autostart/macos-login-item.mm
-		src/services/desktop-notification/macos/macos-notification-client.mm
-		src/services/file-chooser/macos/mac-file-chooser.mm
-		src/services/menu-bar/macos-menu-bar.mm
-		src/app-platform-macos.mm
-		PROPERTIES COMPILE_OPTIONS "-fobjc-arc")
-	list(APPEND LIBS "-framework ServiceManagement" "-framework UserNotifications" "-framework ScriptingBridge")
-	list(APPEND LIBS "-framework QuickLookThumbnailing" "-framework CoreGraphics")
+list(APPEND SRCS
+	src/services/media-control/macos/mediaremote-media-control.hpp
+	src/services/media-control/macos/mediaremote-media-control.mm
+	src/ui/image/mac-file-icon-loader.hpp
+	src/ui/image/mac-file-icon-loader.mm
+	src/ui/image/mac-file-thumbnail-loader.hpp
+	src/ui/image/mac-file-thumbnail-loader.mm
+	src/services/app-service/macos/mac-app.hpp
+	src/services/app-service/macos/mac-app.mm
+	src/services/app-service/macos/mac-app-database.hpp
+	src/services/app-service/macos/mac-app-database.mm
+	src/services/app-runtime/macos/mac-app-runtime.hpp
+	src/services/app-runtime/macos/mac-app-runtime.mm
+	src/services/clipboard/macos/macos-clipboard-server.hpp
+	src/services/clipboard/macos/macos-clipboard-server.mm
+	src/root-search/macos-settings/macos-settings-root-provider.hpp
+	src/root-search/macos-settings/macos-settings-root-provider.mm
+	src/root-search/apple-shortcuts/apple-shortcut-root-provider.hpp
+	src/root-search/apple-shortcuts/apple-shortcut-root-provider.cpp
+	src/services/apple-shortcuts/apple-shortcuts.hpp
+	src/services/apple-shortcuts/apple-shortcuts.mm
+	src/services/global-shortcuts/macos-global-shortcut-backend.hpp
+	src/services/global-shortcuts/macos-global-shortcut-backend.cpp
+	src/internal/keyboard/keyboard-macos.hpp
+	src/internal/keyboard/keyboard-macos.cpp
+	src/services/files-service/macos/spotlight-file-indexer.hpp
+	src/services/screenshots/macos/macos-screenshot-provider.hpp
+	src/services/screenshots/macos/macos-screenshot-provider.mm
+	src/services/files-service/macos/spotlight-file-indexer.mm
+	src/services/files-service/macos/spotlight-recent-files-provider.hpp
+	src/services/files-service/macos/spotlight-recent-files-provider.mm
+	src/services/tray/macos/tray-service-macos.hpp
+	src/services/tray/macos/tray-service-macos.mm
+	src/services/paste/macos-paste-service.hpp
+	src/services/paste/macos-paste-service.mm
+	src/services/selection/macos-selection-service.hpp
+	src/services/selection/macos-selection-service.mm
+	src/services/power-manager/macos/macos-power-manager.hpp
+	src/services/power-manager/macos/macos-power-manager.mm
+	src/services/audio-control/macos/coreaudio-audio-control.hpp
+	src/services/audio-control/macos/coreaudio-audio-control.cpp
+	src/services/window-manager/macos/macos-window.hpp
+	src/services/window-manager/macos/macos-window.mm
+	src/services/window-manager/macos/macos-window-manager.hpp
+	src/services/window-manager/macos/macos-window-manager.mm
+	src/services/wallpaper/macos/mac-wallpaper-backend.hpp
+	src/services/wallpaper/macos/mac-wallpaper-backend.mm
+	src/services/snippet/macos-snippet-server.hpp
+	src/services/snippet/macos-snippet-server.mm
+	src/services/update/macos-update-installer.hpp
+	src/services/update/macos-update-installer.mm
+	src/services/permissions/macos-permission-service.mm
+	src/services/autostart/macos-login-item.hpp
+	src/services/autostart/macos-login-item.mm
+	src/services/desktop-notification/macos/macos-notification-client.hpp
+	src/services/desktop-notification/macos/macos-notification-client.mm
+	src/services/file-chooser/macos/mac-file-chooser.hpp
+	src/services/file-chooser/macos/mac-file-chooser.mm
+	src/services/menu-bar/macos-menu-bar.hpp
+	src/services/menu-bar/macos-menu-bar.mm
+	src/app-platform.hpp
+	src/app-platform-macos.mm
+	src/builtins/macrolight/menu-bar-search-view-host.hpp
+	src/builtins/macrolight/search-menu-bar-command.hpp
+)
+set_source_files_properties(
+	src/services/screenshots/macos/macos-screenshot-provider.mm
+	src/ui/image/mac-file-icon-loader.mm
+	src/ui/image/mac-file-thumbnail-loader.mm
+	src/services/wallpaper/macos/mac-wallpaper-backend.mm
+	src/services/app-service/macos/mac-app.mm
+	src/services/app-service/macos/mac-app-database.mm
+	src/services/app-runtime/macos/mac-app-runtime.mm
+	src/services/clipboard/macos/macos-clipboard-server.mm
+	src/root-search/macos-settings/macos-settings-root-provider.mm
+	src/services/apple-shortcuts/apple-shortcuts.mm
+	src/services/files-service/macos/spotlight-file-indexer.mm
+	src/services/files-service/macos/spotlight-recent-files-provider.mm
+	src/services/tray/macos/tray-service-macos.mm
+	src/services/paste/macos-paste-service.mm
+	src/services/selection/macos-selection-service.mm
+	src/services/power-manager/macos/macos-power-manager.mm
+	src/services/window-manager/macos/macos-window.mm
+	src/services/window-manager/macos/macos-window-manager.mm
+	src/services/snippet/macos-snippet-server.mm
+	src/services/update/macos-update-installer.mm
+	src/services/permissions/macos-permission-service.mm
+	src/services/autostart/macos-login-item.mm
+	src/services/desktop-notification/macos/macos-notification-client.mm
+	src/services/file-chooser/macos/mac-file-chooser.mm
+	src/services/menu-bar/macos-menu-bar.mm
+	src/app-platform-macos.mm
+	PROPERTIES COMPILE_OPTIONS "-fobjc-arc")
+list(APPEND LIBS "-framework ServiceManagement" "-framework UserNotifications" "-framework ScriptingBridge")
+list(APPEND LIBS "-framework QuickLookThumbnailing" "-framework CoreGraphics")
 
-	if (AUTO_ENABLE_AUTOSTART)
-		add_compile_definitions(AUTO_ENABLE_AUTOSTART)
-	endif()
-
-elseif (WIN32)
-	list(APPEND SRCS
-		src/app-platform.cpp
-		src/ui/image/win-file-icon-loader.hpp
-		src/ui/image/win-file-icon-loader.cpp
-		src/services/app-service/windows/win-app.hpp
-		src/services/app-service/windows/win-app-database.hpp
-		src/services/app-service/windows/win-app-database.cpp
-		src/services/global-shortcuts/windows-global-shortcut-backend.hpp
-		src/services/global-shortcuts/windows-global-shortcut-backend.cpp
-		src/internal/keyboard/windows-layout-resolver.hpp
-		src/internal/keyboard/windows-layout-resolver.cpp
-		src/services/clipboard/windows/windows-clipboard-server.hpp
-		src/services/clipboard/windows/windows-clipboard-server.cpp
-		src/services/clipboard/windows/windows-image-mime.hpp
-		src/services/clipboard/windows/windows-image-mime.cpp
-		src/services/tray/windows/tray-service-windows.hpp
-		src/services/tray/windows/tray-service-windows.cpp
-		src/services/paste/windows-paste-service.hpp
-		src/services/paste/windows-paste-service.cpp
-		src/services/selection/windows-selection-service.hpp
-		src/services/selection/windows-selection-service.cpp
-		src/services/snippet/windows-snippet-server.hpp
-		src/services/snippet/windows-snippet-server.cpp
-		src/services/files-service/windows/win-file-candidates.hpp
-		src/services/files-service/windows/win-file-candidates.cpp
-		src/services/files-service/windows/wsearch/win-file-indexer.hpp
-		src/services/files-service/windows/wsearch/win-file-indexer.cpp
-		src/services/files-service/windows/everything/everything-client.hpp
-		src/services/files-service/windows/everything/everything-window-client.hpp
-		src/services/files-service/windows/everything/everything-window-client.cpp
-		src/services/files-service/windows/everything/everything-pipe-client.hpp
-		src/services/files-service/windows/everything/everything-pipe-client.cpp
-		src/services/files-service/windows/everything/everything-file-indexer.hpp
-		src/services/files-service/windows/everything/everything-file-indexer.cpp
-		src/services/files-service/windows/win-file-indexer-selector.hpp
-		src/services/files-service/windows/win-file-indexer-selector.cpp
-		src/services/files-service/windows/win-recent-files-provider.hpp
-		src/services/files-service/windows/win-recent-files-provider.cpp
-		src/services/window-manager/windows/windows-window.hpp
-		src/services/window-manager/windows/virtual-desktops.hpp
-		src/services/window-manager/windows/virtual-desktops.cpp
-		src/services/window-manager/windows/windows-window-manager.hpp
-		src/services/window-manager/windows/windows-window-manager.cpp
-		src/services/app-runtime/windows/win-app-runtime.hpp
-		src/services/app-runtime/windows/win-app-runtime.cpp
-		src/root-search/windows-settings/windows-settings-root-provider.hpp
-		src/root-search/windows-settings/windows-settings-root-provider.cpp
-		src/root-search/control-panel/control-panel-root-provider.hpp
-		src/root-search/control-panel/control-panel-root-provider.cpp
-		src/services/url-scheme/win-url-scheme-registrar.hpp
-		src/services/url-scheme/win-url-scheme-registrar.cpp
-		src/services/desktop-notification/windows/windows-notification-client.hpp
-		src/services/desktop-notification/windows/windows-notification-client.cpp
-		src/services/wallpaper/windows/windows-wallpaper-backend.hpp
-		src/services/wallpaper/windows/windows-wallpaper-backend.cpp
-		src/services/audio-control/windows/wasapi-audio-control.hpp
-		src/services/audio-control/windows/wasapi-audio-control.cpp
-		src/services/media-control/windows/windows-media-control.hpp
-		src/services/media-control/windows/windows-media-control.cpp
-		src/services/power-manager/windows/windows-power-manager.hpp
-		src/services/power-manager/windows/windows-power-manager.cpp
-		src/utils/win-chassis.hpp
-		src/utils/win-chassis.cpp
-		src/services/update/windows-update-installer.hpp
-		src/services/update/windows-update-installer.cpp
-	)
-	list(APPEND LIBS shell32 ole32 shlwapi user32 gdi32 advapi32 version windowsapp dwmapi comctl32 uuid uiautomationcore powrprof everything-sdk3 wintrust crypt32)
-	add_compile_definitions(VICINAE_BUNDLE_ID="${VICINAE_BUNDLE_ID}")
-else()
-	list(APPEND SRCS
-		src/app-platform.cpp
-		src/services/app-runtime/linux/linux-app-runtime.hpp
-		src/services/app-runtime/linux/linux-app-runtime.cpp
-	)
-endif()
-
-if(NOT APPLE)
-	list(APPEND SRCS src/services/permissions/permission-service-stub.cpp)
+if (AUTO_ENABLE_AUTOSTART)
+	add_compile_definitions(AUTO_ENABLE_AUTOSTART)
 endif()
 
 if (ENABLE_ONBOARDING)
@@ -1144,153 +971,9 @@ list(APPEND SRCS
 	src/services/global-shortcuts/config-global-shortcuts.cpp
 )
 
-if (NOT WIN32 AND NOT APPLE)
-	list(APPEND LIBS qalculate)
-	list(APPEND SRCS
-		src/services/calculator-service/qalculate/qalculate-backend.hpp
-		src/services/calculator-service/qalculate/qalculate-backend.cpp
-	)
-endif()
-
 list(APPEND SRCS ${CMAKE_CURRENT_BINARY_DIR}/resources-core.qrc)
 if (TYPESCRIPT_EXTENSIONS)
     list(APPEND SRCS ${CMAKE_CURRENT_BINARY_DIR}/resources-extensions.qrc)
-endif()
-
-if (AUTO_INSTALL_BROWSER_MANIFESTS)
-	add_compile_definitions(
-		AUTO_INSTALL_BROWSER_MANIFESTS
-		NATIVE_MESSAGING_HOST="${NATIVE_MESSAGING_HOST}"
-		CHROME_EXTENSION_ID="${CHROME_EXTENSION_ID}"
-		FIREFOX_EXTENSION_ID="${FIREFOX_EXTENSION_ID}"
-	)
-	list(APPEND SRCS
-		src/services/browser-extension/native-host-installer.hpp
-		src/services/browser-extension/native-host-installer.cpp
-	)
-endif()
-
-if (UNIX AND NOT APPLE)
-	list(APPEND SRCS
-		src/services/clipboard/gnome/gnome-clipboard-server.hpp
-		src/services/clipboard/gnome/gnome-clipboard-server.cpp
-		src/services/app-service/xdg/xdg-app-database.hpp
-		src/services/app-service/xdg/xdg-app-database.cpp
-		src/services/app-service/xdg/xdg-app.cpp
-		src/root-search/kde-settings/kde-settings-root-provider.hpp
-		src/root-search/kde-settings/kde-settings-root-provider.cpp
-		src/services/file-chooser/xdp-file-chooser/xdp-file-chooser.hpp
-		src/services/file-chooser/xdp-file-chooser/xdp-file-chooser.cpp
-		src/services/power-manager/systemd/systemd-power-manager.cpp
-		src/services/tray-host/sni/sni-types.hpp
-		src/services/tray-host/sni/sni-types.cpp
-		src/services/tray-host/sni/sni-tray-host.hpp
-		src/services/tray-host/sni/sni-tray-host.cpp
-		src/services/tray-host/sni/sni-watcher.hpp
-		src/services/tray-host/sni/sni-watcher.cpp
-		src/services/tray/linux/tray-service-linux.hpp
-		src/services/tray/linux/tray-service-linux.cpp
-		src/services/desktop-notification/freedesktop/freedesktop-notification-client.cpp
-
-		src/services/media-control/mpris/mpris-media-control.hpp
-		src/services/media-control/mpris/mpris-media-control.cpp
-		src/services/media-control/mpris/mpris-metadata.hpp
-		src/services/media-control/mpris/mpris-metadata.cpp
-
-		src/services/paste/linux-paste-service.cpp
-		src/services/selection/linux-selection-service.cpp
-
-		src/services/input-server/linux-input-server.hpp
-		src/services/input-server/linux-input-server.cpp
-		src/services/snippet/linux-snippet-server.hpp
-		src/services/snippet/linux-snippet-server.cpp
-
-		src/services/global-shortcuts/xkb-keysym.hpp
-		src/services/global-shortcuts/xkb-keysym.cpp
-
-		src/services/global-shortcuts/x11-global-shortcut-backend.hpp
-		src/services/global-shortcuts/x11-global-shortcut-backend.cpp
-
-		src/internal/icon-theme-db/icon-theme-db.cpp
-
-		src/services/window-manager/hyprland/hyprland.cpp
-		src/services/window-manager/hyprland/hypr-listener.hpp
-		src/services/window-manager/hyprland/hypr-listener.cpp
-		src/services/window-manager/hyprland/hyprctl.cpp
-		src/services/window-manager/hyprland/hypr-workspace.cpp
-		src/services/window-manager/hyprland/hypr-window.cpp
-		src/services/window-manager/niri/niri.cpp
-		src/services/window-manager/mango/mango.cpp
-		src/services/window-manager/gnome/gnome-window-manager.cpp
-		src/services/window-manager/gnome/gnome-window.cpp
-		src/services/window-manager/gnome/gnome-workspace.cpp
-		src/services/window-manager/gnome/gnome-listener.cpp
-		src/services/window-manager/abstract-wayland-window-manager.cpp
-		src/services/window-manager/wayland/wayland.cpp
-		src/services/window-manager/kde/kde-window-manager.hpp
-		src/services/window-manager/kde/kde-window-manager.cpp
-		src/services/window-manager/x11/x11-window-manager.cpp
-		src/services/window-manager/x11/x11-event-listener.cpp
-		src/services/window-manager/x11/x11-window.cpp
-
-		src/services/wallpaper/gnome/gnome-wallpaper-backend.cpp
-		src/services/wallpaper/swww/swww-wallpaper-backend.cpp
-		src/services/wallpaper/hyprpaper/hyprpaper-wallpaper-backend.cpp
-		src/services/wallpaper/kde/kde-wallpaper-backend.cpp
-		src/services/wallpaper/cinnamon/cinnamon-wallpaper-backend.cpp
-		src/services/wallpaper/mate/mate-wallpaper-backend.cpp
-
-	)
-
-	# Add XCB (X11 C Bindings) library for X11 window manager support
-	find_package(X11 REQUIRED)
-	if (X11_FOUND)
-		list(APPEND LIBS X11::xcb X11::xcb_keysyms X11::xcb_xkb)
-		message(STATUS "XCB library found for X11 window manager support")
-	endif()
-
-    include("Wayland")
-
-	# only needed to provide the xdg_* interface symbols referenced by the
-	# generated wlr-layer-shell protocol code
-	wayland_system_protocol(XDG_SHELL_XML "stable/xdg-shell/xdg-shell.xml")
-	wayland_generate_protocol(${XDG_SHELL_XML})
-
-	wayland_system_protocol(EXT_BACKGROUND_EFFECT_XML "staging/ext-background-effect/ext-background-effect-v1.xml")
-	wayland_system_protocol(EXT_DATA_CONTROL_XML "staging/ext-data-control/ext-data-control-v1.xml")
-	wayland_system_protocol(KEYBOARD_SHORTCUTS_INHIBIT_XML "unstable/keyboard-shortcuts-inhibit/keyboard-shortcuts-inhibit-unstable-v1.xml")
-	wayland_system_protocol(XDG_ACTIVATION_XML "staging/xdg-activation/xdg-activation-v1.xml")
-
-	list(APPEND LIBS xkbcommon xkbcommon-x11)
-
-	# Common Wayland support files
-	list(APPEND SRCS
-		src/internal/wayland/output-tracker.cpp
-		src/internal/wayland/layer-shell.cpp
-		src/internal/wayland/xdg-activation.cpp
-		src/services/window-material/ext-background-effect-v1-manager.cpp
-		src/services/shortcut-inhibit/wayland-shortcut-inhibit-manager.cpp
-		src/services/clipboard/data-control/data-control-clipboard-server.hpp
-		src/services/clipboard/data-control/data-control-clipboard-server.cpp
-
-		src/services/global-shortcuts/vicinae-hotkey-global-shortcut-backend.hpp
-		src/services/global-shortcuts/vicinae-hotkey-global-shortcut-backend.cpp
-		src/services/global-shortcuts/xx-hotkey-global-shortcut-backend.hpp
-		src/services/global-shortcuts/xx-hotkey-global-shortcut-backend.cpp
-
-		src/internal/keyboard/xkb-layout-resolver.hpp
-		src/internal/keyboard/xkb-layout-resolver.cpp
-		src/internal/keyboard/wayland-layout-resolver.hpp
-		src/internal/keyboard/wayland-layout-resolver.cpp
-		src/internal/keyboard/x11-layout-resolver.hpp
-		src/internal/keyboard/x11-layout-resolver.cpp
-
-		src/services/files-service/file-indexer/file-indexer.hpp
-		src/services/files-service/file-indexer/file-indexer.cpp
-		src/services/files-service/linux/xbel-recent-files-provider.hpp
-		src/services/files-service/linux/xbel-recent-files-provider.cpp
-	)
-
 endif()
 
 include("Figura")
@@ -1343,55 +1026,27 @@ figura_compile(
 	OUTPUT snippet-client.hpp
 )
 
-if (UNIX AND NOT APPLE)
-	figura_compile(
-		CLIENT
-		PROTO "${FIGURA_DIR}/file-indexer.fig"
-		LANG glaze-qt
-		NAMESPACE file_indexer_gen
-		OUTPUT file-indexer-client.hpp
-	)
-endif()
-
-
 qt_add_executable(${TARGET} ${SRCS})
 
-if (UNIX AND NOT APPLE)
-	qt6_generate_wayland_protocol_client_sources(${TARGET}
-		PRIVATE_CODE
-		FILES
-			${EXT_BACKGROUND_EFFECT_XML}
-			${EXT_DATA_CONTROL_XML}
-			${KEYBOARD_SHORTCUTS_INHIBIT_XML}
-			${XDG_ACTIVATION_XML}
-			${CMAKE_SOURCE_DIR}/src/wayland-protocols/vicinae-hotkey-v1.xml
-			${CMAKE_SOURCE_DIR}/src/wayland-protocols/xx-hotkey-v1.xml
-			${CMAKE_SOURCE_DIR}/src/wayland-protocols/wlr-foreign-toplevel-management-unstable-v1.xml
-			${CMAKE_SOURCE_DIR}/src/wayland-protocols/wlr-layer-shell-unstable-v1.xml
-	)
-endif()
-
-vicinae_enable_utf8(${TARGET})
+macrolight_enable_utf8(${TARGET})
 
 include(EmbedFile)
 embed_file(${TARGET} "${EXTRA_DIR}/theme-template.toml" THEME_TEMPLATE)
 
-if(APPLE)
-	set(VICINAE_BUNDLE_EXECUTABLE "Vicinae")
-	set(VICINAE_BUNDLE_SHORT_VERSION "${VICINAE_GIT_TAG}")
-	string(REGEX REPLACE "^v" "" VICINAE_BUNDLE_SHORT_VERSION "${VICINAE_BUNDLE_SHORT_VERSION}")
-	if(NOT VICINAE_BUNDLE_SHORT_VERSION MATCHES "^[0-9]+(\\.[0-9]+)*$")
-		set(VICINAE_BUNDLE_SHORT_VERSION "0.0.0")
-	endif()
-	get_git_commit_count(VICINAE_BUNDLE_VERSION)
-	configure_file(
-		"${CMAKE_SOURCE_DIR}/extra/Info.plist.in"
-		"${CMAKE_BINARY_DIR}/Info.plist"
-		@ONLY
-	)
+set(MACROLIGHT_BUNDLE_EXECUTABLE "MacroLight")
+set(MACROLIGHT_BUNDLE_SHORT_VERSION "${MACROLIGHT_GIT_TAG}")
+string(REGEX REPLACE "^v" "" MACROLIGHT_BUNDLE_SHORT_VERSION "${MACROLIGHT_BUNDLE_SHORT_VERSION}")
+if(NOT MACROLIGHT_BUNDLE_SHORT_VERSION MATCHES "^[0-9]+(\\.[0-9]+)*$")
+	set(MACROLIGHT_BUNDLE_SHORT_VERSION "0.0.0")
 endif()
+get_git_commit_count(MACROLIGHT_BUNDLE_VERSION)
+configure_file(
+	"${CMAKE_SOURCE_DIR}/extra/Info.plist.in"
+	"${CMAKE_BINARY_DIR}/Info.plist"
+	@ONLY
+)
 
-set(VICINAE_QML_FILES
+set(MACROLIGHT_QML_FILES
 	src/ui/qml/launcher/LauncherWindow.qml
 	src/ui/qml/launcher/LauncherWindowBase.qml
 	src/ui/qml/launcher/LauncherAppearance.qml
@@ -1460,7 +1115,6 @@ set(VICINAE_QML_FILES
 	src/ui/qml/views/ChatGreeting.qml
 	src/ui/qml/views/ChatTranscript.qml
 	src/ui/qml/chat/ChatWindow.qml
-	src/ui/qml/notes/NotesWindow.qml
 	src/ui/qml/chat/ChatSidebar.qml
 	src/ui/qml/chat/ChatConversation.qml
 	src/ui/qml/views/QuickAIView.qml
@@ -1512,8 +1166,6 @@ set(VICINAE_QML_FILES
 	src/ui/qml/views/CreateExtensionFormView.qml
 	src/ui/qml/launcher/ArgCompleter.qml
 	src/ui/qml/views/DetailListView.qml
-	src/ui/qml/views/StoreListingView.qml
-	src/ui/qml/views/StoreDetailView.qml
 	src/ui/qml/views/IntroView.qml
 	src/ui/qml/detail/ImageViewer.qml
 	src/ui/qml/markdown/MarkdownView.qml
@@ -1545,8 +1197,6 @@ set(VICINAE_QML_FILES
 	src/ui/qml/views/EditKeywordsFormView.qml
 	src/ui/qml/launcher/HorizontalLoadingBar.qml
 	src/ui/qml/views/SearchFilesView.qml
-	src/ui/qml/views/BrowserBookmarksView.qml
-	src/ui/qml/views/BrowserHistoryView.qml
 	src/ui/qml/detail/TextViewer.qml
 	src/ui/qml/detail/FilePreview.qml
 	src/ui/qml/detail/ImagePreview.qml
@@ -1591,55 +1241,34 @@ set(VICINAE_QML_FILES
 	src/ui/qml/onboarding/OnboardingWindow.qml
 )
 
-if(WAYLAND_LAYER_SHELL)
-	list(APPEND VICINAE_QML_FILES
-		src/ui/qml/launcher/LauncherWindowLayerShell.qml
-		src/ui/qml/hud/HudWindowLayerShell.qml
-	)
-endif()
+list(APPEND MACROLIGHT_QML_FILES
+	src/ui/qml/launcher/LauncherWindowMacOS.qml
+	src/ui/qml/launcher/LauncherAppearanceMacOS.qml
+	src/ui/qml/launcher/ScrollFadeMacOS.qml
+	src/ui/qml/controls/RoundedClipMacOS.qml
+	src/ui/qml/launcher/SearchBarMacOS.qml
+	src/ui/qml/launcher/LauncherStatusBarMacOS.qml
+	src/ui/qml/launcher/FloatingControlMacOS.qml
+	src/ui/qml/onboarding/OnboardingWindowMacOS.qml
+	src/ui/qml/hud/HudWindowMacOS.qml
+	src/ui/qml/controls/CompletionPanelMacOS.qml
+	src/ui/qml/controls/PopupMaterialMacOS.qml
+	src/ui/qml/controls/MaterialColorsMacOS.qml
+	src/ui/qml/controls/ContentDividerMacOS.qml
+	src/ui/qml/controls/PopupItemBackgroundMacOS.qml
+	src/ui/qml/controls/GlassSurfaceMacOS.qml
+	src/ui/qml/chat/ChatWindowMacOS.qml
+	src/ui/qml/settings/SettingsWindowMacOS.qml
+)
+set_source_files_properties(src/ui/qml/controls/MaterialColorsMacOS.qml PROPERTIES QT_QML_SINGLETON_TYPE TRUE)
 
-if(APPLE)
-	list(APPEND VICINAE_QML_FILES
-		src/ui/qml/launcher/LauncherWindowMacOS.qml
-		src/ui/qml/launcher/LauncherAppearanceMacOS.qml
-		src/ui/qml/launcher/ScrollFadeMacOS.qml
-		src/ui/qml/controls/RoundedClipMacOS.qml
-		src/ui/qml/launcher/SearchBarMacOS.qml
-		src/ui/qml/launcher/LauncherStatusBarMacOS.qml
-		src/ui/qml/launcher/FloatingControlMacOS.qml
-		src/ui/qml/onboarding/OnboardingWindowMacOS.qml
-		src/ui/qml/hud/HudWindowMacOS.qml
-		src/ui/qml/controls/CompletionPanelMacOS.qml
-		src/ui/qml/controls/PopupMaterialMacOS.qml
-		src/ui/qml/controls/MaterialColorsMacOS.qml
-		src/ui/qml/controls/ContentDividerMacOS.qml
-		src/ui/qml/controls/PopupItemBackgroundMacOS.qml
-		src/ui/qml/controls/GlassSurfaceMacOS.qml
-		src/ui/qml/chat/ChatWindowMacOS.qml
-		src/ui/qml/notes/NotesWindowMacOS.qml
-		src/ui/qml/settings/SettingsWindowMacOS.qml
-	)
-	set_source_files_properties(src/ui/qml/controls/MaterialColorsMacOS.qml PROPERTIES QT_QML_SINGLETON_TYPE TRUE)
-endif()
-
-if(WIN32)
-	list(APPEND VICINAE_QML_FILES
-		src/ui/qml/chat/ChatWindowWindows.qml
-		src/ui/qml/notes/NotesWindowWindows.qml
-		src/ui/qml/settings/SettingsWindowWindows.qml
-		src/ui/qml/launcher/LauncherWindowWindows.qml
-		src/ui/qml/hud/HudWindowWindows.qml
-	)
-endif()
-
-# Strip directory prefix so resources are qrc:/Vicinae/Foo.qml
-foreach(qml_file IN LISTS VICINAE_QML_FILES)
+# Strip directory prefix so resources are qrc:/MacroLight/Foo.qml
+foreach(qml_file IN LISTS MACROLIGHT_QML_FILES)
 	get_filename_component(alias ${qml_file} NAME)
 	set_source_files_properties(${qml_file} PROPERTIES QT_RESOURCE_ALIAS ${alias})
 endforeach()
 
-set(VICINAE_QML_SOURCES
-	src/ui/windows/notes-window-controller.hpp
+set(MACROLIGHT_QML_SOURCES
 	src/ui/quick/attachment-model.hpp
 	src/ui/quick/attachment-content.hpp
 	src/ui/quick/source-blend-rect.hpp
@@ -1658,7 +1287,6 @@ set(VICINAE_QML_SOURCES
 	src/ui/quick/text-document-edit.cpp
 	src/ui/quick/completion-model.hpp
 	src/ui/views/detail-list-view-host.hpp
-	src/ui/views/store-detail-host.hpp
 	src/ui/quick/markdown-model.hpp
 	src/ui/quick/markdown-document.hpp
 	src/ui/quick/document-controller.hpp
@@ -1676,29 +1304,19 @@ set(VICINAE_QML_SOURCES
 	${CMAKE_SOURCE_DIR}/vendor/kirigami-wheelhandler/wheelhandler.cpp
 )
 
-if(APPLE)
-	list(APPEND VICINAE_QML_SOURCES
-		src/ui/quick/macos-chrome-attached.hpp
-		src/ui/quick/macos-chrome-attached.mm
-	)
-endif()
-
-if(WIN32)
-	list(APPEND VICINAE_QML_SOURCES
-		src/ui/quick/windows-chrome-attached.hpp
-		src/ui/quick/windows-chrome-attached.cpp
-		src/ui/windows/launcher-window-platform.cpp
-	)
-endif()
+list(APPEND MACROLIGHT_QML_SOURCES
+	src/ui/quick/macos-chrome-attached.hpp
+	src/ui/quick/macos-chrome-attached.mm
+)
 
 qt_add_qml_module(${TARGET}
-	URI Vicinae
+	URI MacroLight
 	IMPORT_PATH ${CMAKE_BINARY_DIR}/qml
 	VERSION 1.0
 	RESOURCE_PREFIX /qt/qml
-	QML_FILES ${VICINAE_QML_FILES}
-	SOURCES ${VICINAE_QML_SOURCES}
-	DEPENDENCIES QtQuick Vicinae.Editor
+	QML_FILES ${MACROLIGHT_QML_FILES}
+	SOURCES ${MACROLIGHT_QML_SOURCES}
+	DEPENDENCIES QtQuick MacroLight.Editor
 	NO_PLUGIN
 )
 
@@ -1713,13 +1331,7 @@ qt6_add_shaders(${TARGET} "sourceblend_shaders"
 		src/ui/quick/shaders/sourceblend.frag
 )
 
-if(Qt6_FOUND AND NOT WIN32)
-	qt_import_plugins(${TARGET}
-        INCLUDE Qt6::QWaylandIntegrationPlugin
-    )
-endif()
-
-# src/ui/quick holds the C++ types registered into the Vicinae QML module. It must be on the
+# src/ui/quick holds the C++ types registered into the MacroLight QML module. It must be on the
 # include path because the generated type registration file includes those headers by basename.
 target_include_directories(${TARGET} PRIVATE
 	${CMAKE_CURRENT_SOURCE_DIR}/src
@@ -1737,9 +1349,8 @@ target_include_directories(${TARGET} PRIVATE
 	${CMAKE_CURRENT_SOURCE_DIR}/src/script
 	${CMAKE_CURRENT_SOURCE_DIR}/src/extension/views
 	${CMAKE_CURRENT_SOURCE_DIR}/src/builtins/shortcut
-	${CMAKE_CURRENT_SOURCE_DIR}/src/builtins/vicinae
+	${CMAKE_CURRENT_SOURCE_DIR}/src/builtins/macrolight
 	${CMAKE_CURRENT_SOURCE_DIR}/src/builtins/clipboard/history
-	${CMAKE_CURRENT_SOURCE_DIR}/src/builtins/browser
 	${CMAKE_CURRENT_SOURCE_DIR}/src/builtins/file
 	${CMAKE_CURRENT_SOURCE_DIR}/src/builtins/font
 	${CMAKE_CURRENT_SOURCE_DIR}/src/builtins/developer
@@ -1758,33 +1369,29 @@ qt_add_resources(${TARGET} math_licenses
 	FILES "${MATHTEXT_SOURCE_DIR}/LICENSE" "${MATHTEXT_SOURCE_DIR}/lib/jkqtmathtext/resources/xits/OFL.txt"
 )
 
-if (APPLE)
-	add_dependencies(${TARGET} MediaRemoteAdapter)
-	FetchContent_GetProperties(mediaremoteadapter SOURCE_DIR MEDIAREMOTE_ADAPTER_SOURCE_DIR)
-	set_source_files_properties("${MEDIAREMOTE_ADAPTER_SOURCE_DIR}/LICENSE" PROPERTIES QT_RESOURCE_ALIAS "MediaRemoteAdapter.txt")
-	qt_add_resources(${TARGET} mediaremote_licenses
-		PREFIX "/licenses"
-		FILES "${MEDIAREMOTE_ADAPTER_SOURCE_DIR}/LICENSE"
+add_dependencies(${TARGET} MediaRemoteAdapter)
+FetchContent_GetProperties(mediaremoteadapter SOURCE_DIR MEDIAREMOTE_ADAPTER_SOURCE_DIR)
+set_source_files_properties("${MEDIAREMOTE_ADAPTER_SOURCE_DIR}/LICENSE" PROPERTIES QT_RESOURCE_ALIAS "MediaRemoteAdapter.txt")
+qt_add_resources(${TARGET} mediaremote_licenses
+	PREFIX "/licenses"
+	FILES "${MEDIAREMOTE_ADAPTER_SOURCE_DIR}/LICENSE"
+)
+if (CMAKE_BUILD_TYPE STREQUAL "Debug" OR MACROLIGHT_DEV_MODE)
+	target_compile_definitions(${TARGET} PRIVATE
+		MEDIAREMOTE_ADAPTER_DEV_SCRIPT="${MEDIAREMOTE_ADAPTER_SOURCE_DIR}/bin/mediaremote-adapter.pl"
+		MEDIAREMOTE_ADAPTER_DEV_FRAMEWORK="$<TARGET_BUNDLE_DIR:MediaRemoteAdapter>"
 	)
-	if (CMAKE_BUILD_TYPE STREQUAL "Debug" OR VICINAE_DEV_MODE)
-		target_compile_definitions(${TARGET} PRIVATE
-			MEDIAREMOTE_ADAPTER_DEV_SCRIPT="${MEDIAREMOTE_ADAPTER_SOURCE_DIR}/bin/mediaremote-adapter.pl"
-			MEDIAREMOTE_ADAPTER_DEV_FRAMEWORK="$<TARGET_BUNDLE_DIR:MediaRemoteAdapter>"
-		)
-	endif()
 endif()
 
 target_link_libraries(${TARGET} PRIVATE ${LIBS})
-if(APPLE)
-	target_link_libraries(${TARGET} PRIVATE "-framework AppKit" "-framework AVFoundation" "-framework QuartzCore" "-framework UniformTypeIdentifiers" "-framework Carbon" "-framework CoreServices" "-framework ApplicationServices" "-framework CoreAudio" "-framework CoreFoundation" "-framework Security" "-F/System/Library/PrivateFrameworks" "-framework login")
-endif()
+target_link_libraries(${TARGET} PRIVATE "-framework AppKit" "-framework AVFoundation" "-framework QuartzCore" "-framework UniformTypeIdentifiers" "-framework Carbon" "-framework CoreServices" "-framework ApplicationServices" "-framework CoreAudio" "-framework CoreFoundation" "-framework Security" "-F/System/Library/PrivateFrameworks" "-framework login")
 
-if(APPLE AND DEFINED ENV{VICINAE_CODESIGN_IDENTITY})
+if (DEFINED ENV{MACROLIGHT_CODESIGN_IDENTITY})
 	add_custom_command(TARGET ${TARGET} POST_BUILD
-		COMMAND codesign --force --identifier ${VICINAE_BUNDLE_ID}
-			--sign "$ENV{VICINAE_CODESIGN_IDENTITY}" $<TARGET_FILE:${TARGET}>
+		COMMAND codesign --force --identifier ${MACROLIGHT_BUNDLE_ID}
+			--sign "$ENV{MACROLIGHT_CODESIGN_IDENTITY}" $<TARGET_FILE:${TARGET}>
 		VERBATIM
-		COMMENT "codesign ${TARGET} ($ENV{VICINAE_CODESIGN_IDENTITY})")
+		COMMENT "codesign ${TARGET} ($ENV{MACROLIGHT_CODESIGN_IDENTITY})")
 endif()
 
 target_compile_features(${TARGET} PUBLIC cxx_std_23)
@@ -1793,10 +1400,8 @@ target_compile_features(${TARGET} PUBLIC cxx_std_23)
 # which trigger a hard error inside glaze's tuplet-based reflection over structs
 # whose fields contain variants. Compile this file in C++26 mode on Apple so
 # libc++'s SFINAE on variant::operator< makes the synthesis short-circuit.
-if(APPLE)
-	set_source_files_properties(src/extension/model/model-deser.cpp
-		PROPERTIES COMPILE_OPTIONS "-std=gnu++26")
-endif()
+set_source_files_properties(src/extension/model/model-deser.cpp
+	PROPERTIES COMPILE_OPTIONS "-std=gnu++26")
 
 if (USE_PRECOMPILED_HEADERS)
 	message(STATUS "Precompiled headers are enabled")
@@ -1806,82 +1411,9 @@ else()
 	message(STATUS "Precompiled headers are disabled")
 endif()
 
-# Include sources excluded from the current platform's target.
-file(GLOB_RECURSE VICINAE_I18N_SOURCES CONFIGURE_DEPENDS
-	${CMAKE_CURRENT_SOURCE_DIR}/src/*.hpp
-	${CMAKE_CURRENT_SOURCE_DIR}/src/*.cpp
-	${CMAKE_CURRENT_SOURCE_DIR}/src/*.mm)
-
-qt_add_translations(${TARGET}
-	SOURCE_TARGETS ${TARGET} vicinae-editor
-	TS_FILE_BASE vicinae
-	TS_FILES
-		${CMAKE_CURRENT_SOURCE_DIR}/translations/vicinae_de.ts
-		${CMAKE_CURRENT_SOURCE_DIR}/translations/vicinae_es_ES.ts
-		${CMAKE_CURRENT_SOURCE_DIR}/translations/vicinae_fr.ts
-		${CMAKE_CURRENT_SOURCE_DIR}/translations/vicinae_it.ts
-		${CMAKE_CURRENT_SOURCE_DIR}/translations/vicinae_ko.ts
-		${CMAKE_CURRENT_SOURCE_DIR}/translations/vicinae_pl.ts
-		${CMAKE_CURRENT_SOURCE_DIR}/translations/vicinae_ru.ts
-		${CMAKE_CURRENT_SOURCE_DIR}/translations/vicinae_uk.ts
-		${CMAKE_CURRENT_SOURCE_DIR}/translations/vicinae_zh_CN.ts
-		${CMAKE_CURRENT_SOURCE_DIR}/translations/vicinae_zh_TW.ts
-	PLURALS_TS_FILE ${CMAKE_CURRENT_SOURCE_DIR}/translations/vicinae_en.ts
-	SOURCES ${VICINAE_I18N_SOURCES}
-	LUPDATE_OPTIONS -locations relative -no-obsolete -tr-function-alias QT_TRANSLATE_NOOP+=LOCAL_MODEL_TR,QT_TRANSLATE_NOOP+=SPEECH_LANGUAGE_TR,QT_TRANSLATE_NOOP+=AI_PROVIDER_TR
-	MERGE_QT_TRANSLATIONS
-	QT_TRANSLATION_CATALOGS qtbase qtdeclarative
-)
-
-if(WIN32)
-	include(WindowsDeploy)
-	vicinae_windows_deploy(${TARGET})
-elseif(NOT APPLE)
-	install(TARGETS ${TARGET}
-		RUNTIME DESTINATION ${VICINAE_LIBEXEC_DIR}
-	)
-endif()
-
-if (BUILD_TESTS AND UNIX AND NOT APPLE)
-	set(TEST_TARGET ${TARGET}-tests)
-	find_package(Catch2 3 REQUIRED)
-	add_executable(${TEST_TARGET}
-		src/internal/keyboard/keyboard.cpp
-		src/internal/keyboard/keybind-manager.cpp
-		src/services/builtin-icon/builtin-icon.hpp
-		src/services/builtin-icon/builtin-icon.cpp
-		src/services/audio-control/pactl/pactl-audio-control.cpp
-		src/services/clipboard/clipboard-mime.cpp
-		src/services/extension-registry/extension-manifest.cpp
-		src/utils/utils.cpp
-		tests/pactl-audio-control.cpp
-		tests/clipboard-mime.cpp
-		tests/extension-manifest.cpp
-	)
-	target_link_libraries(${TEST_TARGET} PRIVATE vicinae::common Qt6::Concurrent glaze::glaze)
-	target_link_libraries(${TEST_TARGET} PRIVATE Catch2::Catch2WithMain Qt6::Core Qt6::Gui)
-	target_compile_features(${TEST_TARGET} PUBLIC cxx_std_23)
-endif()
-
 if(BUILD_TESTS)
 	find_package(Qt6 REQUIRED COMPONENTS Test)
-	qt_add_executable(vicinae-notes-tests
-		tests/notes-invariants.cpp
-		src/services/notes/notes-preferences.hpp
-		src/services/notes/notes-store.hpp
-		src/services/notes/notes-store.cpp
-		src/services/notes/notes-attachments.hpp
-		src/services/notes/notes-attachments.cpp
-		src/services/notes/notes-front-matter.hpp
-		src/services/notes/notes-front-matter.cpp
-		src/builtins/notes/notes-tools.hpp
-		src/builtins/notes/notes-tools.cpp
-	)
-	target_include_directories(vicinae-notes-tests PRIVATE src src/internal src/utils)
-	target_link_libraries(vicinae-notes-tests PRIVATE vicinae::editor vicinae::common vicinae::fuzzy Qt6::Test glaze::glaze)
-	target_link_libraries(vicinae-notes-tests PRIVATE ${CMARK_LIBRARY})
-	target_compile_features(vicinae-notes-tests PRIVATE cxx_std_23)
-	qt_add_executable(vicinae-document-tests
+	qt_add_executable(macrolight-document-tests
 		tests/document-invariants.cpp
 		src/builtins/ai/chat-conversation-model.cpp
 		src/builtins/ai/chat-conversation-model.hpp
@@ -1890,6 +1422,6 @@ if(BUILD_TESTS)
 		src/ui/quick/math-renderer.cpp
 		src/ui/quick/math-renderer.hpp
 	)
-	target_link_libraries(vicinae-document-tests PRIVATE JKQTMathText6 Qt6::Quick Qt6::Svg Qt6::Test glaze::glaze)
-	target_compile_features(vicinae-document-tests PRIVATE cxx_std_23)
+	target_link_libraries(macrolight-document-tests PRIVATE JKQTMathText6 Qt6::Quick Qt6::Svg Qt6::Test glaze::glaze)
+	target_compile_features(macrolight-document-tests PRIVATE cxx_std_23)
 endif()

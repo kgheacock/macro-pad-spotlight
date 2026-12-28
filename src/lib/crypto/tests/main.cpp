@@ -139,9 +139,9 @@ TEST_CASE("HKDF known answer vector") {
 
 TEST_CASE("deriveKey is deterministic and domain-separated") {
   auto master = *generateKey();
-  auto db1 = Crypto::deriveKey(master, "vicinae-db");
-  auto db2 = Crypto::deriveKey(master, "vicinae-db");
-  auto clip = Crypto::deriveKey(master, "vicinae-clipboard");
+  auto db1 = Crypto::deriveKey(master, "macrolight-db");
+  auto db2 = Crypto::deriveKey(master, "macrolight-db");
+  auto clip = Crypto::deriveKey(master, "macrolight-clipboard");
 
   REQUIRE(db1.has_value());
   REQUIRE(db2.has_value());

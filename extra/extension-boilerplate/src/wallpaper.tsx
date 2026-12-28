@@ -7,7 +7,7 @@ import {
 	Toast,
 	Wallpaper,
 	WindowManagement,
-} from "@vicinae/api";
+} from "@macrolight/api";
 import { readdir } from "node:fs/promises";
 import { homedir } from "node:os";
 import { basename, extname, join } from "node:path";

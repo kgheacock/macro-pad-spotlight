@@ -2,7 +2,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Effects
 import QtQuick.Layouts
-import Vicinae
+import MacroLight
 
 Window {
     id: root
@@ -56,7 +56,7 @@ Window {
     visible: false
     color: "transparent"
     flags: Qt.Window | Qt.WindowTitleHint | Qt.WindowCloseButtonHint | Qt.WindowMinimizeButtonHint
-    title: qsTr("Vicinae Settings")
+    title: qsTr("MacroLight Settings")
 
     Shortcut {
         sequences: [StandardKey.Close, StandardKey.Quit]
@@ -250,14 +250,12 @@ Window {
                             id: provenanceIcon
                             visible: {
                                 const p = root.extModel.selectedProvenance;
-                                return root.isExtensionPage && (p === "Raycast" || p === "Vicinae" || p === "Local");
+                                return root.isExtensionPage && (p === "Raycast" || p === "Local");
                             }
                             source: {
                                 const p = root.extModel.selectedProvenance;
                                 if (p === "Raycast")
                                     return Img.icon(BuiltinIcon.Raycast).withFillColor(Theme.toastDanger);
-                                if (p === "Vicinae")
-                                    return Img.icon(BuiltinIcon.Vicinae).withFillColor(Theme.toastWarning);
                                 if (p === "Local")
                                     return Img.icon(BuiltinIcon.Box).withFillColor(Theme.toastInfo);
                                 return "";
@@ -275,8 +273,6 @@ Window {
                                     const p = root.extModel.selectedProvenance;
                                     if (p === "Raycast")
                                         return qsTr("Imported from Raycast");
-                                    if (p === "Vicinae")
-                                        return qsTr("From the Vicinae store");
                                     if (p === "Local")
                                         return qsTr("Locally installed extension");
                                     return "";

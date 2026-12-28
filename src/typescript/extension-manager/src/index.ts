@@ -64,16 +64,16 @@ class ExtensionManager extends manager.ManagerService {
 		const worker = this.acquireWorker(load.env);
 		const client = this.createExtensionClient(worker);
 		const supportPath = path.join(
-			load.vicinae_path,
+			load.macrolight_path,
 			"support",
 			load.extension_id,
 		);
-		const supportInternal = path.join(supportPath, ".vicinae"); // for log stream, cli pid file...
+		const supportInternal = path.join(supportPath, ".macrolight"); // for log stream, cli pid file...
 
 		const stdoutLog = path.join(supportInternal, "stdout.txt");
 		const stderrLog = path.join(supportInternal, "stderr.txt");
 		const assetsPath = path.join(
-			load.vicinae_path,
+			load.macrolight_path,
 			"extensions",
 			load.extension_id,
 			"assets",
@@ -207,7 +207,7 @@ class ExtensionManager extends manager.ManagerService {
 			workerInfo.worker.terminate();
 		} else {
 			// FIXME: we let view commands some time to execute their useEffect cleanup, if they need to.
-			// Currently this has one significant caveat: vicinae won't process incoming requests during the
+			// Currently this has one significant caveat: macrolight won't process incoming requests during the
 			// grace period to avoid unexpected behavior.
 			workerInfo.pendingTermination = setTimeout(() => {
 				workerInfo.worker.terminate();
@@ -279,7 +279,7 @@ class ExtensionManager extends manager.ManagerService {
 	private readonly workerMap = new Map<string, WorkerInfo>();
 }
 
-class Vicinae {
+class MacroLight {
 	private currentMessage: { data: Buffer } = {
 		data: Buffer.from(""),
 	};
@@ -340,7 +340,7 @@ const main = async () => {
 		process.exit(1);
 	}
 
-	new Vicinae();
+	new MacroLight();
 };
 
 main();

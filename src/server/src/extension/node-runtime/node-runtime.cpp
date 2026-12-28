@@ -12,10 +12,7 @@
 #include "environment.hpp"
 #include "internal/http-client.hpp"
 #include "generated/version.h"
-#include "vicinae.hpp"
-#ifdef Q_OS_WIN
-#include "internal/zip/unzip.hpp"
-#endif
+#include "macrolight.hpp"
 
 namespace fs = std::filesystem;
 
@@ -24,12 +21,11 @@ NodeRuntime::NodeRuntime(QObject *parent) : QObject(parent) {
   connect(this, &NodeRuntime::installFailed, this, [this]() { m_downloadStarted = false; });
 }
 
-#ifndef Q_OS_WIN
-// exec node through a hard link so the process shows up as "vicinae-ext-runtime"
+// exec node through a hard link so the process shows up as "macrolight-ext-runtime"
 // instead of a bare "node" in system monitors
 fs::path NodeRuntime::tagged(const fs::path &node) {
   std::error_code ec;
-  const fs::path tagged = node.parent_path() / "vicinae-ext-runtime";
+  const fs::path tagged = node.parent_path() / "macrolight-ext-runtime";
 
   if (fs::equivalent(tagged, node, ec)) return tagged;
 
@@ -44,15 +40,10 @@ fs::path NodeRuntime::tagged(const fs::path &node) {
 
   return tagged;
 }
-#endif
 
 fs::path NodeRuntime::managedExecutable() const {
-  const fs::path dir = Omnicast::dataDir() / "node" / VICINAE_NODE_RUNTIME_VERSION;
-#ifdef Q_OS_WIN
-  return dir / "node.exe";
-#else
+  const fs::path dir = Omnicast::dataDir() / "node" / MACROLIGHT_NODE_RUNTIME_VERSION;
   return dir / "node";
-#endif
 }
 
 std::optional<fs::path> NodeRuntime::executable() {
@@ -69,14 +60,10 @@ std::optional<fs::path> NodeRuntime::executable() {
     return {};
   }
 
-#if VICINAE_NODE_RUNTIME_DOWNLOAD
+#if MACROLIGHT_NODE_RUNTIME_DOWNLOAD
   const fs::path managed = managedExecutable();
   if (std::error_code ec; fs::is_regular_file(managed, ec)) {
-#ifdef Q_OS_WIN
-    return managed;
-#else
     return tagged(managed);
-#endif
   }
 
   if (!m_downloadStarted) download();
@@ -92,15 +79,11 @@ void NodeRuntime::download() {
 
   std::error_code ec;
   fs::create_directories(Omnicast::cacheDir(), ec);
-#ifdef Q_OS_WIN
-  const fs::path archive = Omnicast::cacheDir() / "node.zip";
-#else
   const fs::path archive = Omnicast::cacheDir() / "node.tar.gz";
-#endif
 
-  qInfo() << "Downloading node runtime from" << VICINAE_NODE_RUNTIME_URL;
+  qInfo() << "Downloading node runtime from" << MACROLIGHT_NODE_RUNTIME_URL;
 
-  auto *dl = http::Client().download(VICINAE_NODE_RUNTIME_URL, archive);
+  auto *dl = http::Client().download(MACROLIGHT_NODE_RUNTIME_URL, archive);
 
   connect(dl, &http::Download::finished, this, [this](const fs::path &path) {
     QThreadPool::globalInstance()->start([this, path]() { install(path); });
@@ -121,7 +104,7 @@ void NodeRuntime::install(const fs::path &archive) {
   qInfo() << "Verifying node runtime archive integrity (sha256)" << archive.c_str();
 
   if (!file.open(QIODevice::ReadOnly) || !hash.addData(&file) ||
-      hash.result().toHex() != VICINAE_NODE_RUNTIME_SHA256) {
+      hash.result().toHex() != MACROLIGHT_NODE_RUNTIME_SHA256) {
     qCritical() << "Node runtime archive failed checksum verification, extensions will not work";
     emit installFailed("checksum verification failed");
     return;
@@ -129,7 +112,7 @@ void NodeRuntime::install(const fs::path &archive) {
 
   qInfo() << "Node runtime archive integrity verified";
 
-  const fs::path dest = Omnicast::dataDir() / "node" / VICINAE_NODE_RUNTIME_VERSION;
+  const fs::path dest = Omnicast::dataDir() / "node" / MACROLIGHT_NODE_RUNTIME_VERSION;
 
   fs::remove_all(Omnicast::dataDir() / "node", ec);
   fs::create_directories(dest, ec);
@@ -139,35 +122,17 @@ void NodeRuntime::install(const fs::path &archive) {
     return;
   }
 
-  qInfo() << "Installed node runtime" << VICINAE_NODE_RUNTIME_VERSION;
+  qInfo() << "Installed node runtime" << MACROLIGHT_NODE_RUNTIME_VERSION;
   emit installed();
 }
 
 bool NodeRuntime::extract(const fs::path &archive, const fs::path &dest) {
-#ifdef Q_OS_WIN
-  Unzipper unzip(archive);
-  if (!unzip) {
-    qCritical() << "Failed to open node runtime archive" << archive.c_str();
-    return false;
-  }
-
-  for (auto &entry : unzip.listFiles()) {
-    if (entry.path().filename() != "node.exe") continue;
-    const std::string data = entry.readAll();
-    std::ofstream ofs(dest / "node.exe", std::ios::binary);
-    ofs.write(data.data(), static_cast<std::streamsize>(data.size()));
-    return ofs.good();
-  }
-
-  qCritical() << "node.exe not found in runtime archive";
-  return false;
-#else
-  qInfo() << "Extracting" << VICINAE_NODE_RUNTIME_TAR_MEMBER << "to" << dest.c_str();
+  qInfo() << "Extracting" << MACROLIGHT_NODE_RUNTIME_TAR_MEMBER << "to" << dest.c_str();
 
   QProcess tar;
   tar.setProgram("/usr/bin/tar");
   tar.setArguments(
-      {"-xzf", archive.c_str(), "-C", dest.c_str(), "--strip-components=2", VICINAE_NODE_RUNTIME_TAR_MEMBER});
+      {"-xzf", archive.c_str(), "-C", dest.c_str(), "--strip-components=2", MACROLIGHT_NODE_RUNTIME_TAR_MEMBER});
   tar.start();
 
   if (!tar.waitForFinished(60000) || tar.exitStatus() != QProcess::NormalExit || tar.exitCode() != 0) {
@@ -176,5 +141,4 @@ bool NodeRuntime::extract(const fs::path &archive, const fs::path &dest) {
   }
 
   return true;
-#endif
 }

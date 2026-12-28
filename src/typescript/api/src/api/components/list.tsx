@@ -47,7 +47,7 @@ export declare namespace List {
 		children?: React.ReactNode;
 
 		/**
-		 * Whether to use Vicinae's builtin fuzzy filtering.
+		 * Whether to use MacroLight's builtin fuzzy filtering.
 		 *
 		 * This is turned on by default unless a `onSearchTextChange` handler is passed, indicating that
 		 * custom filtering is desired.
@@ -186,7 +186,7 @@ export declare namespace List {
 
 			/**
 			 * Unique identifier for this item.
-			 * If not explicitly specified, Vicinae will create one automatically.
+			 * If not explicitly specified, MacroLight will create one automatically.
 			 */
 			id?: string;
 

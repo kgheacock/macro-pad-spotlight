@@ -33,7 +33,7 @@ bool CliServerCommand::run(CLI::App *) {
       return false;
     }
 
-    std::println(std::cerr, "Killing existing vicinae server (pid {})...", pingRes->pid);
+    std::println(std::cerr, "Killing existing MacroLight server (pid {})...", pingRes->pid);
 
     if (kill(pingRes->pid, SIGKILL) != 0) {
       std::println(std::cerr, "Failed to kill process: {}", strerror(errno));
@@ -43,10 +43,10 @@ bool CliServerCommand::run(CLI::App *) {
     std::this_thread::sleep_for(std::chrono::milliseconds(200));
   }
 
-  const auto path = vicinae::findServerBinary();
+  const auto path = macrolight::findServerBinary();
 
   if (!path) {
-    std::println(std::cerr, "Could not find vicinae server binary.");
+    std::println(std::cerr, "Could not find MacroLight server binary.");
     return false;
   }
 

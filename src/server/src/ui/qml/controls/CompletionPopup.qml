@@ -2,7 +2,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
-import Vicinae
+import MacroLight
 
 Popup {
     id: root
@@ -171,7 +171,7 @@ Popup {
 
         Loader {
             active: root.nativePanel && Platform.supports("nativePanels")
-            source: "qrc:/qt/qml/Vicinae/CompletionPanelMacOS.qml"
+            source: "qrc:/qt/qml/MacroLight/CompletionPanelMacOS.qml"
         }
 
         PopupMaterial {

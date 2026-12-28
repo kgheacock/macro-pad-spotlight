@@ -5,7 +5,7 @@
 #include <QFileInfo>
 #include <QStandardPaths>
 #include <QTimer>
-#include "vicinae.hpp"
+#include "macrolight.hpp"
 
 namespace AI {
 
@@ -22,15 +22,9 @@ QStringList toolDirectories() {
       home + "/.asdf/shims",
       home + "/.local/share/mise/shims",
       home + "/.local/share/fnm/aliases/default/bin",
-#ifdef Q_OS_MACOS
       home + "/Library/Application Support/fnm/aliases/default/bin",
-#endif
-#ifdef Q_OS_WIN
-      qEnvironmentVariable("APPDATA") + "/npm",
-#else
       QStringLiteral("/opt/homebrew/bin"),
       QStringLiteral("/usr/local/bin"),
-#endif
   };
 
   const QDir nvm(home + "/.nvm/versions/node");

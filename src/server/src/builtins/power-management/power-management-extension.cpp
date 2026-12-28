@@ -16,22 +16,12 @@
 
 struct PowerCommandPreferences {
   bool confirm = true;
-#if !defined(Q_OS_MACOS) && !defined(Q_OS_WIN)
-  std::string customProgram;
-#endif
 };
 
 template <> struct PreferenceSchema<PowerCommandPreferences> {
   Q_DECLARE_TR_FUNCTIONS(PowerCommandPreferences)
 public:
   PreferenceMeta confirm{.label = tr("Ask for confirmation")};
-#if !defined(Q_OS_MACOS) && !defined(Q_OS_WIN)
-  PreferenceMeta customProgram{
-      .title = tr("Custom program"),
-      .description = tr("Custom shell command to run instead of the default implementation"),
-      .required = false,
-  };
-#endif
 };
 
 class PowerManagementCommand : public TypedCallbackCommand<PowerCommandPreferences> {
@@ -50,9 +40,6 @@ public:
     bool const shouldConfirm = prefs.confirm;
     std::optional<QString> customProgram;
 
-#if !defined(Q_OS_MACOS) && !defined(Q_OS_WIN)
-    if (!prefs.customProgram.empty()) customProgram = QString::fromStdString(prefs.customProgram);
-#endif
 
     auto handleConfirm = [this, ctx = controller.context(), customProgram]() {
       auto toast = ctx->services->toastService();
@@ -321,11 +308,4 @@ PowerManagementExtension::PowerManagementExtension() {
   registerCommand<SleepCommand>();
   registerCommand<LockCommand>();
   registerCommand<LogOutCommand>();
-#ifdef Q_OS_WIN
-  registerCommand<HibernateCommand>();
-#elif !defined(Q_OS_MACOS)
-  registerCommand<SuspendCommand>();
-  registerCommand<HibernateCommand>();
-  registerCommand<SoftRebootCommand>();
-#endif
 }

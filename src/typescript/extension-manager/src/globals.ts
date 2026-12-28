@@ -1,8 +1,8 @@
-import type { Environment } from "@vicinae/api";
+import type { Environment } from "@macrolight/api";
 import type { Client } from "./proto/api";
 import type { createRenderer } from "./reconciler";
 
-type VicinaGlobal = {
+type MacroLightGlobal = {
 	client: Client;
 	environ: Environment;
 	preferences: any;
@@ -11,14 +11,14 @@ type VicinaGlobal = {
 };
 
 type Global = typeof globalThis & {
-	vicinae: VicinaGlobal;
+	macrolight: MacroLightGlobal;
 };
 
-(globalThis as Global).vicinae = {
+(globalThis as Global).macrolight = {
 	environ: {} as any,
 	preferences: {} as any,
 	client: {} as any,
 	navigationContext: undefined as any,
 };
 
-export const globalState = (globalThis as Global).vicinae;
+export const globalState = (globalThis as Global).macrolight;

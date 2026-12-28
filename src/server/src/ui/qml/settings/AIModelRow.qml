@@ -1,7 +1,7 @@
 pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Layouts
-import Vicinae
+import MacroLight
 
 // One model of a provider. The state slot has a fixed width so rows never shift between states.
 ColumnLayout {

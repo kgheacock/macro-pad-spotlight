@@ -1,8 +1,8 @@
 import CryptoKit
 import Foundation
 
-@_cdecl("vicinae_random_bytes")
-func vicinae_random_bytes(_ out: UnsafeMutablePointer<UInt8>, _ len: Int) -> Bool {
+@_cdecl("macrolight_random_bytes")
+func macrolight_random_bytes(_ out: UnsafeMutablePointer<UInt8>, _ len: Int) -> Bool {
   if len == 0 { return true }
   let key = SymmetricKey(size: SymmetricKeySize(bitCount: len * 8))
   key.withUnsafeBytes { raw in
@@ -11,8 +11,8 @@ func vicinae_random_bytes(_ out: UnsafeMutablePointer<UInt8>, _ len: Int) -> Boo
   return true
 }
 
-@_cdecl("vicinae_hkdf")
-func vicinae_hkdf(
+@_cdecl("macrolight_hkdf")
+func macrolight_hkdf(
   _ keyPtr: UnsafePointer<UInt8>, _ keyLen: Int,
   _ saltPtr: UnsafePointer<UInt8>?, _ saltLen: Int,
   _ infoPtr: UnsafePointer<UInt8>?, _ infoLen: Int,
@@ -28,8 +28,8 @@ func vicinae_hkdf(
   return true
 }
 
-@_cdecl("vicinae_gcm_encrypt")
-func vicinae_gcm_encrypt(
+@_cdecl("macrolight_gcm_encrypt")
+func macrolight_gcm_encrypt(
   _ keyPtr: UnsafePointer<UInt8>, _ keyLen: Int,
   _ ivPtr: UnsafePointer<UInt8>, _ ivLen: Int,
   _ ptPtr: UnsafePointer<UInt8>?, _ ptLen: Int,
@@ -49,8 +49,8 @@ func vicinae_gcm_encrypt(
   return true
 }
 
-@_cdecl("vicinae_gcm_decrypt")
-func vicinae_gcm_decrypt(
+@_cdecl("macrolight_gcm_decrypt")
+func macrolight_gcm_decrypt(
   _ keyPtr: UnsafePointer<UInt8>, _ keyLen: Int,
   _ ivPtr: UnsafePointer<UInt8>, _ ivLen: Int,
   _ ctPtr: UnsafePointer<UInt8>?, _ ctLen: Int,

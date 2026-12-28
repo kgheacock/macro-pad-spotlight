@@ -1,6 +1,6 @@
 #include "script-command-service.hpp"
 #include "script/script-scanner.hpp"
-#include "vicinae.hpp"
+#include "macrolight.hpp"
 #include <algorithm>
 #include <QtConcurrentRun>
 

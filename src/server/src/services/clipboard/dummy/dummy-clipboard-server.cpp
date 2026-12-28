@@ -5,8 +5,7 @@ bool DummyClipboardServer::isActivatable() const { return true; }
 
 bool DummyClipboardServer::start() {
   qDebug() << "Started dummy clipboard server! This clipboard server does nothing and thus clipboard related "
-              "operations will not work. Help contribute clipboard support for your environment: "
-              "https://docs.vicinae.com/contrib/clipboard";
+              "operations will not work.";
   return true;
 };
 

@@ -4,7 +4,7 @@
 #include <QTimer>
 #include <functional>
 
-namespace vicinae::permissions {
+namespace macrolight::permissions {
 
 enum class MicrophoneStatus { NotDetermined, Granted, Denied };
 
@@ -13,7 +13,7 @@ MicrophoneStatus microphoneStatus();
 void requestMicrophone(std::function<void(bool granted)> done);
 void openMicrophoneSettings();
 
-} // namespace vicinae::permissions
+} // namespace macrolight::permissions
 
 class MacosPermissionService : public QObject {
   Q_OBJECT

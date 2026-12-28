@@ -2,7 +2,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
-import Vicinae
+import MacroLight
 
 Flickable {
     id: root
@@ -41,7 +41,7 @@ Flickable {
             SettingsRow {
                 visible: Platform.supports("globalShortcuts")
                 label: qsTr("Launcher hotkey")
-                description: qsTr("Global shortcut to toggle the Vicinae launcher.")
+                description: qsTr("Global shortcut to toggle the MacroLight launcher.")
                 ShortcutField {
                     anchors.right: parent.right
                     anchors.verticalCenter: parent.verticalCenter
@@ -81,44 +81,6 @@ Flickable {
                     model: root.model.popToRootModel
                     currentItem: root.model.currentPopToRoot
                     onActivated: item => root.model.selectPopToRoot(item.id)
-                }
-            }
-        }
-
-        SettingsSectionLabel {
-            text: qsTr("Language")
-            Layout.topMargin: 24
-            Layout.bottomMargin: 10
-        }
-
-        SettingsGroup {
-            SettingsRow {
-                label: qsTr("Language")
-                description: qsTr("Requires restarting Vicinae to take effect.")
-                showSeparator: false
-                SearchableDropdown {
-                    width: parent.width
-                    model: root.model.languageModel
-                    currentItem: root.model.currentLanguage
-                    onActivated: item => root.model.selectLanguage(item.id)
-                }
-            }
-        }
-
-        SettingsSectionLabel {
-            text: qsTr("Privacy")
-            Layout.topMargin: 24
-            Layout.bottomMargin: 10
-        }
-
-        SettingsGroup {
-            SettingsRow {
-                label: qsTr("Basic usage statistics")
-                description: qsTr("Send basic system and vicinae installation information on startup to help improve Vicinae.")
-                showSeparator: false
-                SettingsToggle {
-                    checked: root.model.telemetrySystemInfo
-                    onToggled: checked => root.model.telemetrySystemInfo = checked
                 }
             }
         }

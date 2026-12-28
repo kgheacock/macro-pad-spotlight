@@ -258,7 +258,7 @@ type SerializedShowToastPayload = {
 };
 
 /**
- * Show a toast notification on the bottom left of the Vicinae window, briefly replacing the navigation title.
+ * Show a toast notification on the bottom left of the MacroLight window, briefly replacing the navigation title.
  * Toast can have different style depending on the nature of the notification, and can even use `Toast.Style.Animated`
  * to display a loading spinner and refresh the title in realtime.
  *

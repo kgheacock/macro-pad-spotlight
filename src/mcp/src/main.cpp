@@ -11,11 +11,6 @@
 #include "common/frame-parser.hpp"
 #include "generated/mcp-ipc-client.hpp"
 
-#ifdef _WIN32
-#include <cstdio>
-#include <fcntl.h>
-#include <io.h>
-#endif
 
 static constexpr int CONNECT_TIMEOUT_MS = 3000;
 
@@ -34,24 +29,21 @@ private:
 };
 
 int main(int ac, char **av) {
-#ifdef _WIN32
-  _setmode(_fileno(stdout), _O_BINARY);
-#endif
 
   QCoreApplication app(ac, av);
 
-  // agents may launch us with a stripped environment, so Vicinae passes its socket explicitly
+  // agents may launch us with a stripped environment, so MacroLight passes its socket explicitly
   QCommandLineParser parser;
-  const QCommandLineOption socketOption("socket", "Vicinae server socket to connect to.", "name");
+  const QCommandLineOption socketOption("socket", "MacroLight server socket to connect to.", "name");
   parser.addOption(socketOption);
   parser.process(app);
 
   QLocalSocket socket;
   socket.connectToServer(parser.isSet(socketOption) ? parser.value(socketOption)
-                                                    : QString::fromStdString(vicinae::serverSocketName()));
+                                                    : QString::fromStdString(macrolight::serverSocketName()));
 
   if (!socket.waitForConnected(CONNECT_TIMEOUT_MS)) {
-    std::println(std::cerr, "Failed to connect to Vicinae, is it running? {}",
+    std::println(std::cerr, "Failed to connect to MacroLight, is it running? {}",
                  socket.errorString().toStdString());
     return 1;
   }
@@ -62,10 +54,10 @@ int main(int ac, char **av) {
 
   client.ipc().onMcpmessage([](const std::string &message) { std::cout << message << '\n' << std::flush; });
 
-  vicinae::FrameParser frames;
+  macrolight::FrameParser frames;
   frames.setHandler([&](std::string_view message) {
     if (auto res = client.route(message); !res)
-      std::println(std::cerr, "Failed to route Vicinae message: {}", res.error());
+      std::println(std::cerr, "Failed to route MacroLight message: {}", res.error());
   });
 
   QObject::connect(&socket, &QLocalSocket::readyRead, [&] {
@@ -74,7 +66,7 @@ int main(int ac, char **av) {
   });
 
   QObject::connect(&socket, &QLocalSocket::disconnected, [] {
-    std::println(std::cerr, "The connection to Vicinae was lost");
+    std::println(std::cerr, "The connection to MacroLight was lost");
     QCoreApplication::exit(1);
   });
 

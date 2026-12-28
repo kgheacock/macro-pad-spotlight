@@ -178,7 +178,7 @@ public:
    *
    * Most window managers should implement this, but there are a few exceptions, such as:
    * - KDE Plasma (WM implementation relies on an obscure dbus API)
-   * - Gnome, if the vicinae gnome extension is not installed
+   * - Gnome, if the macrolight gnome extension is not installed
    */
   virtual bool supportsFocusTracking() const { return false; }
 

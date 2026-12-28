@@ -6,7 +6,7 @@
 #include "server.hpp"
 
 int main(int argc, char **argv) {
-  vicinae::enableUtf8();
+  macrolight::enableUtf8();
 
   std::set_terminate([] {
     if (auto e = std::current_exception()) {

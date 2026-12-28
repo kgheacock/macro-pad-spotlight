@@ -30,58 +30,34 @@ public:
   explicit StyleBridge(QObject *parent) : QObject(parent) {}
 
   bool configurableStatusBar() const {
-#ifdef Q_OS_MACOS
     return false;
-#else
-    return true;
-#endif
   }
 
   qreal contentTopInset() const { return 44; }
 
   // Wider than tall on macOS: the native knob is a stadium, not a circle.
   qreal switchKnobWidth() const {
-#ifdef Q_OS_MACOS
     return 20;
-#else
-    return 14;
-#endif
   }
 
   // Floating sidebar pane (settings window native chrome). Zero insets mean
   // the sidebar is a flush panel.
   qreal paneInset() const {
-#ifdef Q_OS_MACOS
     return 6;
-#else
-    return 0;
-#endif
   }
 
   qreal paneLeftInset() const {
-#ifdef Q_OS_MACOS
     return 6;
-#else
-    return 0;
-#endif
   }
 
   qreal paneRadius() const { return 16; }
 
   // Clearance under the native titlebar buttons overlaying the sidebar top.
   qreal sidebarTopInset() const {
-#ifdef Q_OS_MACOS
     return 34;
-#else
-    return 0;
-#endif
   }
 
   qreal sidebarContentInset() const {
-#ifdef Q_OS_MACOS
     return 8;
-#else
-    return 6;
-#endif
   }
 };

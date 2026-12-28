@@ -1,4 +1,4 @@
-import { Grid } from "@vicinae/api";
+import { Grid } from "@macrolight/api";
 import { useEffect, useState } from "react";
 
 const PAGE_SIZE = 48;

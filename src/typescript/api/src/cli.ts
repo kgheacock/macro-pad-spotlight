@@ -58,7 +58,7 @@ function parseArgs(
 }
 
 function printHelp(commands: Record<string, CommandDef>) {
-	console.log("vici - Vicinae extension development CLI\n");
+	console.log("vici - MacroLight extension development CLI\n");
 	console.log("USAGE");
 	console.log("  $ vici <command> [flags]\n");
 	console.log("COMMANDS");

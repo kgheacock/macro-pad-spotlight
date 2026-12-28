@@ -1,6 +1,6 @@
 #include "services/calculator-service/numen/numen-calculator-backend.hpp"
+#include "common/types.hpp"
 #include "numen/numen.hpp"
-#include "services/calculator-service/numen/numen-currency-provider.hpp"
 #include "utils/environment.hpp"
 #include <qdatetime.h>
 #include <qfuture.h>
@@ -125,19 +125,7 @@ QString formatDateTime(const numen::DateTime &dt) {
 }
 }; // namespace
 
-NumenCalculatorBackend::NumenCalculatorBackend() {
-  if (Environment::isAutoRateRefreshDisabled()) return;
-
-  m_rateRefreshTimer.setInterval(std::chrono::hours{1});
-  m_rateRefreshTimer.start();
-  connect(&m_rateRefreshTimer, &QTimer::timeout, this, [this]() { m_numen.updateRates(); });
-}
-
-bool NumenCalculatorBackend::start() {
-  auto currencyProvider = std::make_unique<NumenVicinaeCurrencyProvider>();
-  m_numen.setCurrencyProvider(std::move(currencyProvider));
-  return true;
-}
+bool NumenCalculatorBackend::start() { return true; }
 
 NumenCalculatorBackend::ComputeResult NumenCalculatorBackend::compute(const QString &question,
                                                                       const ComputeOptions &opts) {
@@ -211,8 +199,3 @@ NumenCalculatorBackend::ComputeResult NumenCalculatorBackend::compute(const QStr
       .value_or(ComputeResult{std::unexpected("Error")});
 }
 
-QFuture<AbstractCalculatorBackend::RefreshExchangeRatesResult>
-NumenCalculatorBackend::refreshExchangeRates() {
-  m_numen.updateRates();
-  return QtFuture::makeReadyValueFuture<RefreshExchangeRatesResult>({});
-}

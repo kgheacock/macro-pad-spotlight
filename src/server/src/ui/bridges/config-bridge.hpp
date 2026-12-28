@@ -7,9 +7,6 @@
 #include <QColor>
 #include <QObject>
 
-#ifdef Q_OS_WIN
-#include "ui/quick/windows-chrome-attached.hpp"
-#endif
 
 class ConfigBridge : public QObject {
   Q_OBJECT
@@ -88,11 +85,6 @@ public:
   }
 
   int borderRounding() const {
-#ifdef Q_OS_WIN
-    if (!platform::supports(platform::Capability::CustomWindowRounding)) {
-      return WindowsWindowAttached::nativeCornerRadius();
-    }
-#endif
     const auto &window = cfg().launcherWindow;
     if (platform::supports(platform::Capability::ClientSideDecorations)) {
       return window.clientSideDecorations.enabled ? window.effectiveRounding() : 0;

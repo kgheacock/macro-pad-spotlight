@@ -6,7 +6,7 @@
 #include <string>
 #include <string_view>
 
-namespace vicinae {
+namespace macrolight {
 
 enum class FileCategory {
   Other,
@@ -93,4 +93,4 @@ inline FileCategory fileCategoryFor(const std::filesystem::path &path, bool isDi
   return FileCategory::Other;
 }
 
-} // namespace vicinae
+} // namespace macrolight

@@ -10,12 +10,7 @@
 #include "inference-service.hpp"
 #include "whisper.h"
 
-#ifdef _WIN32
-#include <fcntl.h>
-#include <io.h>
-#else
 #include <unistd.h>
-#endif
 
 namespace {
 
@@ -33,11 +28,7 @@ class StdoutTransport : public inference_gen::AbstractTransport {
 
 // fread would block until the whole buffer is full, holding replies back by one request.
 std::size_t readSome(char *buf, std::size_t size) {
-#ifdef _WIN32
-  const int n = _read(_fileno(stdin), buf, static_cast<unsigned>(size));
-#else
   const ssize_t n = read(STDIN_FILENO, buf, size);
-#endif
   return n > 0 ? static_cast<std::size_t>(n) : 0;
 }
 
@@ -72,10 +63,6 @@ void quietLog(ggml_log_level level, const char *text, void *) {
 
 int main(int argc, char **argv) {
   whisper_log_set(quietLog, nullptr);
-#ifdef _WIN32
-  _setmode(_fileno(stdin), _O_BINARY);
-  _setmode(_fileno(stdout), _O_BINARY);
-#endif
 
   bool useGpu = true;
   for (int i = 1; i < argc; ++i) {

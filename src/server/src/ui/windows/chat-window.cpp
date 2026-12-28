@@ -7,9 +7,7 @@
 #include "ui/qml-dev-loader.hpp"
 #include "ui/settings/settings-controller.hpp"
 #include "ui/views/view-utils.hpp"
-#ifdef Q_OS_MACOS
 #include "ui/quick/macos-chrome-attached.hpp"
-#endif
 
 ChatWindow::ChatWindow(ApplicationContext &context, QObject *parent)
     : QObject(parent), m_context(context), m_conversations(context.services->conversations()) {
@@ -42,13 +40,7 @@ ChatWindow::~ChatWindow() {
 
 void ChatWindow::loadRoot() {
   const auto component =
-#ifdef Q_OS_MACOS
       u"ChatWindowMacOS";
-#elif defined(Q_OS_WIN)
-      u"ChatWindowWindows";
-#else
-      u"ChatWindow";
-#endif
   const auto roots = m_engine.rootObjects();
   m_engine.load(qml::componentUrl(component));
   for (auto *root : m_engine.rootObjects()) {
@@ -65,9 +57,7 @@ void ChatWindow::present() {
   m_window->show();
   m_window->raise();
   m_window->requestActivate();
-#ifdef Q_OS_MACOS
   macosActivateApp();
-#endif
   emit focusRequested();
 }
 

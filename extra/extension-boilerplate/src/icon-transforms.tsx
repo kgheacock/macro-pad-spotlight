@@ -1,11 +1,11 @@
-import { Color, Icon, Image, List } from "@vicinae/api";
+import { Color, Icon, Image, List } from "@macrolight/api";
 import { DATA_URI_PNG_BASE64, DATA_URI_SVG_BASE64 } from "./constants";
 
 const HTTP_URL = "https://raycast.com/uploads/avatar.png";
 const ASSET = "transparent_icon.png";
 const THEMED = {
-	light: "https://docs.vicinae.com/vicinae.svg",
-	dark: "https://docs.vicinae.com/vicinae-dark.svg",
+	light: "https://raw.githubusercontent.com/kgheacock/macro-pad-spotlight/main/extra/macrolight.png",
+	dark: "https://raw.githubusercontent.com/kgheacock/macro-pad-spotlight/main/extra/macrolight.png",
 };
 
 const TEXT_FILE = "/etc/hostname";

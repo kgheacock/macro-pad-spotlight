@@ -58,7 +58,7 @@ private:
   void loadDetail(const std::filesystem::path &path);
   void clearDetail();
   void restoreCategoryFilter();
-  std::optional<vicinae::FileCategory> selectedCategory() const;
+  std::optional<macrolight::FileCategory> selectedCategory() const;
 
   enum class ResultMode { Recent, DirectPath, IndexedSearch };
 

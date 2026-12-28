@@ -95,7 +95,7 @@ void SettingsSidebarModel::rebuildRows() {
       {QStringLiteral("appearance"), tr("Appearance"), BuiltinIcon::Swatch},
       {QStringLiteral("keybindings"), tr("Keybindings"), BuiltinIcon::Keyboard},
       {QStringLiteral("advanced"), tr("Advanced"), BuiltinIcon::WrenchScrewdriver},
-      {QStringLiteral("about"), tr("About"), BuiltinIcon::Vicinae},
+      {QStringLiteral("about"), tr("About"), BuiltinIcon::MacroLight},
   }};
 
   auto *manager = ServiceRegistry::instance()->rootItemManager();

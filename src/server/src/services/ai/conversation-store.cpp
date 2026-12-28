@@ -212,7 +212,7 @@ public:
 
     std::map<std::string, std::int64_t> calls;
     std::size_t imageIndex = 0;
-    for (const auto &[position, message] : vicinae::enumerate(turn.messages)) {
+    for (const auto &[position, message] : macrolight::enumerate(turn.messages)) {
       auto entry = prepare("INSERT INTO message(turn_id,position,role) VALUES(:turn,:position,:role)");
       entry.bind(":turn", turn.id);
       entry.bind(":position", std::int64_t(position));
@@ -220,7 +220,7 @@ public:
       execute(entry);
       const auto messageId = m_db.lastInsertRowId();
 
-      for (const auto &[index, part] : vicinae::enumerate(message.content.parts)) {
+      for (const auto &[index, part] : macrolight::enumerate(message.content.parts)) {
         const auto kind = std::holds_alternative<TextPart>(part)       ? "text"
                           : std::holds_alternative<ImagePart>(part)    ? "image"
                           : std::holds_alternative<ResourcePart>(part) ? "resource"
@@ -452,7 +452,7 @@ private:
       INSERT OR IGNORE INTO attachment(id,turn_id,position,name,mime_type,original_path,image_path,image_mime_type,text)
       VALUES(:id,:turn,:position,:name,:mime,:original,:image,:image_mime,:text)
     )");
-    for (const auto &[position, attachment] : vicinae::enumerate(turn.attachments)) {
+    for (const auto &[position, attachment] : macrolight::enumerate(turn.attachments)) {
       const auto *image = std::get_if<FileAttachment::Image>(&attachment.data.contents);
       insert.bind(":id", attachment.id);
       insert.bind(":turn", turn.id);

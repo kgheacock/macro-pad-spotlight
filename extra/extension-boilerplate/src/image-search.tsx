@@ -1,5 +1,5 @@
 // search images using FileSearch API
-import { Action, ActionPanel, FileSearch, Grid } from "@vicinae/api";
+import { Action, ActionPanel, FileSearch, Grid } from "@macrolight/api";
 import { basename } from "node:path";
 import { useEffect, useRef, useState } from "react";
 

@@ -9,7 +9,7 @@ public:
     const auto cmdline = script.createCommandLine(args);
     QStringList argv;
 
-    for (const auto &[idx, arg] : cmdline | vicinae::enumerate) {
+    for (const auto &[idx, arg] : cmdline | macrolight::enumerate) {
       if (idx == 0) {
         setProgram(arg);
       } else {

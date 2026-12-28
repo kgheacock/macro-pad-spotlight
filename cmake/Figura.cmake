@@ -1,6 +1,7 @@
 include(CMakeParseArguments)
 
-set(CODEGEN_BIN ${CMAKE_BINARY_DIR}/bin/figura)
+# the target name lets CMake resolve per-configuration output folders (Xcode) and build order
+set(CODEGEN_BIN figura)
 set(GENOUT ${CMAKE_BINARY_DIR}/generated)
 
 set(FIGURA_CC ${CODEGEN_BIN})

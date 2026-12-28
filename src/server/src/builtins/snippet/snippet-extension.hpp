@@ -11,11 +11,6 @@
 struct SnippetPreferences {
   bool enabled = true;
   bool undo = true;
-#ifdef Q_OS_LINUX
-  std::string layout;
-  int prePasteDelay = SnippetService::DEFAULT_PRE_PASTE_DELAY_MS;
-  int keyDelay = SnippetService::DEFAULT_KEY_DELAY_US / 1000;
-#endif
 };
 
 template <> struct PreferenceSchema<SnippetPreferences> {
@@ -29,28 +24,6 @@ public:
       .title = tr("Undo"),
       .description = tr("Press backspace immediately after expansion to undo and restore the trigger text"),
   };
-#ifdef Q_OS_LINUX
-  PreferenceMeta layout{
-      .title = tr("Keyboard layout"),
-      .description =
-          tr(R"(XKB layout used for trigger detection (e.g. "us", "fr"). Leave empty for system default.)"),
-      .required = false,
-  };
-  PreferenceMeta prePasteDelay{
-      .title = tr("Pre-paste delay (ms)"),
-      .description =
-          tr("Delay between setting clipboard and injecting paste shortcut. Increase if expansions "
-             "paste empty on slow compositors."),
-      .required = false,
-  };
-  PreferenceMeta keyDelay{
-      .title = tr("Key injection delay (ms)"),
-      .description =
-          tr("Delay between injected key events. Increase if expansions produce missing or garbled "
-             "characters on slow compositors."),
-      .required = false,
-  };
-#endif
 };
 
 class SnippetExtension : public TypedCommandRepository<SnippetPreferences> {

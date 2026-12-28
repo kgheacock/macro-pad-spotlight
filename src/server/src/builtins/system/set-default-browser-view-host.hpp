@@ -61,7 +61,7 @@ public:
   }
 
 private:
-  static constexpr auto PROBE_URL = "https://vicinae.com";
+  static constexpr auto PROBE_URL = "https://example.com";
 
   void reloadItems() {
     auto appDb = context()->services->appDb();

@@ -11,7 +11,7 @@
 #include "services/builtin-icon/builtin-icon.hpp"
 #include "theme/colors.hpp"
 #include "ui/image/url.hpp"
-#include "vicinae.hpp"
+#include "macrolight.hpp"
 
 class QuickAICommand : public GuardedBuiltinCallbackCommand {
   Q_DECLARE_TR_FUNCTIONS(QuickAICommand)

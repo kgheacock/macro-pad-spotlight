@@ -9,7 +9,7 @@ export const getPreferenceValues = <
 };
 
 /**
- * Opens the extension preferences in the vicinae settings window.
+ * Opens the extension preferences in the macrolight settings window.
  */
 export const openExtensionPreferences = async (): Promise<void> => {
 	await getClient().Command.openExtensionPreferences();
@@ -17,7 +17,7 @@ export const openExtensionPreferences = async (): Promise<void> => {
 };
 
 /**
- * Open the command preferences in the vicinae settings window.
+ * Open the command preferences in the macrolight settings window.
  */
 export const openCommandPreferences = async (): Promise<void> => {
 	await getClient().Command.openCommandPreferences();

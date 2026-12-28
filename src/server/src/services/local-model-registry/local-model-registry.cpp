@@ -5,7 +5,7 @@
 #include <QTimer>
 #include <qlogging.h>
 #include <qtenvironmentvariables.h>
-#include "vicinae.hpp"
+#include "macrolight.hpp"
 
 namespace fs = std::filesystem;
 

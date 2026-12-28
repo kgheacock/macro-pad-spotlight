@@ -207,7 +207,7 @@ void MissingPreferenceFormModel::setFieldValue(int row, const QVariant &value) {
 }
 
 MissingPreferenceFormModel::ValidateResult MissingPreferenceFormModel::validate() const {
-  for (const auto &[i, f] : m_fields | vicinae::enumerate) {
+  for (const auto &[i, f] : m_fields | macrolight::enumerate) {
     const auto *value = preferences::find(m_values, f.id.toStdString());
     if (!value || preferences::isEmpty(*value)) return {false, static_cast<int>(i)};
   }

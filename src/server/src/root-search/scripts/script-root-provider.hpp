@@ -30,7 +30,7 @@ class ScriptRootItem : public RootItem {
     ArgumentList args;
     args.reserve(m_file->data().arguments.size());
 
-    for (const auto &[idx, arg] : m_file->data().arguments | vicinae::enumerate) {
+    for (const auto &[idx, arg] : m_file->data().arguments | macrolight::enumerate) {
       CommandArgument cmdArg;
 
       cmdArg.required = !arg.optional;

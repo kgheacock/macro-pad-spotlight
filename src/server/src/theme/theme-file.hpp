@@ -52,7 +52,7 @@ public:
   const Icon &icon() const;
   ThemeVariant variant() const;
   /**
-   * A theme always inherits either one of the two base themes (vicinae-dark/vicinae-light)
+   * A theme always inherits either one of the two base themes (macrolight-dark/macrolight-light)
    * or any other theme that is loaded.
    */
   const QString &inherits() const;
@@ -76,8 +76,8 @@ public:
 
   std::string toToml() const;
 
-  static ThemeFile vicinaeDark();
-  static ThemeFile vicinaeLight();
+  static ThemeFile macrolightDark();
+  static ThemeFile macrolightLight();
 
   static std::optional<SemanticColor> semanticFromKey(const std::string &key);
   static std::optional<std::string> keyFromSemantic(SemanticColor color);

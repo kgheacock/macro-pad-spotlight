@@ -262,7 +262,7 @@ export const extractTools = (
 	if (sources.length === 0) return result;
 
 	const parsed = parseConfig(root);
-	const envFile = join(root, "vicinae-env.d.ts");
+	const envFile = join(root, "macrolight-env.d.ts");
 	const program = ts.createProgram(
 		[
 			...parsed.fileNames,

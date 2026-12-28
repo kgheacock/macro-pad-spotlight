@@ -1,7 +1,6 @@
 import React from "react";
 import {
 	AI,
-	BrowserExtension,
 	Color,
 	environment,
 	FileSearch,
@@ -10,7 +9,7 @@ import {
 	List,
 	Wallpaper,
 	WindowManagement,
-} from "@vicinae/api";
+} from "@macrolight/api";
 
 export default function Capabilities() {
 	const supportedIcon = (b: boolean): ImageLike =>
@@ -31,10 +30,6 @@ export default function Capabilities() {
 			<List.Item
 				title="Wallpaper"
 				icon={supportedIcon(environment.canAccess(Wallpaper))}
-			/>
-			<List.Item
-				title="Browser Extension"
-				icon={supportedIcon(environment.canAccess(BrowserExtension))}
 			/>
 			<List.Item title="AI" icon={supportedIcon(environment.canAccess(AI))} />
 		</List>

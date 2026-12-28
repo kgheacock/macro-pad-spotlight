@@ -9,7 +9,7 @@
 #include "services/files-service/file-preferences.hpp"
 #include "ui/alert/alert.hpp"
 #include "utils.hpp"
-#include "vicinae.hpp"
+#include "macrolight.hpp"
 #include "services/toast/toast-service.hpp"
 #include <QCoreApplication>
 
@@ -60,44 +60,6 @@ class RebuildFileIndexCommand : public BuiltinCallbackCommand {
 template <> struct PreferenceSchema<FilePreferences> {
   Q_DECLARE_TR_FUNCTIONS(FilePreferences)
 public:
-#if defined(Q_OS_LINUX)
-  PreferenceMeta autoIndexing{
-      .title = tr("Enabled"),
-      .description =
-          tr("Whether to run the file indexer in the background. When turned off, the indexer process is "
-             "stopped entirely and file search becomes unavailable until it is turned back on."),
-  };
-  PreferenceMeta indexingPaths{
-      .title = tr("Search paths"),
-      .description = tr("Directories that Vicinae will search"),
-      .kind = PreferenceMeta::Kind::Directories,
-  };
-  PreferenceMeta excludedIndexingPaths{
-      .title = tr("Excluded search paths"),
-      .description = tr("Directories to exclude from file indexing"),
-      .kind = PreferenceMeta::Kind::Directories,
-  };
-#elif defined(Q_OS_WIN)
-  PreferenceMeta searchBackend{
-      .title = tr("Search backend"),
-      .description =
-          tr("Automatic uses Everything when it is running and falls back to Windows Search otherwise."),
-      .options =
-          [] {
-            return std::vector<Preference::DropdownData::Option>{
-                option(FileSearchBackend::Auto, tr("Automatic")),
-                option(FileSearchBackend::WindowsSearch, tr("Windows Search")),
-                option(FileSearchBackend::Everything, tr("Everything")),
-            };
-          },
-  };
-  PreferenceMeta everythingInstance{
-      .title = tr("Everything instance"),
-      .description = tr("Name of the Everything instance to connect to. Leave empty for the default "
-                        "instance, the Everything 1.5 alpha runs as \"1.5a\"."),
-      .required = false,
-  };
-#endif
 };
 
 class FileExtension : public TypedCommandRepository<FilePreferences> {
@@ -112,9 +74,6 @@ class FileExtension : public TypedCommandRepository<FilePreferences> {
 
 public:
   void initialized(const FilePreferences &preferences) const override {
-#if defined(Q_OS_LINUX) || defined(Q_OS_WIN)
-    ServiceRegistry::instance()->fileService()->preferencesChanged(preferences);
-#endif
   }
 
   FileExtension() {
@@ -137,13 +96,10 @@ public:
                   .create = [] { return std::make_unique<ReadFileTool>(); }});
 
     // XXX - we don't really need this anymore, as the indexer now executes full sweeps at a given interval
-    // This behavior can be easily replicated by simply removing the `.cache/vicinae/file-indexer` directory.
+    // This behavior can be easily replicated by simply removing the `.cache/macrolight/file-indexer` directory.
     // registerCommand<RebuildFileIndexCommand>();
   }
 
   void preferencesChanged(const FilePreferences &preferences) const override {
-#if defined(Q_OS_LINUX) || defined(Q_OS_WIN)
-    ServiceRegistry::instance()->fileService()->preferencesChanged(preferences);
-#endif
   }
 };

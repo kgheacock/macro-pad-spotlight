@@ -3,9 +3,9 @@
 
 TEST_CASE("Hash (#) comments are parsed correctly") {
   const char *source = R"(#!/bin/bash
-# @vicinae.schemaVersion 1
-# @vicinae.title Hash Comment Test
-# @vicinae.mode compact
+# @macrolight.schemaVersion 1
+# @macrolight.title Hash Comment Test
+# @macrolight.mode compact
 echo "Hello"
 )";
   auto result = script_command::ScriptCommand::parse(source);
@@ -16,9 +16,9 @@ echo "Hello"
 
 TEST_CASE("Double slash (//) comments are parsed correctly") {
   const char *source = R"(#!/usr/bin/env node
-// @vicinae.schemaVersion 1
-// @vicinae.title JS Comment Test
-// @vicinae.mode compact
+// @macrolight.schemaVersion 1
+// @macrolight.title JS Comment Test
+// @macrolight.mode compact
 console.log("Hello");
 )";
   auto result = script_command::ScriptCommand::parse(source);
@@ -29,9 +29,9 @@ console.log("Hello");
 
 TEST_CASE("Double dash (--) comments are parsed correctly") {
   const char *source = R"(#!/usr/bin/env lua
--- @vicinae.schemaVersion 1
--- @vicinae.title Lua Comment Test
--- @vicinae.mode compact
+-- @macrolight.schemaVersion 1
+-- @macrolight.title Lua Comment Test
+-- @macrolight.mode compact
 print("Hello")
 )";
   auto result = script_command::ScriptCommand::parse(source);
@@ -42,12 +42,12 @@ print("Hello")
 
 TEST_CASE("Lua script with all metadata fields using -- comments") {
   const char *source = R"(#!/usr/bin/env lua
--- @vicinae.schemaVersion 1
--- @vicinae.title Full Lua Test
--- @vicinae.mode inline
--- @vicinae.refreshTime 30s
--- @vicinae.author Test Author
--- @vicinae.description A test Lua script
+-- @macrolight.schemaVersion 1
+-- @macrolight.title Full Lua Test
+-- @macrolight.mode inline
+-- @macrolight.refreshTime 30s
+-- @macrolight.author Test Author
+-- @macrolight.description A test Lua script
 print("Hello World")
 )";
   auto result = script_command::ScriptCommand::parse(source);
@@ -64,8 +64,8 @@ print("Hello World")
 
 TEST_CASE("Mixed comment styles should work (different lines)") {
   const char *source = R"(#!/usr/bin/env lua
--- @vicinae.schemaVersion 1
--- @vicinae.title Mixed Test
+-- @macrolight.schemaVersion 1
+-- @macrolight.title Mixed Test
 # Some other comment (not a metadata comment)
 print("Hello")
 )";
@@ -76,8 +76,8 @@ print("Hello")
 
 TEST_CASE("Double dash should not conflict with command arguments") {
   const char *source = R"(#!/bin/bash
-# @vicinae.schemaVersion 1
-# @vicinae.title Arg Test
+# @macrolight.schemaVersion 1
+# @macrolight.title Arg Test
 echo "test" -- this is a regular comment in the code
 )";
   auto result = script_command::ScriptCommand::parse(source);
@@ -87,9 +87,9 @@ echo "test" -- this is a regular comment in the code
 
 TEST_CASE("Comments with leading whitespace and -- marker") {
   const char *source = R"(#!/usr/bin/env lua
-  -- @vicinae.schemaVersion 1
-  -- @vicinae.title Whitespace Test
-  -- @vicinae.mode compact
+  -- @macrolight.schemaVersion 1
+  -- @macrolight.title Whitespace Test
+  -- @macrolight.mode compact
 print("Hello")
 )";
   auto result = script_command::ScriptCommand::parse(source);
@@ -100,10 +100,10 @@ print("Hello")
 
 TEST_CASE("TypeScript with // comments") {
   const char *source = R"(#!/usr/bin/env ts-node
-// @vicinae.schemaVersion 1
-// @vicinae.title TypeScript Test
-// @vicinae.mode terminal
-// @vicinae.keywords ["typescript", "test"]
+// @macrolight.schemaVersion 1
+// @macrolight.title TypeScript Test
+// @macrolight.mode terminal
+// @macrolight.keywords ["typescript", "test"]
 console.log("Hello from TypeScript");
 )";
   auto result = script_command::ScriptCommand::parse(source);
@@ -117,9 +117,9 @@ console.log("Hello from TypeScript");
 
 TEST_CASE("Go with // comments") {
   const char *source = R"(#!/usr/bin/env go run
-// @vicinae.schemaVersion 1
-// @vicinae.title Go Test
-// @vicinae.mode compact
+// @macrolight.schemaVersion 1
+// @macrolight.title Go Test
+// @macrolight.mode compact
 package main
 import "fmt"
 func main() { fmt.Println("Hello") }
@@ -133,9 +133,9 @@ func main() { fmt.Println("Hello") }
 TEST_CASE("PHP with // comments after <?php tag") {
   const char *source = R"(#!/usr/bin/env php
 <?php
-// @vicinae.schemaVersion 1
-// @vicinae.title PHP Test
-// @vicinae.mode compact
+// @macrolight.schemaVersion 1
+// @macrolight.title PHP Test
+// @macrolight.mode compact
 echo "Hello from PHP\n";
 )";
   auto result = script_command::ScriptCommand::parse(source);
@@ -146,9 +146,9 @@ echo "Hello from PHP\n";
 
 TEST_CASE("Semicolon (;) comments are parsed correctly") {
   const char *source = R"(#!/usr/bin/env sbcl --script
-; @vicinae.schemaVersion 1
-; @vicinae.title Semicolon Comment Test
-; @vicinae.mode compact
+; @macrolight.schemaVersion 1
+; @macrolight.title Semicolon Comment Test
+; @macrolight.mode compact
 )";
   auto result = script_command::ScriptCommand::parse(source);
   REQUIRE(result.has_value());

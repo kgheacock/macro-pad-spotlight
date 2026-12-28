@@ -21,9 +21,7 @@
 #include "ipc-client.hpp"
 #include "mcp.hpp"
 #include "tty.hpp"
-#ifndef _WIN32
 #include "server.hpp"
-#endif
 
 constexpr const auto HEADLINE = "A focused launcher for your desktop — native, fast, extensible";
 
@@ -132,12 +130,6 @@ public:
       }
     }
 
-    if (mode == CLI::AppFormatMode::Normal && app->get_parent() == nullptr) {
-      out << "\n";
-      out << "Learn more about Vicinae:        " << BLUE << "https://vicinae.com/docs" << RESET << "\n";
-      out << "Join our Discord community:      " << CYAN << "https://vicinae.com/discord" << RESET << "\n";
-    }
-
     return out.str();
   }
 };
@@ -145,7 +137,7 @@ public:
 class LaunchAppCommand : public AbstractCommandLineCommand {
 public:
   std::string id() const override { return "launch"; }
-  std::string description() const override { return "Launch or focus an app from vicinae"; }
+  std::string description() const override { return "Launch or focus an app from MacroLight"; }
 
   void setup(CLI::App *app) override {
     app->add_option("app_id", m_appId, "The ID of the application");
@@ -285,7 +277,7 @@ public:
   std::string description() const override { return m_description; }
 
   bool run(CLI::App *) override {
-    if (auto res = cli::IpcClient::sendDeeplink("vicinae://dictation/" + m_verb); !res) {
+    if (auto res = cli::IpcClient::sendDeeplink("macrolight://dictation/" + m_verb); !res) {
       std::println(std::cerr, "Failed to {} dictation: {}", m_verb, res.error());
       return false;
     }
@@ -364,7 +356,7 @@ class AiModelsCommand : public AbstractCommandLineCommand {
 
     for (const auto &model : res->models) {
       std::string caps;
-      for (const auto &[idx, cap] : model.capabilities | vicinae::enumerate) {
+      for (const auto &[idx, cap] : model.capabilities | macrolight::enumerate) {
         if (idx > 0) caps += ",";
         caps += cap;
       }
@@ -384,7 +376,7 @@ class AiAskCommand : public AbstractCommandLineCommand {
 
   void setup(CLI::App *app) override {
     app->add_option("prompt", m_prompt, "What to ask")->required();
-    app->add_option("-m,--model", m_model, "Model id, see `vicinae ai models` (default: the configured one)");
+    app->add_option("-m,--model", m_model, "Model id, see `macrolight ai models` (default: the configured one)");
     app->add_option("-s,--system", m_system, "System prompt");
     app->add_option("-a,--attach", m_attachments, "Attach an image or text file, repeatable");
     app->add_flag("--stream", m_stream, "Print the answer as it arrives (default when stdout is a terminal)");
@@ -396,7 +388,7 @@ class AiAskCommand : public AbstractCommandLineCommand {
 
     if (!cli::isTerminal(stdin)) {
       cli::setBinaryMode(stdin);
-      auto input = vicinae::slurp(std::cin);
+      auto input = macrolight::slurp(std::cin);
       if (input.size() > MAX_CONTEXT_BYTES) {
         std::println(std::cerr, "Input is too large ({} KB), the limit is {} KB", input.size() / 1024,
                      MAX_CONTEXT_BYTES / 1024);
@@ -468,7 +460,7 @@ class AiAskCommand : public AbstractCommandLineCommand {
 
 class AiCommand : public AbstractCommandLineCommand {
   std::string id() const override { return "ai"; }
-  std::string description() const override { return "Use the AI models configured in Vicinae"; }
+  std::string description() const override { return "Use the AI models configured in MacroLight"; }
 
 public:
   AiCommand() {
@@ -480,7 +472,7 @@ public:
 class McpCommand : public AbstractCommandLineCommand {
   std::string id() const override { return "mcp"; }
   std::string description() const override {
-    return "Run an MCP server over stdio, exposing the tools of the running Vicinae instance";
+    return "Run an MCP server over stdio, exposing the tools of the running MacroLight instance";
   }
 
   bool run(CLI::App *) override {
@@ -495,7 +487,7 @@ class McpCommand : public AbstractCommandLineCommand {
 
 class CliPing : public AbstractCommandLineCommand {
   std::string id() const override { return "ping"; }
-  std::string description() const override { return "Ping the vicinae server"; }
+  std::string description() const override { return "Ping the MacroLight server"; }
 
   bool run(CLI::App *) override {
     const auto res = cli::IpcClient::connect().and_then([](cli::IpcClient client) { return client.ping(); });
@@ -512,14 +504,14 @@ class CliPing : public AbstractCommandLineCommand {
 
 class ToggleCommand : public AbstractCommandLineCommand {
   std::string id() const override { return "toggle"; }
-  std::string description() const override { return "Toggle the vicinae window"; }
+  std::string description() const override { return "Toggle the MacroLight window"; }
   void setup(CLI::App *app) override { app->add_option("-q,--query", m_query, "Set search query"); }
 
   bool run(CLI::App *) override {
     std::vector<std::pair<std::string, std::string>> query;
     if (m_query) query = {{"fallbackText", m_query.value()}};
 
-    if (auto res = cli::IpcClient::sendDeeplink("vicinae://toggle", query); !res) {
+    if (auto res = cli::IpcClient::sendDeeplink("macrolight://toggle", query); !res) {
       std::println(std::cerr, "Failed to toggle: {}", res.error());
       return false;
     }
@@ -532,14 +524,14 @@ private:
 
 class OpenCommand : public AbstractCommandLineCommand {
   std::string id() const override { return "open"; }
-  std::string description() const override { return "Open the vicinae window"; }
+  std::string description() const override { return "Open the MacroLight window"; }
   void setup(CLI::App *app) override { app->add_option("-q,--query", m_query, "Set search query"); }
 
   bool run(CLI::App *) override {
     std::vector<std::pair<std::string, std::string>> query;
     if (m_query) query = {{"fallbackText", m_query.value()}};
 
-    if (auto res = cli::IpcClient::sendDeeplink("vicinae://open", query); !res) {
+    if (auto res = cli::IpcClient::sendDeeplink("macrolight://open", query); !res) {
       std::println(std::cerr, "Failed to open: {}", res.error());
       return false;
     }
@@ -552,10 +544,10 @@ private:
 
 class CloseCommand : public AbstractCommandLineCommand {
   std::string id() const override { return "close"; }
-  std::string description() const override { return "Close the vicinae window"; }
+  std::string description() const override { return "Close the MacroLight window"; }
 
   bool run(CLI::App *) override {
-    if (auto res = cli::IpcClient::sendDeeplink("vicinae://close"); !res) {
+    if (auto res = cli::IpcClient::sendDeeplink("macrolight://close"); !res) {
       std::println(std::cerr, "Failed to close: {}", res.error());
       return false;
     }
@@ -607,7 +599,7 @@ class DMenuCommand : public AbstractCommandLineCommand {
       return false;
     }
 
-    m_req.rawContent = vicinae::slurp(std::cin);
+    m_req.rawContent = macrolight::slurp(std::cin);
 
     const auto res =
         cli::IpcClient::connect().and_then([&](cli::IpcClient client) { return client.dmenu(m_req); });
@@ -639,9 +631,9 @@ class VersionCommand : public AbstractCommandLineCommand {
   void setup(CLI::App *app) override { app->alias("ver"); }
 
   bool run(CLI::App *) override {
-    std::cout << "Version " << VICINAE_GIT_TAG << " (commit " << VICINAE_GIT_COMMIT_HASH << ")\n"
+    std::cout << "Version " << MACROLIGHT_GIT_TAG << " (commit " << MACROLIGHT_GIT_COMMIT_HASH << ")\n"
               << "Build: " << BUILD_INFO << "\n"
-              << "Provenance: " << VICINAE_PROVENANCE << "\n";
+              << "Provenance: " << MACROLIGHT_PROVENANCE << "\n";
     return true;
   }
 };
@@ -653,7 +645,7 @@ public:
 
   void setup(CLI::App *app) override {
     app->alias("link");
-    app->add_option("link", link, "The deeplink to open. See https://docs.vicinae.com/deeplinks")->required();
+    app->add_option("link", link, "The deeplink to open")->required();
   }
 
   bool run(CLI::App *) override {
@@ -670,7 +662,7 @@ private:
 
 class LogsCommand : public AbstractCommandLineCommand {
   std::string id() const override { return "logs"; }
-  std::string description() const override { return "Show the vicinae server logs"; }
+  std::string description() const override { return "Show the MacroLight server logs"; }
 
   void setup(CLI::App *app) override {
     app->add_option("--lines,-n", m_lines, "Number of trailing lines to print")->default_val(DEFAULT_LINES);
@@ -678,7 +670,7 @@ class LogsCommand : public AbstractCommandLineCommand {
   }
 
   bool run(CLI::App *) override {
-    auto const path = vicinae::logFilePath();
+    auto const path = macrolight::logFilePath();
     cli::FileTailer tailer(path);
 
     if (!tailer.isOpen() && !m_follow) {
@@ -723,11 +715,11 @@ int CommandLineApp::run(int ac, char **av) {
   }
 
   // we still support direct deeplink usage
-  // i.e vicinae vicinae://extensions/vicinae/clipboard/history
+  // i.e macrolight macrolight://extensions/macrolight/clipboard/history
   if (ac == 2) {
     std::string arg = av[1];
 
-    if (vicinae::isAppDeeplink(arg)) {
+    if (macrolight::isAppDeeplink(arg)) {
       if (auto res = cli::IpcClient::sendDeeplink(arg); !res) {
         std::println(std::cerr, "Deeplink execution failed: {}", res.error());
         return 1;
@@ -757,9 +749,7 @@ int CommandLineInterface::execute(int ac, char **av) {
   CommandLineApp app(std::string{HEADLINE});
 
   app.registerCommand<VersionCommand>();
-#ifndef _WIN32
   app.registerCommand<CliServerCommand>();
-#endif
   app.registerCommand<CliPing>();
   app.registerCommand<ToggleCommand>();
   app.registerCommand<OpenCommand>();

@@ -1,8 +1,9 @@
 #include "services/extension-boilerplate-generator/extension-boilerplate-generator.hpp"
 #include "command/command-types.hpp"
 #include "utils/utils.hpp"
-#include "generated/version.h"
+#include "macrolight.hpp"
 #include <filesystem>
+#include <qcoreapplication.h>
 #include <qfile.h>
 
 namespace fs = std::filesystem;
@@ -67,6 +68,17 @@ ExtensionBoilerplateGenerator::generate(const fs::path &targetDir, const Extensi
     return std::unexpected(QString("%1 already exists. Won't override.").arg(extDir.c_str()));
   }
 
+  // in the app bundle it is under Resources; in a build tree it sits next to bin/
+  fs::path apiPackage = Omnicast::bundleResourceDir() / "macrolight-api.tgz";
+  if (!fs::is_regular_file(apiPackage, ec)) {
+    apiPackage = fs::path(QCoreApplication::applicationDirPath().toStdString()).parent_path() /
+                 "macrolight-api.tgz";
+  }
+
+  if (!fs::is_regular_file(apiPackage, ec)) {
+    return std::unexpected(QString("The extension package that ships with MacroLight is missing"));
+  }
+
   fs::path const srcDir = extDir / "src";
   fs::path const assetsDir = extDir / "assets";
   fs::create_directories(srcDir);
@@ -107,21 +119,12 @@ ExtensionBoilerplateGenerator::generate(const fs::path &targetDir, const Extensi
     cmdStrings << cmdString;
   }
 
-  QString version = VICINAE_GIT_TAG;
-  bool const isValidVersion = version.startsWith('v') && version.sliced(1).split('.').size() == 3;
-
-  if (isValidVersion) {
-    version[0] = '^';
-  } else {
-    version = "latest"; // all builds should have a valid version, but this is provided as a fallback
-  }
-
   // we don't use QJson because key order would not be preserved
   manifest.replace(PLACEHOLDER("NAME"), extName)
       .replace(PLACEHOLDER("TITLE"), jsonEscape(config.title.simplified()))
       .replace(PLACEHOLDER("DESCRIPTION"), jsonEscape(config.description.simplified()))
       .replace(PLACEHOLDER("AUTHOR"), jsonEscape(config.author.simplified()))
-      .replace(PLACEHOLDER("VICINAE_VERSION"), version)
+      .replace(PLACEHOLDER("API_PACKAGE"), jsonEscape("file:" + QString::fromStdString(apiPackage.string())))
       .replace(PLACEHOLDER("COMMAND_LIST"), COMMAND_LIST_JSON_TEMPLATE.arg(cmdStrings.join(",\n    ")));
 
   {
@@ -136,7 +139,7 @@ ExtensionBoilerplateGenerator::generate(const fs::path &targetDir, const Extensi
 
   if (!gitignore.open(QIODevice::WriteOnly)) { return std::unexpected(QString("Failed to write gitignore")); }
 
-  gitignore.write("node_modules\nvicinae-env.d.ts\n");
+  gitignore.write("node_modules\nmacrolight-env.d.ts\n");
   userCopy(":boilerplate/tsconfig.json", QString::fromStdString((extDir / "tsconfig.json").string()));
   userCopy(":boilerplate/extension_icon",
            QString::fromStdString((assetsDir / "extension_icon.png").string()));

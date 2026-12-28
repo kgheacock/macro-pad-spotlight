@@ -32,8 +32,8 @@ export const patchRequire = (env: EnvironmentType) => {
 	const reconciler = require("react-reconciler");
 	const react = require("react");
 	const jsxRuntime = require("react/jsx-runtime");
-	const api = require("@vicinae/api");
-	const apiCompat = require("@vicinae/raycast-api-compat");
+	const api = require("@macrolight/api");
+	const apiCompat = require("@macrolight/raycast-api-compat");
 	delete process.env.NODE_ENV;
 
 	// resolved on module namespaces by bundler/promise interop; must stay undefined
@@ -54,7 +54,7 @@ export const patchRequire = (env: EnvironmentType) => {
 		react: () => react,
 		"react/jsx-runtime": () => jsxRuntime,
 		"react-reconciler": () => reconciler,
-		"@vicinae/api": () => api,
+		"@macrolight/api": () => api,
 		"@raycast/api": () => raycastApi,
 	};
 	const originalRequire = Module.prototype.require;

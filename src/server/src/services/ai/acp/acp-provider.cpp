@@ -151,8 +151,8 @@ namespace AI {
 namespace {
 
 constexpr glz::opts LENIENT{.error_on_unknown_keys = false};
-constexpr std::string_view MCP_SERVER_NAME = "vicinae";
-constexpr auto MCP_TOOL_PREFIXES = std::to_array<std::string_view>({"mcp__vicinae__", "vicinae/"});
+constexpr std::string_view MCP_SERVER_NAME = "macrolight";
+constexpr auto MCP_TOOL_PREFIXES = std::to_array<std::string_view>({"mcp__macrolight__", "macrolight/"});
 constexpr std::size_t MAX_TOOL_OUTPUT = std::size_t{16} * 1024;
 constexpr std::string_view CANCELLED = R"({"outcome":{"outcome":"cancelled"}})";
 constexpr std::string_view DEFAULT_MODEL = "default";
@@ -221,21 +221,21 @@ template <typename T> std::expected<T, std::string> fromJson(std::string_view js
 }
 
 std::vector<acp::McpServerStdio> mcpServers() {
-  const auto helper = vicinae::findHelperProgram("vicinae-mcp");
+  const auto helper = macrolight::findHelperProgram("macrolight-mcp");
   if (!helper) return {};
   return {{.name = std::string{MCP_SERVER_NAME},
            .command = helper->string(),
-           .args = {"--socket", vicinae::serverSocketName()}}};
+           .args = {"--socket", macrolight::serverSocketName()}}};
 }
 
 bool present(const std::optional<glz::raw_json> &json) { return json && json->str != "null"; }
 
 /**
- * The name of the Vicinae tool an agent calls through our MCP server, if any. Agents don't report it the same
- * way: claude-agent-acp names it `mcp__vicinae__<tool>` in `_meta.claudeCode.toolName`, codex-acp titles the
- * call `Tool: vicinae/<tool>`.
+ * The name of the MacroLight tool an agent calls through our MCP server, if any. Agents don't report it the same
+ * way: claude-agent-acp names it `mcp__macrolight__<tool>` in `_meta.claudeCode.toolName`, codex-acp titles the
+ * call `Tool: macrolight/<tool>`.
  */
-std::optional<std::string> vicinaeToolName(const acp::Update &update) {
+std::optional<std::string> macrolightToolName(const acp::Update &update) {
   const auto isNameChar = [](char c) {
     return std::isalnum(static_cast<unsigned char>(c)) || c == '_' || c == '-';
   };
@@ -522,10 +522,10 @@ private:
       tool->call.name = "other";
     }
 
-    if (auto name = vicinaeToolName(update)) {
+    if (auto name = macrolightToolName(update)) {
       tool->call.name = std::move(*name);
-      m_vicinaeCalls.insert(callId);
-    } else if (update.kind && !m_vicinaeCalls.contains(callId)) {
+      m_macrolightCalls.insert(callId);
+    } else if (update.kind && !m_macrolightCalls.contains(callId)) {
       tool->call.name = *update.kind;
     }
     if (update.title) tool->title = *update.title;
@@ -562,7 +562,7 @@ private:
   ChatMessage m_message;
   std::string m_text;
   std::unordered_map<std::string, ToolActivity> m_tools;
-  std::unordered_set<std::string> m_vicinaeCalls;
+  std::unordered_set<std::string> m_macrolightCalls;
   std::unordered_map<std::string, acp::ToolMedia> m_toolMedia;
   std::vector<Permission> m_permissions;
   std::optional<std::string> m_reasoningEffort;
@@ -739,9 +739,9 @@ void AcpProvider::launch() {
   request(
       "initialize",
       std::format(R"({{"protocolVersion":1,"clientCapabilities":{{"fs":{{"readTextFile":false,)"
-                  R"("writeTextFile":false}},"terminal":false}},"clientInfo":{{"name":"vicinae",)"
-                  R"("title":"Vicinae","version":"{}"}}}})",
-                  VICINAE_GIT_TAG),
+                  R"("writeTextFile":false}},"terminal":false}},"clientInfo":{{"name":"macrolight",)"
+                  R"("title":"MacroLight","version":"{}"}}}})",
+                  MACROLIGHT_GIT_TAG),
       [this](Response response) {
         if (!response) {
           stop(response.error().message);
@@ -849,7 +849,7 @@ void AcpProvider::handleRequest(const std::string &id, std::string_view method, 
   if (method != "session/request_permission") {
     if (m_process)
       m_process->write(std::format(
-          R"({{"jsonrpc":"2.0","id":{},"error":{{"code":-32601,"message":"Not supported by Vicinae"}}}})",
+          R"({{"jsonrpc":"2.0","id":{},"error":{{"code":-32601,"message":"Not supported by MacroLight"}}}})",
           id));
     return;
   }

@@ -8,7 +8,7 @@ import {
 	showToast,
 	Toast,
 	useNavigation,
-} from "@vicinae/api";
+} from "@macrolight/api";
 
 function SubmitResult({ values }: { values: Record<string, unknown> }) {
 	const json = JSON.stringify(values, null, 2);

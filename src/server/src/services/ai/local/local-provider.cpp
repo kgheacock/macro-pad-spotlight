@@ -19,14 +19,14 @@ bool isTranscriptionEngine(LocalEngine engine) {
 
 LocalProvider::LocalProvider(LocalModelRegistry &registry)
     : m_registry(registry),
-      m_description(tr("Vicinae-managed models, mostly for dictation purposes.").toStdString()) {
+      m_description(tr("MacroLight-managed models, mostly for dictation purposes.").toStdString()) {
   m_progressThrottle.setSingleShot(true);
   m_progressThrottle.setInterval(PROGRESS_THROTTLE_MS);
   connect(&m_progressThrottle, &QTimer::timeout, this, &AbstractProvider::managedModelsChanged);
 }
 
 std::optional<ImageUrl> LocalProvider::icon() const {
-  return ImageUrl{ImageURL::local(QStringLiteral(":/icons/vicinae.png"))};
+  return ImageUrl{ImageURL::local(QStringLiteral(":/icons/macrolight.png"))};
 }
 
 void LocalProvider::configure(const PreferenceValues &values) {

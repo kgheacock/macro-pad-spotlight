@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
-# Assemble Vicinae.app from build outputs. macdeployqt handles Qt frameworks
+# Assemble MacroLight.app from build outputs. macdeployqt handles Qt frameworks
 # and QML modules; dylibbundler handles the remaining non-Qt third-party
 # dylibs.
-# Set VICINAE_CODESIGN_IDENTITY to use a real Developer ID identity.
+# Set MACROLIGHT_CODESIGN_IDENTITY to use a real Developer ID identity.
 #
 # Usage: macdeploy.sh [build-dir]
 set -euo pipefail
@@ -19,17 +19,17 @@ if [[ ! -d "$BUILD_DIR" ]]; then
 fi
 BUILD_DIR="$(cd "$BUILD_DIR" && pwd)"
 SRC_DIR="$(cd "$(dirname "$0")/.." && pwd)"
-BUNDLE="$BUILD_DIR/bin/Vicinae.app"
-SIGN_IDENTITY="${VICINAE_CODESIGN_IDENTITY:--}"
+BUNDLE="$BUILD_DIR/bin/MacroLight.app"
+SIGN_IDENTITY="${MACROLIGHT_CODESIGN_IDENTITY:--}"
 
-SERVER_BIN="$BUILD_DIR/bin/vicinae-server"
-CLI_BIN="$BUILD_DIR/bin/vicinae"
-BROWSER_LINK_BIN="$BUILD_DIR/bin/vicinae-browser-link"
-MCP_BIN="$BUILD_DIR/bin/vicinae-mcp"
-INFERENCE_BIN="$BUILD_DIR/bin/vicinae-inference"
+SERVER_BIN="$BUILD_DIR/bin/macrolight-server"
+CLI_BIN="$BUILD_DIR/bin/macrolight"
+MCP_BIN="$BUILD_DIR/bin/macrolight-mcp"
+INFERENCE_BIN="$BUILD_DIR/bin/macrolight-inference"
 INFO_PLIST="$BUILD_DIR/Info.plist"
+API_PACKAGE="$BUILD_DIR/macrolight-api.tgz"
 
-for f in "$SERVER_BIN" "$CLI_BIN" "$BROWSER_LINK_BIN" "$MCP_BIN" "$INFERENCE_BIN" "$INFO_PLIST"; do
+for f in "$SERVER_BIN" "$CLI_BIN" "$MCP_BIN" "$INFO_PLIST" "$API_PACKAGE"; do
   if [[ ! -f "$f" ]]; then
     echo "macdeploy.sh: missing $f (build first)" >&2
     exit 1
@@ -52,24 +52,23 @@ echo "==> assembling skeleton at $BUNDLE"
 rm -rf "$BUNDLE"
 mkdir -p "$BUNDLE/Contents/MacOS" "$BUNDLE/Contents/Resources"
 cp "$INFO_PLIST" "$BUNDLE/Contents/Info.plist"
-cp "$SRC_DIR/extra/vicinae.icns" "$BUNDLE/Contents/Resources/vicinae.icns"
+cp "$SRC_DIR/extra/macrolight.icns" "$BUNDLE/Contents/Resources/macrolight.icns"
+cp "$API_PACKAGE" "$BUNDLE/Contents/Resources/macrolight-api.tgz"
 cp -R "$SRC_DIR/extra/themes" "$BUNDLE/Contents/Resources/themes"
-cp "$SERVER_BIN" "$BUNDLE/Contents/MacOS/Vicinae"
-cp "$CLI_BIN" "$BUNDLE/Contents/MacOS/vicinae-cli"
-cp "$BROWSER_LINK_BIN" "$BUNDLE/Contents/MacOS/vicinae-browser-link"
-cp "$MCP_BIN" "$BUNDLE/Contents/MacOS/vicinae-mcp"
-HELPERS=("$BUNDLE/Contents/MacOS/vicinae-cli" "$BUNDLE/Contents/MacOS/vicinae-browser-link"
-         "$BUNDLE/Contents/MacOS/vicinae-mcp")
+cp "$SERVER_BIN" "$BUNDLE/Contents/MacOS/MacroLight"
+cp "$CLI_BIN" "$BUNDLE/Contents/MacOS/macrolight-cli"
+cp "$MCP_BIN" "$BUNDLE/Contents/MacOS/macrolight-mcp"
+HELPERS=("$BUNDLE/Contents/MacOS/macrolight-cli" "$BUNDLE/Contents/MacOS/macrolight-mcp")
 # only built with LOCAL_AI
 if [[ -f "$INFERENCE_BIN" ]]; then
-  cp "$INFERENCE_BIN" "$BUNDLE/Contents/MacOS/vicinae-inference"
-  HELPERS+=("$BUNDLE/Contents/MacOS/vicinae-inference")
+  cp "$INFERENCE_BIN" "$BUNDLE/Contents/MacOS/macrolight-inference"
+  HELPERS+=("$BUNDLE/Contents/MacOS/macrolight-inference")
 fi
-chmod +w "$BUNDLE/Contents/MacOS/Vicinae" "${HELPERS[@]}"
+chmod +w "$BUNDLE/Contents/MacOS/MacroLight" "${HELPERS[@]}"
 
 # must run before macdeployqt so the framework is treated as already deployed
 bundle_soulver_core() {
-  otool -L "$BUNDLE/Contents/MacOS/Vicinae" | grep -q "SoulverCore.framework" || return 0
+  otool -L "$BUNDLE/Contents/MacOS/MacroLight" | grep -q "SoulverCore.framework" || return 0
 
   local fw
   fw="$(find "$BUILD_DIR/_deps" -type d -path "*macos-arm64_x86_64/SoulverCore.framework" 2>/dev/null | head -1)"
@@ -174,7 +173,7 @@ dyl_args=(-of -b -cd
   -d "$BUNDLE/Contents/Frameworks"
   -p "@executable_path/../Frameworks/"
   -s "$BUNDLE/Contents/Frameworks"
-  -x "$BUNDLE/Contents/MacOS/Vicinae")
+  -x "$BUNDLE/Contents/MacOS/MacroLight")
 for helper in "${HELPERS[@]}"; do
   dyl_args+=(-x "$helper")
 done
@@ -209,8 +208,8 @@ while IFS= read -r -d '' bin; do
 done < <(find "$BUNDLE/Contents/MacOS" -type f -print0)
 
 echo "==> strip"
-strip -x "$BUNDLE/Contents/MacOS/Vicinae" "$BUNDLE/Contents/MacOS/vicinae-cli" \
-      "$BUNDLE/Contents/MacOS/vicinae-browser-link" "$BUNDLE/Contents/MacOS/vicinae-mcp"
+strip -x "$BUNDLE/Contents/MacOS/MacroLight" "$BUNDLE/Contents/MacOS/macrolight-cli" \
+      "$BUNDLE/Contents/MacOS/macrolight-mcp"
 
 echo "==> signing bundle"
 sign_args=(--force --sign "$SIGN_IDENTITY")
@@ -237,7 +236,7 @@ while IFS= read -r -d '' item; do
   sign "$item"
 done < <(find "$BUNDLE/Contents/Frameworks" -maxdepth 1 -name "*.framework" -print0)
 sign "${HELPERS[@]}"
-sign --entitlements "$SRC_DIR/extra/Vicinae.entitlements" "$BUNDLE"
+sign --entitlements "$SRC_DIR/extra/MacroLight.entitlements" "$BUNDLE"
 
 echo "==> audit"
 fail=0

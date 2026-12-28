@@ -61,7 +61,7 @@ public:
   void initialized(const PreferenceValues &preferences) override { return m_repo->initialized(preferences); }
 
   QString repositoryId() const { return m_repo->id(); }
-  bool isBuiltin() const { return m_repo->author() == "vicinae"; }
+  bool isBuiltin() const { return m_repo->author() == "macrolight"; }
 
   ExtensionRootProvider(const std::shared_ptr<AbstractCommandRepository> &repo) : m_repo(repo) {}
 };

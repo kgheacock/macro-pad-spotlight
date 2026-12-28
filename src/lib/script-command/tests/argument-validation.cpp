@@ -3,9 +3,9 @@
 
 TEST_CASE("Unknown argument type should fail") {
   const char *source = R"(#!/bin/bash
-# @vicinae.schemaVersion 1
-# @vicinae.title Test
-# @vicinae.argument1 { "type": "unknown_type", "placeholder": "test" }
+# @macrolight.schemaVersion 1
+# @macrolight.title Test
+# @macrolight.argument1 { "type": "unknown_type", "placeholder": "test" }
 )";
   auto result = script_command::ScriptCommand::parse(source);
   REQUIRE(!result.has_value());
@@ -14,9 +14,9 @@ TEST_CASE("Unknown argument type should fail") {
 
 TEST_CASE("Dropdown without data field should fail") {
   const char *source = R"(#!/bin/bash
-# @vicinae.schemaVersion 1
-# @vicinae.title Test
-# @vicinae.argument1 { "type": "dropdown", "placeholder": "select" }
+# @macrolight.schemaVersion 1
+# @macrolight.title Test
+# @macrolight.argument1 { "type": "dropdown", "placeholder": "select" }
 )";
   auto result = script_command::ScriptCommand::parse(source);
   REQUIRE(!result.has_value());
@@ -25,9 +25,9 @@ TEST_CASE("Dropdown without data field should fail") {
 
 TEST_CASE("Dropdown with data field should succeed") {
   const char *source = R"(#!/bin/bash
-# @vicinae.schemaVersion 1
-# @vicinae.title Test
-# @vicinae.argument1 { "type": "dropdown", "placeholder": "select", "data": { "title": "Option", "value": "opt1" } }
+# @macrolight.schemaVersion 1
+# @macrolight.title Test
+# @macrolight.argument1 { "type": "dropdown", "placeholder": "select", "data": { "title": "Option", "value": "opt1" } }
 )";
   auto result = script_command::ScriptCommand::parse(source);
   REQUIRE(result.has_value());
@@ -42,9 +42,9 @@ TEST_CASE("Dropdown with data field should succeed") {
 
 TEST_CASE("Text argument type is correctly parsed") {
   const char *source = R"(#!/bin/bash
-# @vicinae.schemaVersion 1
-# @vicinae.title Test
-# @vicinae.argument1 { "type": "text", "placeholder": "enter text" }
+# @macrolight.schemaVersion 1
+# @macrolight.title Test
+# @macrolight.argument1 { "type": "text", "placeholder": "enter text" }
 )";
   auto result = script_command::ScriptCommand::parse(source);
   REQUIRE(result.has_value());
@@ -54,9 +54,9 @@ TEST_CASE("Text argument type is correctly parsed") {
 
 TEST_CASE("Password argument type is correctly parsed") {
   const char *source = R"(#!/bin/bash
-# @vicinae.schemaVersion 1
-# @vicinae.title Test
-# @vicinae.argument1 { "type": "password", "placeholder": "enter password" }
+# @macrolight.schemaVersion 1
+# @macrolight.title Test
+# @macrolight.argument1 { "type": "password", "placeholder": "enter password" }
 )";
   auto result = script_command::ScriptCommand::parse(source);
   REQUIRE(result.has_value());
@@ -66,9 +66,9 @@ TEST_CASE("Password argument type is correctly parsed") {
 
 TEST_CASE("Optional and percentEncoded defaults work correctly") {
   const char *source = R"(#!/bin/bash
-# @vicinae.schemaVersion 1
-# @vicinae.title Test
-# @vicinae.argument1 { "type": "text", "placeholder": "test" }
+# @macrolight.schemaVersion 1
+# @macrolight.title Test
+# @macrolight.argument1 { "type": "text", "placeholder": "test" }
 )";
   auto result = script_command::ScriptCommand::parse(source);
   REQUIRE(result.has_value());
@@ -79,9 +79,9 @@ TEST_CASE("Optional and percentEncoded defaults work correctly") {
 
 TEST_CASE("Optional and percentEncoded can be set to true") {
   const char *source = R"(#!/bin/bash
-# @vicinae.schemaVersion 1
-# @vicinae.title Test
-# @vicinae.argument1 { "type": "text", "placeholder": "test", "optional": true, "percentEncoded": true }
+# @macrolight.schemaVersion 1
+# @macrolight.title Test
+# @macrolight.argument1 { "type": "text", "placeholder": "test", "optional": true, "percentEncoded": true }
 )";
   auto result = script_command::ScriptCommand::parse(source);
   REQUIRE(result.has_value());
@@ -92,9 +92,9 @@ TEST_CASE("Optional and percentEncoded can be set to true") {
 
 TEST_CASE("Placeholder should be optional") {
   const char *source = R"(#!/bin/bash
-# @vicinae.schemaVersion 1
-# @vicinae.title Test
-# @vicinae.argument1 { "type": "text"}
+# @macrolight.schemaVersion 1
+# @macrolight.title Test
+# @macrolight.argument1 { "type": "text"}
 )";
   auto result = script_command::ScriptCommand::parse(source);
   REQUIRE(result.has_value());
@@ -104,9 +104,9 @@ TEST_CASE("Placeholder should be optional") {
 
 TEST_CASE("Argument with secure=true field should turn type to password (raycast compat)") {
   const char *source = R"(#!/bin/bash
-# @vicinae.schemaVersion 1
-# @vicinae.title Test
-# @vicinae.argument1 { "type": "text", "placeholder": "test", "secure": true }
+# @macrolight.schemaVersion 1
+# @macrolight.title Test
+# @macrolight.argument1 { "type": "text", "placeholder": "test", "secure": true }
 )";
   auto result = script_command::ScriptCommand::parse(source);
   REQUIRE(result.has_value());
@@ -116,9 +116,9 @@ TEST_CASE("Argument with secure=true field should turn type to password (raycast
 
 TEST_CASE("Argument with secure=false does nothing (raycast compat)") {
   const char *source = R"(#!/bin/bash
-# @vicinae.schemaVersion 1
-# @vicinae.title Test
-# @vicinae.argument1 { "type": "password", "placeholder": "test", "secure": false }
+# @macrolight.schemaVersion 1
+# @macrolight.title Test
+# @macrolight.argument1 { "type": "password", "placeholder": "test", "secure": false }
 )";
   auto result = script_command::ScriptCommand::parse(source);
   REQUIRE(result.has_value());

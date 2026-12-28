@@ -1,7 +1,7 @@
 pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Effects
-import Vicinae
+import MacroLight
 
 Rectangle {
     id: root

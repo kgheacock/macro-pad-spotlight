@@ -94,7 +94,7 @@ public:
   CopyItemDeeplink(const EntrypointId &id) : m_id(id) { setShortcut(Keybind::CopyAction); }
 
   void execute(ApplicationContext *context) override {
-    auto deeplink = QString{"vicinae://launch/%1/%2"}.arg(m_id.provider.c_str()).arg(m_id.entrypoint.c_str());
+    auto deeplink = QString{"macrolight://launch/%1/%2"}.arg(m_id.provider.c_str()).arg(m_id.entrypoint.c_str());
     context->services->clipman()->copyText(deeplink);
     context->navigation->showHud(tr("Deeplink copied in clipboard"));
   }

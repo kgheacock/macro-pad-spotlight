@@ -30,7 +30,7 @@ const transformWindow = (proto: api.Window): WindowManagement.Window => {
 };
 
 /**
- * Access Vicinae's window management features.
+ * Access MacroLight's window management features.
  *
  * @remarks
  * Some environments have slightly poorer window management support, but basic stuff such
@@ -38,7 +38,7 @@ const transformWindow = (proto: api.Window): WindowManagement.Window => {
  *
  * @example
  * ```typescript
- * import { WindowManagement } from '@vicinae/api';
+ * import { WindowManagement } from '@macrolight/api';
  *
  * const wins = await WindowManagement.getWindows();
  * const browserWindow = wins.find(w => w.application?.name?.includes('firefox'));
@@ -138,8 +138,8 @@ export namespace WindowManagement {
 		physicalResolution: { width: number; height: number };
 
 		/**
-		 * Whether this screen is the one the Vicinae window is currently displayed on.
-		 * Always `false` for every screen if the Vicinae window is not shown.
+		 * Whether this screen is the one the MacroLight window is currently displayed on.
+		 * Always `false` for every screen if the MacroLight window is not shown.
 		 */
 		active: boolean;
 	};

@@ -2,7 +2,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
-import Vicinae
+import MacroLight
 
 Window {
     id: root
@@ -20,7 +20,7 @@ Window {
     minimumWidth: 720
     minimumHeight: 520
     color: "transparent"
-    title: Chat.session?.conversationId ? qsTr("%1 — Vicinae").arg(Chat.session.title) : qsTr("AI Chat — Vicinae")
+    title: Chat.session?.conversationId ? qsTr("%1 — MacroLight").arg(Chat.session.title) : qsTr("AI Chat — MacroLight")
     flags: Qt.Window | Qt.WindowTitleHint | Qt.WindowCloseButtonHint | Qt.WindowMinimizeButtonHint | Qt.WindowMaximizeButtonHint
     WindowMaterial.enabled: Platform.supports("windowMaterial")
 

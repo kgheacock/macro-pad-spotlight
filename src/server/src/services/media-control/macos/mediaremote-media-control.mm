@@ -9,7 +9,7 @@
 #include <QProcess>
 #include <qlogging.h>
 #include "services/ai/cli/cli-process.hpp"
-#include "vicinae.hpp"
+#include "macrolight.hpp"
 
 namespace {
 

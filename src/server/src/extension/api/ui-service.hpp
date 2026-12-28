@@ -11,7 +11,7 @@
 #include "services/toast/toast-service.hpp"
 #include "ui/alert/alert.hpp"
 #include "ui/image/image-renderer.hpp"
-#include "vicinae.hpp"
+#include "macrolight.hpp"
 #include <QClipboard>
 #include <QGuiApplication>
 #include <QBuffer>

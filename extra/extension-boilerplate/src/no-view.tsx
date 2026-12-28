@@ -1,4 +1,4 @@
-import { showToast, clearSearchBar } from "@vicinae/api";
+import { showToast, clearSearchBar } from "@macrolight/api";
 
 export default async function NoView() {
 	await clearSearchBar();

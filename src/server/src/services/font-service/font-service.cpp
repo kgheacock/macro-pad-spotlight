@@ -19,12 +19,7 @@ static const auto UNIX_EMOJI_FONT_CANDIDATES = {
 };
 
 QFont FontService::findEmojiFont() {
-#ifdef Q_OS_WIN
-  return QFont("Segoe UI Emoji");
-#endif
-#ifdef Q_OS_MACOS
   return QFont("Apple Color Emoji");
-#endif
 
   if (auto emojiFont = qEnvironmentVariable("EMOJI_FONT"); !emojiFont.isEmpty()) {
     if (!QFontDatabase::hasFamily(emojiFont)) {
@@ -49,37 +44,7 @@ QFont FontService::findEmojiFont() {
 FontService::FontService() {
   m_emojiFont = findEmojiFont();
 
-#ifdef Q_OS_LINUX
-  int const bodyId = QFontDatabase::addApplicationFont(":/fonts/Outfit-Variable.ttf");
-  if (bodyId != -1) {
-    auto families = QFontDatabase::applicationFontFamilies(bodyId);
-    if (!families.isEmpty()) m_builtinFamily = families.first();
-  } else {
-    qWarning() << "Failed to load bundled Outfit font";
-  }
 
-  int const monoId = QFontDatabase::addApplicationFont(":/fonts/GeistMono-Variable.ttf");
-  if (monoId != -1) {
-    auto families = QFontDatabase::applicationFontFamilies(monoId);
-    if (!families.isEmpty()) m_builtinMonoFamily = families.first();
-  } else {
-    qWarning() << "Failed to load bundled Geist Mono font";
-  }
-#endif
-
-#ifdef Q_OS_WIN
-  static constexpr const char *WINDOWS_UI_FONT_CANDIDATES[] = {"Segoe UI Variable", "Segoe UI"};
-  static constexpr const char *WINDOWS_MONO_FONT_CANDIDATES[] = {"Cascadia Mono", "Consolas"};
-
-  if (auto it = std::ranges::find_if(WINDOWS_UI_FONT_CANDIDATES, QFontDatabase::hasFamily);
-      it != std::end(WINDOWS_UI_FONT_CANDIDATES)) {
-    m_builtinFamily = *it;
-  }
-  if (auto it = std::ranges::find_if(WINDOWS_MONO_FONT_CANDIDATES, QFontDatabase::hasFamily);
-      it != std::end(WINDOWS_MONO_FONT_CANDIDATES)) {
-    m_builtinMonoFamily = *it;
-  }
-#endif
 
   if (m_builtinMonoFamily.isEmpty()) {
     m_builtinMonoFamily = QFontDatabase::systemFont(QFontDatabase::FixedFont).family();

@@ -16,7 +16,7 @@ struct ManifestError {
 };
 
 struct ExtensionManifest {
-  enum class Provenance { Local, Vicinae, Raycast };
+  enum class Provenance { Local, MacroLight, Raycast };
 
   struct Command {
     QString name;
@@ -62,6 +62,5 @@ struct ExtensionManifest {
   static std::expected<ExtensionManifest, ManifestError> fromPackageJson(const std::filesystem::path &path);
 
   bool isFromRaycastStore() const { return provenance == ExtensionManifest::Provenance::Raycast; }
-  bool isFromVicinaeStore() const { return provenance == ExtensionManifest::Provenance::Vicinae; }
   bool isLocal() const { return provenance == ExtensionManifest::Provenance::Local; }
 };

@@ -50,8 +50,8 @@ jobs:
         id: check
         run: |
           VERSION=$(node -p "require('./package.json').version")
-          if [ -n "$(npm view "@vicinae/api@$VERSION" version 2>/dev/null)" ]; then
-            echo "@vicinae/api@$VERSION already published, skipping."
+          if [ -n "$(npm view "@macrolight/api@$VERSION" version 2>/dev/null)" ]; then
+            echo "@macrolight/api@$VERSION already published, skipping."
             echo "published=true" >> "$GITHUB_OUTPUT"
           else
             echo "published=false" >> "$GITHUB_OUTPUT"

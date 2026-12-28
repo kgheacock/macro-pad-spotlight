@@ -39,7 +39,8 @@ public:
   Status status() const { return m_status; }
   QString currentVersionTag() const;
   static std::filesystem::path downloadDir();
-  bool checksSupported() const { return m_currentVersion.has_value() && m_installer->supported(); }
+  // disabled: this fork has no release feed, and the default one offers upstream's builds
+  bool checksSupported() const { return false; }
 
   void downloadAndInstall();
   void skipAvailableVersion();
@@ -64,7 +65,7 @@ private:
   State m_state;
   std::filesystem::path m_statePath;
   std::string m_buf;
-  std::optional<vicinae::Semver> m_currentVersion;
+  std::optional<macrolight::Semver> m_currentVersion;
   std::optional<AvailableUpdate> m_available;
   Status m_status = Status::Idle;
 };

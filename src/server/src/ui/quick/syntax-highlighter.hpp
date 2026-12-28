@@ -19,9 +19,9 @@ inline KSyntaxHighlighting::Repository &repository() {
   return repo;
 }
 
-using StyleMap = Vicinae::Syntax::StyleMap;
+using StyleMap = MacroLight::Syntax::StyleMap;
 
-inline Vicinae::Syntax::Palette paletteForTheme(const ThemeFile &theme) {
+inline MacroLight::Syntax::Palette paletteForTheme(const ThemeFile &theme) {
   return {.background = theme.resolve(SemanticColor::Background),
           .foreground = theme.resolve(SemanticColor::Foreground),
           .keyword = theme.resolve(SemanticColor::SyntaxKeyword),

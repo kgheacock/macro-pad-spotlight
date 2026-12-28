@@ -1,7 +1,7 @@
 {
-	"name": "@vicinae/raycast-api-compat",
+	"name": "@macrolight/raycast-api-compat",
 	"version": "0.0.0",
-	"description": "Raycast compatible entrypoint to the vicinae API",
+	"description": "Raycast compatible entrypoint to the macrolight API",
 	"main": "index.js",
 	"scripts": {
 		"test": "echo \"Error: no test specified\" && exit 1"
@@ -11,7 +11,7 @@
 	"license": "ISC",
 	"type": "commonjs",
 	"dependencies": {
-		"@vicinae/api": "file:../api"
+		"@macrolight/api": "file:../api"
 	},
 	"devDependencies": {
 		"@raycast/api": "^1.103.6",

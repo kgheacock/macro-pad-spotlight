@@ -6,7 +6,7 @@
 #include "services/toast/toast-service.hpp"
 #include "ui/action-panel/action-panel-state.hpp"
 #include "ui/image/url.hpp"
-#include "vicinae.hpp"
+#include "macrolight.hpp"
 
 #import <AppKit/AppKit.h>
 #import <Foundation/Foundation.h>

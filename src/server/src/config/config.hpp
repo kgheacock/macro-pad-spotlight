@@ -3,7 +3,7 @@
 #include <filesystem>
 #include "common/entrypoint.hpp"
 #include "services/ai/tool-policy.hpp"
-#include "vicinae.hpp"
+#include "macrolight.hpp"
 #include <glaze/core/common.hpp>
 #include <glaze/core/reflect.hpp>
 #include <glaze/json.hpp>
@@ -97,13 +97,8 @@ template <> struct Partial<Size> {
 
 struct WindowCSD {
   bool enabled = true;
-#ifdef Q_OS_MACOS
   int rounding = 26;
   int borderWidth = 1;
-#else
-  int rounding = 10;
-  int borderWidth = 3;
-#endif
   int shadowSize = 12;
 };
 
@@ -123,11 +118,7 @@ template <> struct Partial<WindowCompactMode> {
 };
 
 struct ClockConfig {
-#ifdef Q_OS_MACOS
   bool enabled = false;
-#else
-  bool enabled = true;
-#endif
   unsigned interval = 60;
   std::optional<std::string> format;
 };
@@ -140,13 +131,8 @@ template <> struct Partial<ClockConfig> {
 struct WindowConfig {
   static constexpr float OPAQUE_OPACITY = 1.0F;
   static constexpr float TRANSLUCENT_OPACITY = 0.6F;
-#ifdef Q_OS_MACOS
   static constexpr float BLUR_OPACITY = 0.55F;
   static constexpr float GLASS_POPUP_OPACITY = 0.8F;
-#else
-  static constexpr float BLUR_OPACITY = 0.9F;
-  static constexpr float GLASS_POPUP_OPACITY = 0.2F;
-#endif
   static constexpr float SURFACE_OPACITY_LIFT = 0.65F;
 
   std::optional<float> opacity;
@@ -169,9 +155,6 @@ struct WindowConfig {
   std::string resolvedMaterial(bool liquidGlassAvailable, bool windowMaterialAvailable) const {
     if (material != "auto") return material;
     if (!blur.enabled) return "none";
-#ifndef Q_OS_MACOS
-    if (liquidGlassAvailable) return "liquid_glass";
-#endif
     return windowMaterialAvailable ? "blur" : "none";
   }
 
@@ -226,19 +209,11 @@ template <> struct Partial<WindowConfig> {
 };
 
 struct FontConfig {
-#ifdef Q_OS_MACOS
   std::string rendering = "native";
-#else
-  std::string rendering = "qt";
-#endif
 
   struct FontSpec {
     std::string family = "auto";
-#ifdef Q_OS_MACOS
     float size = 13;
-#else
-    float size = 10.5;
-#endif
   } normal;
 };
 
@@ -278,19 +253,9 @@ template <> struct Partial<Footer> {
   std::optional<int> height;
 };
 
-struct TelemetryConfig {
-  bool systemInfo = true;
-};
-
-template <> struct Partial<TelemetryConfig> {
-  std::optional<bool> systemInfo;
-};
-
 using KeybindMap = std::map<std::string, std::string>;
 
 using ProviderMap = std::map<std::string, ProviderData>;
-
-static constexpr const char *SCHEMA = "https://vicinae.com/schemas/config.json";
 
 struct InputServer {
   bool enabled = true;
@@ -327,7 +292,6 @@ template <> struct Partial<GlobalShortcuts> {
 };
 
 struct ConfigValue {
-  std::string schema = SCHEMA;
   std::vector<std::string> imports;
   bool searchFilesInRoot = false;
   bool closeOnFocusLoss = false;
@@ -337,15 +301,10 @@ struct ConfigValue {
   bool popOnBackspace = true;
   bool activateOnSingleClick = false;
   bool wrapNavigation = false;
-#ifdef Q_OS_LINUX
-  bool encryptSensitiveData = false;
-#else
   bool encryptSensitiveData = true;
-#endif
   std::string escapeKeyBehavior;
   std::string faviconService = "twenty";
   std::string keybinding = "default";
-  std::optional<std::string> language;
   int pixmapCacheMb = 50;
 
   InputServer inputServer;
@@ -355,7 +314,6 @@ struct ConfigValue {
 
   FontConfig font;
   ThemeConfig theme;
-  TelemetryConfig telemetry;
 
   WindowConfig launcherWindow;
   Header header;
@@ -390,7 +348,6 @@ struct ConfigValue {
 using PartialValue = Partial<ConfigValue>;
 
 template <> struct Partial<ConfigValue> {
-  std::string schema = SCHEMA;
   std::optional<std::vector<std::string>> imports;
   std::optional<bool> closeOnFocusLoss;
   std::optional<bool> considerPreedit;
@@ -403,7 +360,6 @@ template <> struct Partial<ConfigValue> {
   std::optional<std::string> escapeKeyBehavior;
   std::optional<std::string> faviconService;
   std::optional<std::string> keybinding;
-  std::optional<std::string> language;
   std::optional<int> pixmapCacheMb;
   std::optional<bool> searchFilesInRoot;
   std::optional<Partial<InputServer>> inputServer;
@@ -413,7 +369,6 @@ template <> struct Partial<ConfigValue> {
 
   std::optional<Partial<FontConfig>> font;
   std::optional<Partial<ThemeConfig>> theme;
-  std::optional<Partial<TelemetryConfig>> telemetry;
 
   std::optional<Partial<WindowConfig>> launcherWindow;
   std::optional<Partial<Header>> header;
@@ -509,7 +464,6 @@ SNAKE_CASIFY(config::LayerShellConfig);
 SNAKE_CASIFY(config::WindowConfig);
 SNAKE_CASIFY(config::SystemThemeConfig);
 SNAKE_CASIFY(config::ThemeConfig);
-SNAKE_CASIFY(config::TelemetryConfig);
 SNAKE_CASIFY(config::WindowCSD);
 SNAKE_CASIFY(config::ClockConfig);
 SNAKE_CASIFY(config::GlobalShortcuts);
@@ -519,7 +473,6 @@ SNAKE_CASIFY(config::Updates);
 
 struct ConfigTransformer : glz::snake_case {
   static constexpr std::string rename_key(const std::string_view key) {
-    if (key == "schema") return "$schema";
     return glz::to_snake_case(key);
   }
 };

@@ -8,7 +8,7 @@
 #include "services/root-item-manager/root-item-manager.hpp"
 #include "services/window-manager/window-manager.hpp"
 #include "services/app-runtime/app-runtime.hpp"
-#include "vicinae.hpp"
+#include "macrolight.hpp"
 #include "actions/window-actions.hpp"
 
 double AppRootItem::baseScoreWeight() const { return 1; }
@@ -56,13 +56,7 @@ std::unique_ptr<ActionPanelState> AppRootItem::newActionPanel(ApplicationContext
   auto copyId = new CopyToClipboardAction(Clipboard::Text(m_app->id()), tr("Copy App ID"));
   auto copyLocation = new CopyToClipboardAction(
       Clipboard::Text(QString::fromStdString(m_app->path().string())), tr("Copy App Location"));
-#ifdef Q_OS_MACOS
   const bool focusFirst = false;
-#else
-  const auto preferences =
-      readPreferences<AppPreferences>(ctx->services->rootItemManager()->getPreferenceValues(uniqueId()));
-  const bool focusFirst = preferences.defaultAction == AppDefaultAction::Focus;
-#endif
 
   auto mainSection = panel->createSection();
   auto utils = panel->createSection();

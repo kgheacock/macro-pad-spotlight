@@ -1,6 +1,6 @@
 pragma ComponentBehavior: Bound
 import QtQuick
-import Vicinae
+import MacroLight
 
 LauncherAppearance {
     windowBackground: MaterialColorsMacOS.tint(Theme.background, Config.windowOpacity)

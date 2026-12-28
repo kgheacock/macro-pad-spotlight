@@ -827,7 +827,7 @@ enum class BuiltinIcon : quint16 {
   Vault,
   Vercel,
   Vertx,
-  Vicinae,
+  MacroLight,
   VideoDisabled,
   Video,
   Vim,

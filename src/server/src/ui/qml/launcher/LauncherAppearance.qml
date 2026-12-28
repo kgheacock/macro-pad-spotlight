@@ -1,6 +1,6 @@
 pragma ComponentBehavior: Bound
 import QtQuick
-import Vicinae
+import MacroLight
 
 QtObject {
     property color windowBackground: Config.withAlpha(Theme.background, Config.windowOpacity)

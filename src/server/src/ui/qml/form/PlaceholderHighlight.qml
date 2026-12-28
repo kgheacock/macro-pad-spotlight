@@ -1,5 +1,5 @@
 import QtQuick
-import Vicinae
+import MacroLight
 
 PlaceholderHighlighter {
     braceColor: Theme.textMuted

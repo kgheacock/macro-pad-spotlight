@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """
-Pywal → Vicinae Theme Converter
+Pywal → MacroLight Theme Converter
 
-This script converts Pywal-generated color schemes into a Vicinae-compatible
+This script converts Pywal-generated color schemes into a MacroLight-compatible
 theme format. It is designed to run automatically whenever a new Pywal theme
 is generated, ensuring consistent dynamic theming across applications.
 
@@ -23,13 +23,13 @@ logging.basicConfig(
 )
 
 
-def convert_pywal_to_vicinae(pywal_path: str, output_path: str) -> bool:
+def convert_pywal_to_macrolight(pywal_path: str, output_path: str) -> bool:
     """
-    Convert a Pywal colors.json file to a Vicinae-compatible theme.
+    Convert a Pywal colors.json file to a MacroLight-compatible theme.
 
     Args:
         pywal_path (str): Path to the Pywal `colors.json` file.
-        output_path (str): Destination file path for the Vicinae theme JSON.
+        output_path (str): Destination file path for the MacroLight theme JSON.
 
     Returns:
         bool: True if conversion was successful, False otherwise.
@@ -43,8 +43,8 @@ def convert_pywal_to_vicinae(pywal_path: str, output_path: str) -> bool:
         with open(pywal_path, "r", encoding="utf-8") as f:
             pywal: Dict[str, Any] = json.load(f)
 
-        # Map Pywal colors to Vicinae theme format
-        vicinae_theme: Dict[str, Any] = {
+        # Map Pywal colors to MacroLight theme format
+        macrolight_theme: Dict[str, Any] = {
             "version": "1.0.0",
             "appearance": "dark",
             "icon": "./dynamic-theme.png",
@@ -69,9 +69,9 @@ def convert_pywal_to_vicinae(pywal_path: str, output_path: str) -> bool:
 
         # Write theme file (overwrites if already exists)
         with open(output_path, "w", encoding="utf-8") as f:
-            json.dump(vicinae_theme, f, indent=2)
+            json.dump(macrolight_theme, f, indent=2)
 
-        logging.info("Successfully updated Vicinae theme at %s", output_path)
+        logging.info("Successfully updated MacroLight theme at %s", output_path)
         return True
 
     except FileNotFoundError:
@@ -89,9 +89,9 @@ def convert_pywal_to_vicinae(pywal_path: str, output_path: str) -> bool:
 if __name__ == "__main__":
     # Default paths (can be parameterized for CLI usage)
     pywal_file = "~/.cache/wal/colors.json"
-    vicinae_theme_file = "~/.config/vicinae/themes/pywal-theme.json"
+    macrolight_theme_file = "~/.config/macrolight/themes/pywal-theme.json"
 
-    if convert_pywal_to_vicinae(pywal_file, vicinae_theme_file):
+    if convert_pywal_to_macrolight(pywal_file, macrolight_theme_file):
         logging.info("Theme updated successfully.")
     else:
         logging.warning("Theme update failed. Ensure Pywal has generated colors.")

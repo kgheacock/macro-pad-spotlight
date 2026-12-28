@@ -4,7 +4,7 @@ import {
 	launchCommand,
 	LaunchType,
 	List,
-} from "@vicinae/api";
+} from "@macrolight/api";
 
 const intraCommands: any[] = [
 	{ name: "window-switcher", context: {}, arguments: {} },

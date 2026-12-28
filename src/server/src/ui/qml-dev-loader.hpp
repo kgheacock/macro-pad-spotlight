@@ -10,7 +10,7 @@
 
 class QQmlEngine;
 
-// VICINAE_DEV_MODE only: serves the Vicinae module from the source tree and reloads on change
+// MACROLIGHT_DEV_MODE only: serves the MacroLight module from the source tree and reloads on change
 class QmlDevLoader : public QObject, public QQmlAbstractUrlInterceptor {
   Q_OBJECT
 

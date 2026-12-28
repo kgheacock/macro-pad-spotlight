@@ -1,10 +1,10 @@
 #pragma once
 
-namespace vicinae::macos {
+namespace macrolight::macos {
 
 void registerLoginItemOnce();
 bool isLoginItemSupported();
 bool isLoginItemEnabled();
 void setLoginItemEnabled(bool enabled);
 
-} // namespace vicinae::macos
+} // namespace macrolight::macos

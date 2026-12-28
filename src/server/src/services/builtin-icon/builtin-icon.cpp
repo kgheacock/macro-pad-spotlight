@@ -819,7 +819,7 @@ const BuiltinIconService::Mapping &BuiltinIconService::mapping() {
       {BuiltinIcon::Vault, "vault"},
       {BuiltinIcon::Vercel, "vercel"},
       {BuiltinIcon::Vertx, "vertx"},
-      {BuiltinIcon::Vicinae, "vicinae"},
+      {BuiltinIcon::MacroLight, "macrolight"},
       {BuiltinIcon::VideoDisabled, "video-disabled"},
       {BuiltinIcon::Video, "video"},
       {BuiltinIcon::Vim, "vim"},

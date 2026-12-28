@@ -1,4 +1,4 @@
-// extension (client) -> vicinae (server)
+// extension (client) -> macrolight (server)
 // this is the definition of the typescript extension API
 
 struct Application {
@@ -335,23 +335,6 @@ struct SetWallpaperOptions {
 
 service Wallpaper {
   fn set(path: string, options: SetWallpaperOptions) => void;
-};
-
-struct BrowserTab {
-  id: int;
-  title?: string;
-  url: string;
-  active: boolean;
-  browserId: string;
-  lastAccessed: double;
-  pinned: boolean;
-  audible: boolean;
-};
-
-service BrowserExtension {
-  fn getTabs() => BrowserTab[];
-  fn focusTab(browserId: string, tabId: int) => void;
-  fn closeTab(browserId: string, tabId: int) => void;
 };
 
 // EventCore - used for loosely typed callbacks, required for component event handlers

@@ -1,6 +1,6 @@
 pragma ComponentBehavior: Bound
 import QtQuick
-import Vicinae
+import MacroLight
 
 Item {
     id: root
@@ -19,7 +19,7 @@ Item {
 
             FormTextInput {
                 text: root.host.word
-                placeholder: qsTr("Vicinae")
+                placeholder: qsTr("MacroLight")
                 hasError: wordField.error !== ""
                 onTextEdited: root.host.word = text
             }

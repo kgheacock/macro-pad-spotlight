@@ -1,6 +1,6 @@
 #include "clipboard-db.hpp"
 #include "utils/migration-manager/migration-manager.hpp"
-#include "vicinae.hpp"
+#include "macrolight.hpp"
 #include <chrono>
 #include <filesystem>
 #include <format>
@@ -8,7 +8,7 @@
 #include <sstream>
 #include <string_view>
 
-extern "C" int vicinaeFuzzyTrigramInit(sqlite3 *, char **, const void *);
+extern "C" int macrolightFuzzyTrigramInit(sqlite3 *, char **, const void *);
 
 static constexpr qsizetype MAX_INDEXED_CONTENT_SIZE = 1 << 16;
 
@@ -559,7 +559,7 @@ ClipboardDatabase::ClipboardDatabase(std::optional<db::EncryptionKey> key) {
     }
   }
 
-  if (int rc = vicinaeFuzzyTrigramInit(m_db.handle(), nullptr, nullptr); rc != SQLITE_OK) {
+  if (int rc = macrolightFuzzyTrigramInit(m_db.handle(), nullptr, nullptr); rc != SQLITE_OK) {
     qCritical() << "Failed to register fuzzy_trigram tokenizer:" << sqlite3_errstr(rc);
   }
 

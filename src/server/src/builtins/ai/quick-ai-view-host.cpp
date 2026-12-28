@@ -7,7 +7,7 @@
 #include "services/toast/toast-service.hpp"
 #include "ui/windows/chat-window-controller.hpp"
 #include "view-utils.hpp"
-#include "vicinae.hpp"
+#include "macrolight.hpp"
 
 QuickAIViewHost::QuickAIViewHost(ServiceRegistry &services, QString initialQuery)
     : m_initialQuery(std::move(initialQuery)), m_session(new ChatSession(services, this)) {}

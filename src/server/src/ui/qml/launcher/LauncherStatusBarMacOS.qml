@@ -2,7 +2,7 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
-import Vicinae
+import MacroLight
 
 Item {
     id: root
@@ -20,12 +20,12 @@ Item {
 
     FloatingControlMacOS {
         anchorItem: menuAnchor
-        title: qsTr("Vicinae menu")
+        title: qsTr("MacroLight menu")
 
         AbstractButton {
             id: menuButton
             anchors.fill: parent
-            Accessible.name: qsTr("Vicinae menu")
+            Accessible.name: qsTr("MacroLight menu")
             focusPolicy: Qt.NoFocus
             padding: 8
             hoverEnabled: true
@@ -35,7 +35,7 @@ Item {
                 color: Config.withAlpha(Theme.foreground, menuButton.down || Launcher.footerPanel.open ? 0.13 : menuButton.hovered ? 0.07 : 0)
             }
             contentItem: ViciImage {
-                source: Img.icon(BuiltinIcon.Vicinae).withFillColor(Theme.foreground)
+                source: Img.icon(BuiltinIcon.MacroLight).withFillColor(Theme.foreground)
             }
         }
     }
@@ -90,7 +90,7 @@ Item {
 
     FloatingControlMacOS {
         anchorItem: actionAnchor
-        title: qsTr("Vicinae actions")
+        title: qsTr("MacroLight actions")
 
         RowLayout {
             id: actionRow

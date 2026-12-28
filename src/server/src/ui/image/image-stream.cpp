@@ -4,13 +4,8 @@
 #include "image-renderer.hpp"
 #include "theme/theme.hpp"
 #include "theme/theme-file.hpp"
-#ifdef Q_OS_MACOS
 #include "ui/image/mac-file-icon-loader.hpp"
 #include "ui/image/mac-file-thumbnail-loader.hpp"
-#endif
-#ifdef Q_OS_WIN
-#include "ui/image/win-file-icon-loader.hpp"
-#endif
 #include <QBuffer>
 #include <QCache>
 #include <QFileInfo>
@@ -220,7 +215,6 @@ void ImageStream::startStatic() {
   case ImageURLType::System:
     runInPool([name, size = renderSize]() { return ImageRendering::renderSystemIcon(name, size); }, m_fg);
     break;
-#ifdef Q_OS_MACOS
   case ImageURLType::FileThumbnail: {
     auto request = renderMacFileThumbnail(name, renderSize);
     m_cancelNativeRequest = std::move(request.cancel);
@@ -234,15 +228,6 @@ void ImageStream::startStatic() {
   case ImageURLType::MacBundle:
     runInPool([name, size = renderSize]() { return renderMacFileIcon(name, size); }, m_fg);
     break;
-#endif
-#ifdef Q_OS_WIN
-  case ImageURLType::WinShellIcon:
-    runInPool([name, size = renderSize]() { return renderWinShellIcon(name, size); }, m_fg);
-    break;
-  case ImageURLType::WinStockIcon:
-    runInPool([name, size = renderSize]() { return renderWinStockIcon(name.toInt(), size); }, m_fg);
-    break;
-#endif
   case ImageURLType::FileIcon:
     runInPool(
         [name, size = renderSize, fg = m_fg]() { return ImageRendering::renderFileIcon(name, size, fg); },

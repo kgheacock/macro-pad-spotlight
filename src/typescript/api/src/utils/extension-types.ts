@@ -15,7 +15,7 @@ export function updateExtensionTypes(
 	outDir: string,
 ): { envPath: string } {
 	const content = createExtensionTypes(manifest);
-	const envPath = join(outDir, "vicinae-env.d.ts");
+	const envPath = join(outDir, "macrolight-env.d.ts");
 	writeFileSync(envPath, content);
 	return { envPath };
 }
@@ -30,7 +30,7 @@ export function createExtensionTypes(manifest: Manifest): string {
 	const argTypes = generateCommandArguments(manifest);
 
 	return `
-/// <reference types="@vicinae/api">
+/// <reference types="@macrolight/api">
 
 /*
  * This file is auto-generated from the extension's manifest.
@@ -95,7 +95,7 @@ function generateDocComment(title?: string, description?: string): string {
  */
 function getPreferenceType(pref: Preference): string {
 	if (pref.type === "appPicker") {
-		return `import("@vicinae/api").Application${pref.multiple ? "[]" : ""}`;
+		return `import("@macrolight/api").Application${pref.multiple ? "[]" : ""}`;
 	}
 	if (pref.type === "checkbox") {
 		return "boolean";

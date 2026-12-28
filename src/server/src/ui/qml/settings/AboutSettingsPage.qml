@@ -1,7 +1,7 @@
 pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Layouts
-import Vicinae
+import MacroLight
 
 Item {
     id: root
@@ -31,7 +31,7 @@ Item {
             }
 
             ViciImage {
-                source: Img.icon(BuiltinIcon.Vicinae)
+                source: Img.icon(BuiltinIcon.MacroLight)
                 Layout.preferredWidth: 64
                 Layout.preferredHeight: 64
                 Layout.alignment: Qt.AlignHCenter
@@ -40,7 +40,7 @@ Item {
             }
 
             Text {
-                text: "Vicinae"
+                text: "MacroLight"
                 color: Theme.foreground
                 font.pointSize: Theme.regularFontSize + 4
                 font.bold: true
@@ -52,6 +52,15 @@ Item {
                 text: Settings.headline
                 color: Theme.foreground
                 font.pointSize: Theme.regularFontSize
+                horizontalAlignment: Text.AlignHCenter
+                wrapMode: Text.Wrap
+                Layout.fillWidth: true
+            }
+
+            Text {
+                text: qsTr("Based on MacroLight. Licensed under GPL-3.0.")
+                color: Theme.textMuted
+                font.pointSize: Theme.smallerFontSize
                 horizontalAlignment: Text.AlignHCenter
                 wrapMode: Text.Wrap
                 Layout.fillWidth: true
@@ -76,27 +85,7 @@ Item {
                 variant: "secondary"
                 radius: 8
                 implicitWidth: 200
-                onClicked: Settings.openUrl("https://github.com/vicinaehq/vicinae")
-                Layout.alignment: Qt.AlignHCenter
-            }
-
-            ViciButton {
-                iconSource: Img.icon(BuiltinIcon.Book)
-                text: qsTr("Documentation")
-                variant: "secondary"
-                radius: 8
-                implicitWidth: 200
-                onClicked: Settings.openUrl("https://docs.vicinae.com")
-                Layout.alignment: Qt.AlignHCenter
-            }
-
-            ViciButton {
-                iconSource: Img.icon(BuiltinIcon.Bug)
-                text: qsTr("Report a Bug")
-                variant: "secondary"
-                radius: 8
-                implicitWidth: 200
-                onClicked: Settings.reportBug()
+                onClicked: Settings.openUrl("https://github.com/kgheacock/macro-pad-spotlight")
                 Layout.alignment: Qt.AlignHCenter
             }
 

@@ -33,7 +33,7 @@ inline std::string percentEncodeUriComponent(std::string_view value) {
 class IpcClient {
 public:
   static std::expected<IpcClient, std::string> connect() {
-    return LocalSocket::connect(vicinae::serverSocketName()).transform([](LocalSocket sock) {
+    return LocalSocket::connect(macrolight::serverSocketName()).transform([](LocalSocket sock) {
       return IpcClient(std::move(sock));
     });
   }
@@ -58,7 +58,7 @@ public:
   static std::expected<ipc::DeeplinkResponse, std::string>
   sendDeeplink(std::string_view url, const std::vector<std::pair<std::string, std::string>> &query = {}) {
     std::string fullUrl{url};
-    for (const auto &[idx, arg] : query | vicinae::enumerate) {
+    for (const auto &[idx, arg] : query | macrolight::enumerate) {
       fullUrl.append(std::format("{}{}={}", idx == 0 ? "?" : "&", percentEncodeUriComponent(arg.first),
                                  percentEncodeUriComponent(arg.second)));
     }

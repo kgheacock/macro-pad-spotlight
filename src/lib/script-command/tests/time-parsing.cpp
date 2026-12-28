@@ -3,10 +3,10 @@
 
 TEST_CASE("RefreshTime parsing with seconds") {
   const char *source = R"(#!/bin/bash
-# @vicinae.schemaVersion 1
-# @vicinae.title Test
-# @vicinae.mode inline
-# @vicinae.refreshTime 30s
+# @macrolight.schemaVersion 1
+# @macrolight.title Test
+# @macrolight.mode inline
+# @macrolight.refreshTime 30s
 )";
   auto result = script_command::ScriptCommand::parse(source);
   REQUIRE(result.has_value());
@@ -16,10 +16,10 @@ TEST_CASE("RefreshTime parsing with seconds") {
 
 TEST_CASE("RefreshTime parsing with minutes") {
   const char *source = R"(#!/bin/bash
-# @vicinae.schemaVersion 1
-# @vicinae.title Test
-# @vicinae.mode inline
-# @vicinae.refreshTime 5m
+# @macrolight.schemaVersion 1
+# @macrolight.title Test
+# @macrolight.mode inline
+# @macrolight.refreshTime 5m
 )";
   auto result = script_command::ScriptCommand::parse(source);
   REQUIRE(result.has_value());
@@ -29,10 +29,10 @@ TEST_CASE("RefreshTime parsing with minutes") {
 
 TEST_CASE("RefreshTime parsing with hours") {
   const char *source = R"(#!/bin/bash
-# @vicinae.schemaVersion 1
-# @vicinae.title Test
-# @vicinae.mode inline
-# @vicinae.refreshTime 2h
+# @macrolight.schemaVersion 1
+# @macrolight.title Test
+# @macrolight.mode inline
+# @macrolight.refreshTime 2h
 )";
   auto result = script_command::ScriptCommand::parse(source);
   REQUIRE(result.has_value());
@@ -42,10 +42,10 @@ TEST_CASE("RefreshTime parsing with hours") {
 
 TEST_CASE("RefreshTime parsing with days") {
   const char *source = R"(#!/bin/bash
-# @vicinae.schemaVersion 1
-# @vicinae.title Test
-# @vicinae.mode inline
-# @vicinae.refreshTime 1d
+# @macrolight.schemaVersion 1
+# @macrolight.title Test
+# @macrolight.mode inline
+# @macrolight.refreshTime 1d
 )";
   auto result = script_command::ScriptCommand::parse(source);
   REQUIRE(result.has_value());
@@ -55,10 +55,10 @@ TEST_CASE("RefreshTime parsing with days") {
 
 TEST_CASE("RefreshTime parsing without unit defaults to seconds") {
   const char *source = R"(#!/bin/bash
-# @vicinae.schemaVersion 1
-# @vicinae.title Test
-# @vicinae.mode inline
-# @vicinae.refreshTime 120
+# @macrolight.schemaVersion 1
+# @macrolight.title Test
+# @macrolight.mode inline
+# @macrolight.refreshTime 120
 )";
   auto result = script_command::ScriptCommand::parse(source);
   REQUIRE(result.has_value());
@@ -68,10 +68,10 @@ TEST_CASE("RefreshTime parsing without unit defaults to seconds") {
 
 TEST_CASE("RefreshTime with whitespace around unit") {
   const char *source = R"(#!/bin/bash
-# @vicinae.schemaVersion 1
-# @vicinae.title Test
-# @vicinae.mode inline
-# @vicinae.refreshTime 10 m
+# @macrolight.schemaVersion 1
+# @macrolight.title Test
+# @macrolight.mode inline
+# @macrolight.refreshTime 10 m
 )";
   auto result = script_command::ScriptCommand::parse(source);
   REQUIRE(result.has_value());
@@ -81,10 +81,10 @@ TEST_CASE("RefreshTime with whitespace around unit") {
 
 TEST_CASE("RefreshTime with large values") {
   const char *source = R"(#!/bin/bash
-# @vicinae.schemaVersion 1
-# @vicinae.title Test
-# @vicinae.mode inline
-# @vicinae.refreshTime 365d
+# @macrolight.schemaVersion 1
+# @macrolight.title Test
+# @macrolight.mode inline
+# @macrolight.refreshTime 365d
 )";
   auto result = script_command::ScriptCommand::parse(source);
   REQUIRE(result.has_value());
@@ -94,10 +94,10 @@ TEST_CASE("RefreshTime with large values") {
 
 TEST_CASE("RefreshTime with invalid unit should fail") {
   const char *source = R"(#!/bin/bash
-# @vicinae.schemaVersion 1
-# @vicinae.title Test
-# @vicinae.mode inline
-# @vicinae.refreshTime 5x
+# @macrolight.schemaVersion 1
+# @macrolight.title Test
+# @macrolight.mode inline
+# @macrolight.refreshTime 5x
 )";
   auto result = script_command::ScriptCommand::parse(source);
   REQUIRE(!result.has_value());
@@ -106,10 +106,10 @@ TEST_CASE("RefreshTime with invalid unit should fail") {
 
 TEST_CASE("RefreshTime with invalid format should fail") {
   const char *source = R"(#!/bin/bash
-# @vicinae.schemaVersion 1
-# @vicinae.title Test
-# @vicinae.mode inline
-# @vicinae.refreshTime abc
+# @macrolight.schemaVersion 1
+# @macrolight.title Test
+# @macrolight.mode inline
+# @macrolight.refreshTime abc
 )";
   auto result = script_command::ScriptCommand::parse(source);
   REQUIRE(!result.has_value());
@@ -118,10 +118,10 @@ TEST_CASE("RefreshTime with invalid format should fail") {
 
 TEST_CASE("RefreshTime with empty value should fail") {
   const char *source = R"(#!/bin/bash
-# @vicinae.schemaVersion 1
-# @vicinae.title Test
-# @vicinae.mode inline
-# @vicinae.refreshTime
+# @macrolight.schemaVersion 1
+# @macrolight.title Test
+# @macrolight.mode inline
+# @macrolight.refreshTime
 )";
   auto result = script_command::ScriptCommand::parse(source);
   REQUIRE(!result.has_value());

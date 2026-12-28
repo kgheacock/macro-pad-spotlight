@@ -13,7 +13,7 @@ import {
 	getApplications,
 	open,
 	runInTerminal,
-} from "@vicinae/api";
+} from "@macrolight/api";
 import { useEffect, useState } from "react";
 
 // Playground to try out app-related stuff (list, open default, run in terminal...)

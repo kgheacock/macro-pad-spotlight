@@ -1,6 +1,6 @@
 #pragma once
 #include <QCoreApplication>
-#include "builtins/vicinae/manage-fallback-view-host.hpp"
+#include "builtins/macrolight/manage-fallback-view-host.hpp"
 #include "ui/action-panel/action.hpp"
 
 class ManageFallbackActions : public AbstractAction {

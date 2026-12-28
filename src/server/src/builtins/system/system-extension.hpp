@@ -15,11 +15,9 @@
 #include "services/toast/toast-service.hpp"
 #include <QCoreApplication>
 
-#ifndef Q_OS_WIN
 #include "xdgpp/desktop-entry/exec.hpp"
 #include "builtins/system/set-default-browser-view-host.hpp"
 #include "builtins/system/set-default-terminal-view-host.hpp"
-#endif
 
 namespace {
 
@@ -49,16 +47,7 @@ class SystemRunCommand : public TypedCallbackCommand<SystemRunPreferences> {
     }
 
     auto command = args.front().second;
-#ifdef Q_OS_WIN
-    std::vector<std::string> parsedArgs;
-    {
-      std::istringstream iss(command.toStdString());
-      for (std::string tok; iss >> tok;)
-        parsedArgs.emplace_back(std::move(tok));
-    }
-#else
     auto parsedArgs = xdgpp::ExecParser("").parse(command.toStdString());
-#endif
 
     if (parsedArgs.empty() || !ProgramDb::programPath(parsedArgs.front())) {
       toast->failure(tr("Not a valid executable"));
@@ -101,29 +90,6 @@ class SystemBrowseApps : public TypedViewCommand<BrowseAppsViewHost, BrowseAppsP
   }
 };
 
-#ifdef Q_OS_LINUX
-class SetDefaultTerminal : public BuiltinViewCommand<SetDefaultTerminalViewHost> {
-  Q_DECLARE_TR_FUNCTIONS(SetDefaultTerminal)
-
-  QString id() const override { return "set-default-terminal"; }
-  QString name() const override { return tr("Set Default Terminal"); }
-  QString description() const override { return tr("Change the default system terminal"); }
-  std::vector<QString> keywords() const override { return {}; }
-  ImageURL iconUrl() const override { return ImageURL::symbol("$").setBackgroundTint(QColor(128, 132, 138)); }
-};
-
-class SetDefaultBrowser : public BuiltinViewCommand<SetDefaultBrowserViewHost> {
-  Q_DECLARE_TR_FUNCTIONS(SetDefaultBrowser)
-
-  QString id() const override { return "set-default-browser"; }
-  QString name() const override { return tr("Set Default Browser"); }
-  QString description() const override { return tr("Change the default system web browser"); }
-  std::vector<QString> keywords() const override { return {}; }
-  ImageURL iconUrl() const override {
-    return ImageURL::builtin(BuiltinIcon::Globe01).setBackgroundTint(QColor(128, 132, 138));
-  }
-};
-#endif
 
 } // namespace
 
@@ -158,10 +124,5 @@ public:
          .annotations = {.destructive = false, .openWorld = true},
          .create = [] { return std::make_unique<OpenTool>(*ServiceRegistry::instance()->appDb()); }});
 
-#ifdef Q_OS_LINUX
-    // set default terminal using xdg-terminal-exec
-    registerCommand<SetDefaultTerminal>();
-    registerCommand<SetDefaultBrowser>();
-#endif
   }
 };

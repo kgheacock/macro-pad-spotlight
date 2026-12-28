@@ -12,7 +12,7 @@
 #include "ui/bridges/style-bridge.hpp"
 #include "ui/bridges/theme-bridge.hpp"
 #include "services/app-service/app-service.hpp"
-#include "vicinae.hpp"
+#include "macrolight.hpp"
 #include <QDateTime>
 #include <QDebug>
 #include <QQmlContext>
@@ -20,10 +20,8 @@
 #include <filesystem>
 #include <glaze/glaze.hpp>
 
-#ifdef Q_OS_MACOS
 #include "ui/quick/macos-chrome-attached.hpp"
 #include "services/autostart/macos-login-item.hpp"
-#endif
 
 struct OnboardingState {
   int version = 0;
@@ -56,24 +54,16 @@ bool OnboardingWindow::shouldShow() {
 }
 
 bool OnboardingWindow::loginItemSupported() const {
-#ifdef Q_OS_MACOS
-  return vicinae::macos::isLoginItemSupported();
-#else
-  return false;
-#endif
+  return macrolight::macos::isLoginItemSupported();
 }
 
 void OnboardingWindow::setLoginItemEnabled(bool enabled) {
-#ifdef Q_OS_MACOS
-  vicinae::macos::setLoginItemEnabled(enabled);
-  const bool effective = vicinae::macos::isLoginItemEnabled();
+  macrolight::macos::setLoginItemEnabled(enabled);
+  const bool effective = macrolight::macos::isLoginItemEnabled();
   if (effective != m_loginItemEnabled) {
     m_loginItemEnabled = effective;
     emit loginItemEnabledChanged();
   }
-#else
-  Q_UNUSED(enabled);
-#endif
 }
 
 void OnboardingWindow::finish() {
@@ -90,20 +80,14 @@ void OnboardingWindow::show() {
   m_window->show();
   m_window->raise();
   m_window->requestActivate();
-#ifdef Q_OS_MACOS
   macosActivateApp();
-#endif
 }
 
 void OnboardingWindow::ensureInitialized() {
   if (m_initialized) return;
   m_initialized = true;
 
-#ifdef Q_OS_WIN
-  m_configBridge = new ConfigBridge(ConfigBridge::OpaqueSurfaces, this);
-#else
   m_configBridge = new ConfigBridge(this);
-#endif
   m_generalModel = new GeneralSettingsModel(this);
 
   QmlDevLoader::attach(&m_engine, [this]() { reloadRoot(); });
@@ -111,20 +95,14 @@ void OnboardingWindow::ensureInitialized() {
   QmlEngineScope::set(&m_engine, m_configBridge);
 
   m_permissions = new MacosPermissionService(this);
-#ifdef Q_OS_MACOS
-  m_loginItemEnabled = vicinae::macos::isLoginItemEnabled();
-#endif
+  m_loginItemEnabled = macrolight::macos::isLoginItemEnabled();
 
   loadRoot();
 }
 
 void OnboardingWindow::loadRoot() {
   m_engine.load(
-#ifdef Q_OS_MACOS
       qml::componentUrl(u"OnboardingWindowMacOS")
-#else
-      qml::componentUrl(u"OnboardingWindow")
-#endif
   );
 
   auto rootObjects = m_engine.rootObjects();

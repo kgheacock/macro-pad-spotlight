@@ -18,8 +18,6 @@ class ToastService;
 class GlyphService;
 class CalculatorService;
 class FileService;
-class RaycastStoreService;
-class VicinaeStoreService;
 class ExtensionRegistry;
 class OAuthService;
 class WindowManager;
@@ -28,18 +26,13 @@ class PowerManager;
 class AbstractTrayHost;
 class ScriptCommandService;
 class AbstractSnippetServer;
-#ifdef Q_OS_LINUX
-class LinuxInputServer;
-#endif
 class SnippetService;
-class BrowserExtensionService;
 class WindowMaterialManager;
 class ShortcutInhibitManager;
 class FileChooserService;
 class NewsService;
 class PasteService;
 class AbstractSelectionService;
-class TelemetryService;
 class UpdateService;
 class AudioControlService;
 class MediaControlService;
@@ -59,10 +52,6 @@ class BackgroundQueue;
 class ToolRegistry;
 class ConversationStore;
 }; // namespace AI
-
-namespace Notes {
-class Store;
-}
 
 class ServiceRegistry : public QObject {
 
@@ -87,17 +76,11 @@ public:
   ToastService *toastService() const;
   ShortcutService *shortcuts() const;
   FileService *fileService() const;
-  RaycastStoreService *raycastStore() const;
-  VicinaeStoreService *vicinaeStore() const;
   ExtensionRegistry *extensionRegistry() const;
   OAuthService *oauthService() const;
   PowerManager *powerManager() const;
   AbstractTrayHost *trayHost() const;
   ScriptCommandService *scriptDb() const;
-  BrowserExtensionService *browserExtension() const;
-#ifdef Q_OS_LINUX
-  LinuxInputServer *inputServer() const;
-#endif
   SnippetService *snippetService() const;
   PasteService *pasteService() const;
   AbstractSelectionService *selectionService() const;
@@ -105,7 +88,6 @@ public:
   NewsService *newsService() const;
   WindowMaterialManager *windowMaterialManager() const;
   ShortcutInhibitManager *shortcutInhibitManager() const;
-  TelemetryService *telemetry() const;
   UpdateService *updateService() const;
   AudioControlService *audioControl() const;
   MediaControlService *mediaControl() const;
@@ -115,8 +97,6 @@ public:
   AI::BackgroundQueue *aiBackgroundQueue() const;
   AI::ToolRegistry *tools() const;
   AI::ConversationStore *conversations() const;
-  Notes::Store *notes() const;
-  void setNotes(std::unique_ptr<Notes::Store> store);
   LocalModelRegistry *localModels() const;
   DictationService *dictation() const;
   AiCommandStore *aiCommands() const;
@@ -126,9 +106,7 @@ public:
   void setWindowManager(std::unique_ptr<WindowManager> manager);
   void setWallpaperManager(std::unique_ptr<WallpaperManager> manager);
   void setRootItemManager(std::unique_ptr<RootItemManager> manager);
-  void setRaycastStore(std::unique_ptr<RaycastStoreService> service);
   void setScriptDb(std::unique_ptr<ScriptCommandService> service);
-  void setVicinaeStore(std::unique_ptr<VicinaeStoreService> service);
   void setOAuthService(std::unique_ptr<OAuthService> service);
   void setConfig(std::unique_ptr<config::Manager> cfg);
   void setShortcutService(std::unique_ptr<ShortcutService> service);
@@ -146,10 +124,6 @@ public:
   void setExtensionManager(std::unique_ptr<ExtensionManager> service);
   void setClipman(std::unique_ptr<ClipboardService> service);
   void setAppDb(std::unique_ptr<AppService> service);
-  void setBrowserExtension(std::unique_ptr<BrowserExtensionService> service);
-#ifdef Q_OS_LINUX
-  void setInputServer(std::unique_ptr<LinuxInputServer> server);
-#endif
   void setSnippetServerBackend(std::unique_ptr<AbstractSnippetServer> backend);
   void setSnippetService(std::unique_ptr<SnippetService> service);
   void setPasteService(std::unique_ptr<PasteService> service);
@@ -158,7 +132,6 @@ public:
   void setNewsService(std::unique_ptr<NewsService> service);
   void setWindowMaterialManager(std::unique_ptr<WindowMaterialManager> manager);
   void setShortcutInhibitManager(std::unique_ptr<ShortcutInhibitManager> manager);
-  void setTelemetry(std::unique_ptr<TelemetryService> telemetry);
   void setUpdateService(std::unique_ptr<UpdateService> service);
   void setAudioControl(std::unique_ptr<AudioControlService> service);
   void setMediaControl(std::unique_ptr<MediaControlService> service);
@@ -191,17 +164,11 @@ private:
   std::unique_ptr<GlyphService> m_glyphService;
   std::unique_ptr<CalculatorService> m_calculatorService;
   std::unique_ptr<FileService> m_fileService;
-  std::unique_ptr<RaycastStoreService> m_raycastStoreService;
-  std::unique_ptr<VicinaeStoreService> m_vicinaeStoreService;
   std::unique_ptr<ExtensionRegistry> m_extensionRegistry;
   std::unique_ptr<OAuthService> m_oauthService;
   std::unique_ptr<PowerManager> m_powerManager;
   std::unique_ptr<AbstractTrayHost> m_trayHost;
   std::unique_ptr<ScriptCommandService> m_scriptCommandService;
-  std::unique_ptr<BrowserExtensionService> m_browserExtensionService;
-#ifdef Q_OS_LINUX
-  std::unique_ptr<LinuxInputServer> m_inputServer;
-#endif
   std::unique_ptr<AbstractSnippetServer> m_snippetServerBackend;
   std::unique_ptr<SnippetService> m_snippetService;
   std::unique_ptr<PasteService> m_pasteService;
@@ -210,7 +177,6 @@ private:
   std::unique_ptr<NewsService> m_newsService;
   std::unique_ptr<WindowMaterialManager> m_windowMaterialManager;
   std::unique_ptr<ShortcutInhibitManager> m_shortcutInhibitManager;
-  std::unique_ptr<TelemetryService> m_telemetry;
   std::unique_ptr<UpdateService> m_updateService;
   std::unique_ptr<AudioControlService> m_audioControl;
   std::unique_ptr<MediaControlService> m_mediaControl;
@@ -223,5 +189,4 @@ private:
   std::unique_ptr<AiCommandStore> m_aiCommands;
   std::unique_ptr<AI::ToolRegistry> m_tools;
   std::unique_ptr<AI::ConversationStore> m_conversations;
-  std::unique_ptr<Notes::Store> m_notes;
 };

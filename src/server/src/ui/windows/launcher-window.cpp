@@ -2,9 +2,6 @@
 #include "ui/windows/launcher-window-platform.hpp"
 #include "ui/qml-dev-loader.hpp"
 #include "ui/qml-engine-scope.hpp"
-#ifdef Q_OS_LINUX
-#include "internal/wayland/xdg-activation.hpp"
-#endif
 #include "ui/bridges/global-shortcut-bridge.hpp"
 #include "ui/windows/hud-bridge.hpp"
 #include "ui/bridges/keybind-bridge.hpp"
@@ -23,8 +20,6 @@
 #include "ui/bridges/theme-bridge.hpp"
 #include "navigation-controller.hpp"
 #include "ui/windows/overlay-controller.hpp"
-#include "builtins/vicinae/bug-report-url.hpp"
-#include "builtins/vicinae/vicinae-store-view-host.hpp"
 #include "builtins/ai/ai.hpp"
 #include "builtins/ai/ai.hpp"
 #include "services/ai/ai-preferences.hpp"
@@ -39,7 +34,7 @@
 #include "services/app-service/app-service.hpp"
 #include "services/file-chooser/file-chooser-service.hpp"
 #include "environment.hpp"
-#include "vicinae.hpp"
+#include "macrolight.hpp"
 #include "internal/keyboard/keyboard.hpp"
 #include "ui/views/base-view.hpp"
 #include "ui/action-panel/action-panel-state.hpp"
@@ -78,11 +73,6 @@ LauncherWindow::LauncherWindow(ApplicationContext &ctx, QObject *parent)
     : QObject(parent), m_ctx(ctx), m_actionPanel(new ActionPanelController(ctx, this)),
       m_footerPanel(new ActionPanelController(ctx, this)),
       m_alertModel(new AlertModel(*ctx.navigation, this)), m_configBridge(new ConfigBridge(this)) {
-
-#ifndef Q_OS_MACOS
-  // Ensure Wayland app_id / X11 WM_CLASS is "vicinae"
-  QGuiApplication::setDesktopFileName(QStringLiteral("vicinae"));
-#endif
 
   qRegisterMetaType<ImageUrl>("ImageUrl");
 
@@ -420,16 +410,9 @@ void LauncherWindow::handleVisibilityChanged(bool visible) {
     // On macOS the QML window has already made itself visible, and show() would also reset the window
     // state: AppKit reports the fixed-size panel as zoomed, so Qt would animate an un-zoom that blocks
     // for ~40 ms and can move the window.
-#ifndef Q_OS_MACOS
-    m_window->show();
-#endif
     m_window->raise();
     LauncherWindowPlatform::grantForeground();
     m_window->requestActivate();
-#ifdef Q_OS_LINUX
-    // layer-shell has its own focus mechanism, we don't need a token
-    if (!isLayerShellActive()) { Wayland::XdgActivation::activateWindow(m_window); }
-#endif
   } else {
     setCommandHeld(false);
     LauncherWindowPlatform::suppressHeldKeyReleases();
@@ -441,14 +424,7 @@ void LauncherWindow::handleVisibilityChanged(bool visible) {
 
 void LauncherWindow::loadRoot() {
   m_engine.load(
-#if defined(Q_OS_MACOS)
       qml::componentUrl(u"LauncherWindowMacOS")
-#elif defined(Q_OS_WIN)
-      qml::componentUrl(u"LauncherWindowWindows")
-#else
-      isLayerShellActive() ? qml::componentUrl(u"LauncherWindowLayerShell")
-                           : qml::componentUrl(u"LauncherWindow")
-#endif
   );
 
   auto rootObjects = m_engine.rootObjects();
@@ -462,13 +438,7 @@ void LauncherWindow::loadRoot() {
 
   if (m_hudBridge) {
     m_engine.load(
-#if defined(Q_OS_MACOS)
         qml::componentUrl(u"HudWindowMacOS")
-#elif defined(Q_OS_WIN)
-        qml::componentUrl(u"HudWindowWindows")
-#else
-        qml::componentUrl(u"HudWindowLayerShell")
-#endif
     );
   }
 
@@ -607,7 +577,7 @@ void LauncherWindow::updateWindowTitle() {
   m_pendingWindowTitle.clear();
   if (m_window->title() == title) return;
 
-  // The dynamic title is generally used in order to exclude the Vicinae window from
+  // The dynamic title is generally used in order to exclude the MacroLight window from
   // screen recordings when a sensitive command is active (e.g clipboard history). We need
   // to make sure we don't unexpectedly show the last few frames of the sensitive view before
   // the title is actually changed. To that end, we wait a few frames before applying the title
@@ -931,7 +901,7 @@ void LauncherWindow::openFooterMenu() { m_footerPanel->toggle(true); }
 void LauncherWindow::buildFooterMenu() {
   auto state = std::make_unique<ActionPanelState>();
   state->setAutoSelectPrimary(false);
-  state->setTitle(QStringLiteral("Vicinae"));
+  state->setTitle(QStringLiteral("MacroLight"));
   state->setId(QStringLiteral("footer-menu"));
 
   auto *appSection = state->createSection();
@@ -945,25 +915,9 @@ void LauncherWindow::buildFooterMenu() {
                                            ctx->navigation->closeWindow();
                                            ctx->settings->openTab(QStringLiteral("shortcuts"));
                                          }));
-  appSection->addAction(new StaticAction(tr("Extension Store"), ImageURL::builtin(BuiltinIcon::Cart),
-                                         [](ApplicationContext *ctx) {
-                                           ctx->navigation->popToRoot();
-                                           ctx->navigation->clearSearchText();
-                                           ctx->navigation->pushView(new VicinaeStoreViewHost);
-                                         }));
 
   auto *helpSection = state->createSection();
-  helpSection->addAction(new StaticAction(tr("Documentation"), ImageURL::builtin(BuiltinIcon::Book),
-                                          [](ApplicationContext *ctx) {
-                                            ctx->services->appDb()->openTarget(Omnicast::DOC_URL);
-                                            ctx->navigation->showHud(tr("Opened in browser"));
-                                          }));
-  helpSection->addAction(
-      new StaticAction(tr("Report a Bug"), ImageURL::builtin(BuiltinIcon::Bug), [](ApplicationContext *ctx) {
-        ctx->services->appDb()->openTarget(makeVicinaeBugReportUrl());
-        ctx->navigation->showHud(tr("Opened in browser"));
-      }));
-  helpSection->addAction(new StaticAction(tr("About Vicinae"), ImageURL::builtin(BuiltinIcon::Info01),
+  helpSection->addAction(new StaticAction(tr("About MacroLight"), ImageURL::builtin(BuiltinIcon::Info01),
                                           [](ApplicationContext *ctx) {
                                             ctx->navigation->closeWindow();
                                             ctx->settings->openTab(QStringLiteral("about"));
@@ -991,12 +945,7 @@ void LauncherWindow::tryCompaction() {
 }
 
 bool LauncherWindow::isLayerShellActive() const {
-#ifdef WAYLAND_LAYER_SHELL
-  return Environment::isLayerShellSupported() &&
-         m_ctx.services->config()->value().launcherWindow.layerShell.enabled;
-#else
   return false;
-#endif
 }
 
 void LauncherWindow::setExclusiveFocus(bool exclusive) {

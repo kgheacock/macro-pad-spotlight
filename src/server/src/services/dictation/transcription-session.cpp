@@ -112,7 +112,7 @@ void TranscriptionSession::accept() {
           << static_cast<double>(sampleCount) * 1000.0 / sampleRate << "ms of audio) over" << m_durationMs
           << "ms";
 
-  if (const auto dir = qEnvironmentVariable("VICINAE_DICTATION_DUMP_DIR"); !dir.isEmpty()) {
+  if (const auto dir = qEnvironmentVariable("MACROLIGHT_DICTATION_DUMP_DIR"); !dir.isEmpty()) {
     const auto path = QDir(dir).filePath(
         QStringLiteral("dictation-%1.wav").arg(QDateTime::currentDateTime().toString("yyyyMMdd-hhmmss")));
     if (QFile file(path); file.open(QIODevice::WriteOnly)) {

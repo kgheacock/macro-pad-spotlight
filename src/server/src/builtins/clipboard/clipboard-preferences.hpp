@@ -51,9 +51,6 @@ inline std::optional<std::chrono::seconds> evictionThreshold(ClipboardEviction e
 
 struct ClipboardPreferences {
   bool monitoring = true;
-#ifndef Q_OS_MACOS
-  bool ignorePasswords = true;
-#endif
   bool preserveTagged = true;
   std::vector<std::string> ignoredApps;
   ClipboardEviction evictionThreshold = ClipboardEviction::Never;
@@ -68,13 +65,6 @@ public:
       .title = tr("Clipboard monitoring"),
       .description = tr("Whether new clipboard selections are appended to the history"),
   };
-#ifndef Q_OS_MACOS
-  PreferenceMeta ignorePasswords{
-      .title = tr("Ignore Passwords"),
-      .description =
-          tr("Ignore selections that can be identified as a password. May not work with all apps."),
-  };
-#endif
   PreferenceMeta preserveTagged{
       .title = tr("Preserve tagged"),
       .description = tr("Never evict or mass delete selections that have been explicitly tagged (pinned, "
@@ -104,7 +94,7 @@ public:
   };
   PreferenceMeta eraseOnStartup{
       .title = tr("Erase on startup"),
-      .description = tr("Erase clipboard history every time the vicinae server is started"),
+      .description = tr("Erase clipboard history every time the MacroLight server is started"),
   };
   PreferenceMeta imageTaggingModel{
       .title = tr("Image tagging model"),

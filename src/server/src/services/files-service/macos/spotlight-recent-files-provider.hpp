@@ -3,7 +3,7 @@
 
 /**
  * LaunchServices updates kMDItemLastUsedDate whenever a file is opened through
- * NSWorkspace, which is how Vicinae launches things, so nothing is recorded here.
+ * NSWorkspace, which is how MacroLight launches things, so nothing is recorded here.
  */
 class SpotlightRecentFilesProvider : public AbstractRecentFilesProvider {
 public:

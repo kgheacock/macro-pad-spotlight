@@ -12,9 +12,4 @@ void SnippetExtension::preferencesChanged(const SnippetPreferences &preferences)
   snippet->setExpansionEnabled(preferences.enabled);
   snippet->setUndoEnabled(preferences.undo);
 
-#ifdef Q_OS_LINUX
-  snippet->setPrePasteDelay(std::clamp(preferences.prePasteDelay, 0, 5000));
-  snippet->setKeyDelay(std::clamp(preferences.keyDelay, 0, 50) * 1000);
-  snippet->setLayout(preferences.layout);
-#endif
 }

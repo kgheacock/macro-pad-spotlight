@@ -228,7 +228,7 @@ std::expected<ThemeFile::ParseResult, std::string> ThemeFile::fromString(std::st
       if (!inherits) return std::unexpected("meta.inherits must be a string");
       data.inherits = QString::fromStdString(inherits->get());
     } else {
-      data.inherits = data.variant == ThemeVariant::Dark ? "vicinae-dark" : "vicinae-light";
+      data.inherits = data.variant == ThemeVariant::Dark ? "macrolight-dark" : "macrolight-light";
     }
 
     if (auto ptr = meta["icon"].as_string()) {

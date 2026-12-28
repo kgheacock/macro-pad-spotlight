@@ -11,9 +11,6 @@
 #include <qthreadpool.h>
 #include "common/clipboard-formats.hpp"
 #include "common/types.hpp"
-#ifdef Q_OS_LINUX
-#include "x11/x11-clipboard-server.hpp"
-#endif
 #include <qclipboard.h>
 #include <qimagereader.h>
 #include <qlogging.h>
@@ -30,7 +27,7 @@
 #include "services/ai/background-queue.hpp"
 #include "services/clipboard/clipboard-db.hpp"
 #include "services/clipboard/clipboard-image-labels.hpp"
-#include "vicinae.hpp"
+#include "macrolight.hpp"
 #include "services/app-service/app-service.hpp"
 #include "services/app-runtime/app-runtime.hpp"
 #include "services/clipboard/selection-mime-data.hpp"
@@ -38,18 +35,7 @@
 #include "services/clipboard/clipboard-mime.hpp"
 #include "services/clipboard/clipboard-server.hpp"
 #include "utils.hpp"
-#ifdef Q_OS_LINUX
-#ifdef Q_OS_LINUX
-#include "services/clipboard/gnome/gnome-clipboard-server.hpp"
-#include "data-control/data-control-clipboard-server.hpp"
-#endif
-#endif
-#ifdef Q_OS_MACOS
 #include "macos/macos-clipboard-server.hpp"
-#endif
-#ifdef Q_OS_WIN
-#include "windows/windows-clipboard-server.hpp"
-#endif
 
 namespace fs = std::filesystem;
 
@@ -1021,17 +1007,7 @@ ClipboardService::ClipboardService(const std::filesystem::path &path, AppService
   {
     ClipboardServerFactory factory;
 
-#ifdef Q_OS_LINUX
-    factory.registerServer<GnomeClipboardServer>();
-    factory.registerServer<DataControlClipboardServer>();
-    factory.registerServer<X11ClipboardServer>();
-#endif
-#ifdef Q_OS_MACOS
     factory.registerServer<MacosClipboardServer>();
-#endif
-#ifdef Q_OS_WIN
-    factory.registerServer<WindowsClipboardServer>();
-#endif
     m_clipboardServer = factory.createFirstActivatable();
     qInfo() << "Activated clipboard server" << m_clipboardServer->id();
   }

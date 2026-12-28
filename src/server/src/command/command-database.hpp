@@ -11,7 +11,7 @@
 #include <qlist.h>
 #include <qlogging.h>
 #include "command/command-types.hpp"
-#include "vicinae.hpp"
+#include "macrolight.hpp"
 
 class AppWindow;
 class ViewCommandContext;

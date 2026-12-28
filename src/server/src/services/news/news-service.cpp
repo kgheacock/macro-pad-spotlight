@@ -5,7 +5,7 @@
 #include "navigation-controller.hpp"
 #include "service-registry.hpp"
 #include "theme/colors.hpp"
-#include "vicinae.hpp"
+#include "macrolight.hpp"
 #include <QCoreApplication>
 #include <algorithm>
 #include <fstream>
@@ -16,19 +16,6 @@
 struct NewsState {
   std::vector<std::string> dismissed;
 };
-
-namespace {
-class AutoDismissProxy : public ProxyAction {
-public:
-  AutoDismissProxy(AbstractAction *action, std::string newsId)
-      : ProxyAction(action), m_newsId(std::move(newsId)) {}
-
-  void executeAfter(ApplicationContext *ctx) override { ctx->services->newsService()->dismiss(m_newsId); }
-
-private:
-  std::string m_newsId;
-};
-} // namespace
 
 DismissNewsAction::DismissNewsAction(std::string newsId)
     : AbstractAction(QCoreApplication::translate("DismissNewsAction", "Dismiss"), BuiltinIcon::Xmark),
@@ -56,11 +43,9 @@ bool NewsService::isDismissed(const std::string &id) const {
 bool NewsService::hasUnreadNews() const { return !activeItems().empty(); }
 
 std::vector<const NewsItem *> NewsService::activeItems() const {
-  const auto &cfg = m_config.value();
   std::vector<const NewsItem *> result;
   for (const auto &item : m_items) {
     if (isDismissed(item.id)) continue;
-    if (item.id == "telemetry-notice-v1" && !cfg.telemetry.systemInfo) continue;
     result.emplace_back(&item);
   }
   return result;
@@ -96,25 +81,6 @@ void NewsService::saveState() const {
 
 std::vector<NewsItem> NewsService::allItems() {
   std::vector<NewsItem> items;
-
-  items.push_back({
-      .id = "telemetry-notice-v1",
-      .title = tr("Telemetry"),
-      .subtitle = tr("We now collect basic usage statistics on startup"),
-      .icon = ImageURL{BuiltinIcon::Megaphone}.setBackgroundTint(SemanticColor::Yellow),
-      .actionFactory =
-          [](ApplicationContext *) {
-            auto panel = std::make_unique<ListActionPanelState>();
-            auto *section = panel->createSection();
-
-            auto *openDocs = new OpenInBrowserAction(QUrl(Omnicast::DOC_TELEMETRY_URL), tr("Learn more"));
-            auto *proxy = new AutoDismissProxy(openDocs, "telemetry-notice-v1");
-            proxy->setPrimary(true);
-            section->addAction(proxy);
-
-            return panel;
-          },
-  });
 
   return items;
 }

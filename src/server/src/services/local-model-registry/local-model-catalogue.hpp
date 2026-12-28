@@ -16,7 +16,7 @@ enum class LocalEngine : std::uint8_t { Whisper, Parakeet };
 enum class LocalModelVendor : std::uint8_t { OpenAI, Nvidia };
 
 /**
- * A model Vicinae can download and run itself.
+ * A model MacroLight can download and run itself.
  */
 struct LocalModelInfo {
   std::string_view id;

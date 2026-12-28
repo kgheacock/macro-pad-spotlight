@@ -7,22 +7,22 @@
 
 #include "apple-shortcuts.hpp"
 
-@interface VicinaeAppleShortcut : SBObject
+@interface MacroLightAppleShortcut : SBObject
 @property(copy, readonly) NSString *name;
 @property(copy, readonly) id icon;
 - (NSString *)id;
 - (id)runWithInput:(id)input;
 @end
 
-@interface VicinaeShortcutsEvents : SBApplication
-- (SBElementArray<VicinaeAppleShortcut *> *)shortcuts;
+@interface MacroLightShortcutsEvents : SBApplication
+- (SBElementArray<MacroLightAppleShortcut *> *)shortcuts;
 @end
 
-@interface VicinaeShortcutsErrorHandler : NSObject <SBApplicationDelegate>
+@interface MacroLightShortcutsErrorHandler : NSObject <SBApplicationDelegate>
 @property(strong) NSError *error;
 @end
 
-@implementation VicinaeShortcutsErrorHandler
+@implementation MacroLightShortcutsErrorHandler
 - (id)eventDidFail:(const AppleEvent *)event withError:(NSError *)error {
   if (!self.error) self.error = error;
   return nil;
@@ -35,7 +35,7 @@ QString errorMessage(NSError *error) {
   if (error.code == errAEEventNotPermitted) {
     return QCoreApplication::translate(
         "AppleShortcuts",
-        "Allow Vicinae to control Shortcuts Events in System Settings > Privacy & Security > Automation.");
+        "Allow MacroLight to control Shortcuts Events in System Settings > Privacy & Security > Automation.");
   }
   return QString::fromNSString(error.localizedDescription);
 }
@@ -60,17 +60,17 @@ QByteArray iconData(id icon) {
 AppleShortcuts::ListResult listShortcuts() {
   @autoreleasepool {
     @try {
-      auto *app = (VicinaeShortcutsEvents *)[[SBApplication alloc]
+      auto *app = (MacroLightShortcutsEvents *)[[SBApplication alloc]
           initWithBundleIdentifier:@"com.apple.shortcuts.events"];
       if (!app) {
         return std::unexpected(
             QCoreApplication::translate("AppleShortcuts", "Shortcuts Events is unavailable."));
       }
 
-      auto *errors = [VicinaeShortcutsErrorHandler new];
+      auto *errors = [MacroLightShortcutsErrorHandler new];
       app.delegate = errors;
       app.timeout = 10 * 60; // Apple event timeouts are measured in ticks (60 per second).
-      NSArray<VicinaeAppleShortcut *> *shortcuts = [app.shortcuts get];
+      NSArray<MacroLightAppleShortcut *> *shortcuts = [app.shortcuts get];
       if (errors.error) return std::unexpected(errorMessage(errors.error));
       if (!shortcuts) {
         return std::unexpected(
@@ -79,7 +79,7 @@ AppleShortcuts::ListResult listShortcuts() {
 
       std::vector<AppleShortcuts::Shortcut> result;
       result.reserve(shortcuts.count);
-      for (VicinaeAppleShortcut *shortcut in shortcuts) {
+      for (MacroLightAppleShortcut *shortcut in shortcuts) {
         NSString *identifier = shortcut.id;
         NSString *name = shortcut.name;
         if (errors.error) return std::unexpected(errorMessage(errors.error));
@@ -100,16 +100,16 @@ AppleShortcuts::RunResult runShortcut(const std::string &id) {
   @autoreleasepool {
     @try {
       // Each request needs its own proxy: discovery must continue to wait for replies.
-      auto *app = (VicinaeShortcutsEvents *)[[SBApplication alloc]
+      auto *app = (MacroLightShortcutsEvents *)[[SBApplication alloc]
           initWithBundleIdentifier:@"com.apple.shortcuts.events"];
       if (!app) {
         return std::unexpected(
             QCoreApplication::translate("AppleShortcuts", "Shortcuts Events is unavailable."));
       }
 
-      auto *errors = [VicinaeShortcutsErrorHandler new];
+      auto *errors = [MacroLightShortcutsErrorHandler new];
       app.delegate = errors;
-      VicinaeAppleShortcut *shortcut =
+      MacroLightAppleShortcut *shortcut =
           [app.shortcuts objectWithID:[NSString stringWithUTF8String:id.c_str()]];
       app.sendMode = kAENoReply | kAECanInteract;
       [shortcut runWithInput:nil];

@@ -4,9 +4,9 @@
 #include <qlogging.h>
 #include <filesystem>
 #include <fstream>
-#include "vicinae.hpp"
+#include "macrolight.hpp"
 
-namespace vicinae::macos {
+namespace macrolight::macos {
 
 namespace {
 
@@ -62,4 +62,4 @@ void setLoginItemEnabled(bool enabled) {
   std::ofstream{markerPath()};
 }
 
-} // namespace vicinae::macos
+} // namespace macrolight::macos

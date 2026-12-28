@@ -1,6 +1,6 @@
 pragma ComponentBehavior: Bound
 import QtQuick
-import Vicinae
+import MacroLight
 
 // Build the input only while editing so this stays cheap in dense lists.
 Rectangle {

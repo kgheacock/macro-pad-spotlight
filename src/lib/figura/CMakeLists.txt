@@ -9,4 +9,4 @@ add_executable(${PROJECT_NAME}
 	src/main.cpp
 	src/cli.cpp
 )
-target_link_libraries(${PROJECT_NAME} PRIVATE vicinae::common)
+target_link_libraries(${PROJECT_NAME} PRIVATE macrolight::common)
